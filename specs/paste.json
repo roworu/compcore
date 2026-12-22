@@ -1,0 +1,49 @@
+{
+  "name": "paste",
+  "description": "Merge lines of files",
+  "options": [
+    {
+      "name": [
+        "-s",
+        "--serial"
+      ],
+      "description": "Paste one file at a time instead of in parallel"
+    },
+    {
+      "name": [
+        "-d",
+        "--delimiters"
+      ],
+      "description": "Reuse characters from LIST instead of TABs",
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": [
+        "-z",
+        "--zero-terminated"
+      ],
+      "description": "Line delimiter is NUL, not newline"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print version"
+    }
+  ],
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

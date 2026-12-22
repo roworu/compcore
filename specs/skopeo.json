@@ -1,0 +1,1237 @@
+{
+  "name": "skopeo",
+  "description": "Work with remote images and registries",
+  "subcommands": [
+    {
+      "name": "copy",
+      "description": "Copy an IMAGE-NAME from one location to another",
+      "options": [
+        {
+          "name": "--additional-tag",
+          "description": "Additional tags (supports docker-archive)",
+          "args": {
+            "name": "strings"
+          }
+        },
+        {
+          "name": [
+            "-a",
+            "--all"
+          ],
+          "description": "Copy all images if SOURCE-IMAGE is a list"
+        },
+        {
+          "name": "--authfile",
+          "description": "Path of the registry credentials file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--decryption-key",
+          "description": "*Experimental* key needed to decrypt the image",
+          "args": {
+            "name": "strings"
+          }
+        },
+        {
+          "name": "--dest-authfile",
+          "description": "Path of the registry credentials file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--dest-cert-dir",
+          "description": "Use certificates at PATH (*.crt, *.cert, *.key) to connect to the registry or daemon",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--dest-compress",
+          "description": "Compress tarball image layers when saving to directory using the 'dir' transport. (default is same compression type as source)"
+        },
+        {
+          "name": "--dest-compress-format",
+          "description": "FORMAT to use for the compression",
+          "args": {
+            "name": "format"
+          }
+        },
+        {
+          "name": "--dest-compress-level",
+          "description": "LEVEL to use for the compression",
+          "args": {
+            "name": "level"
+          }
+        },
+        {
+          "name": "--dest-creds",
+          "description": "Use USERNAME[:PASSWORD] for accessing the registry",
+          "args": {
+            "name": "username"
+          }
+        },
+        {
+          "name": "--dest-daemon-host",
+          "description": "Use docker daemon host at HOST (docker-daemon: only)",
+          "args": {
+            "name": "host"
+          }
+        },
+        {
+          "name": "--dest-decompress",
+          "description": "Decompress tarball image layers when saving to directory using the 'dir' transport. (default is same compression type as source)"
+        },
+        {
+          "name": "--dest-force-compress-format",
+          "description": "Force exclusive use of the compression algorithm set in --dest-compress-format"
+        },
+        {
+          "name": "--dest-no-creds",
+          "description": "Access the registry anonymously"
+        },
+        {
+          "name": "--dest-oci-accept-uncompressed-layers",
+          "description": "Allow uncompressed image layers when saving to an OCI image using the 'oci' transport. (default is to compress things that aren't compressed)"
+        },
+        {
+          "name": "--dest-password",
+          "description": "Password for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--dest-precompute-digests",
+          "description": "Precompute digests to prevent uploading layers already on the registry using the 'docker' transport"
+        },
+        {
+          "name": "--dest-registry-token",
+          "description": "Provide a Bearer token for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--dest-shared-blob-dir",
+          "description": "DIRECTORY to use to share blobs across OCI repositories",
+          "args": {
+            "name": "directory",
+            "template": "folders"
+          }
+        },
+        {
+          "name": "--dest-tls-verify",
+          "description": "Require HTTPS and verify certificates when talking to the container registry or daemon"
+        },
+        {
+          "name": "--dest-username",
+          "description": "Username for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--digestfile",
+          "description": "Write the digest of the pushed image to the specified file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--encrypt-layer",
+          "description": "*Experimental* the 0-indexed layer indices, with support for negative indexing (e.g. 0 is the first layer, -1 is the last layer)",
+          "args": {
+            "name": "ints"
+          }
+        },
+        {
+          "name": "--encryption-key",
+          "description": "*Experimental* key with the encryption protocol to use needed to encrypt the image (e.g. jwe:/path/to/key.pem)",
+          "args": {
+            "name": "strings"
+          }
+        },
+        {
+          "name": [
+            "-f",
+            "--format"
+          ],
+          "description": "MANIFEST TYPE (oci, v2s1, or v2s2) to use in the destination (default is manifest type of source, with fallbacks)",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for copy"
+        },
+        {
+          "name": "--image-parallel-copies",
+          "description": "Maximum number of image layers to be copied (pulled/pushed) simultaneously",
+          "args": {
+            "name": "uint"
+          }
+        },
+        {
+          "name": "--multi-arch",
+          "description": "How to handle multi-architecture images (system, all, or index-only)",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--preserve-digests",
+          "description": "Preserve digests of images and lists"
+        },
+        {
+          "name": [
+            "-q",
+            "--quiet"
+          ],
+          "description": "Suppress output information when copying images"
+        },
+        {
+          "name": "--remove-signatures",
+          "description": "Do not copy signatures from source"
+        },
+        {
+          "name": "--retry-delay",
+          "description": "Fixed delay between retries",
+          "args": {
+            "name": "duration"
+          }
+        },
+        {
+          "name": "--retry-times",
+          "description": "The number of times to possibly retry",
+          "args": {
+            "name": "int"
+          }
+        },
+        {
+          "name": "--sign-by",
+          "description": "Sign the image using a GPG key with the specified FINGERPRINT",
+          "args": {
+            "name": "fingerprint"
+          }
+        },
+        {
+          "name": "--sign-by-sigstore",
+          "description": "Sign the image using a sigstore parameter file at PATH",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--sign-by-sigstore-private-key",
+          "description": "Sign the image using a sigstore private key at PATH",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--sign-by-sq-fingerprint",
+          "description": "Sign the image using a Sequoia-PGP key with the specified FINGERPRINT",
+          "args": {
+            "name": "fingerprint"
+          }
+        },
+        {
+          "name": "--sign-identity",
+          "description": "Identity of signed image, must be a fully specified docker reference",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--sign-passphrase-file",
+          "description": "Read a passphrase for signing an image from PATH",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--src-authfile",
+          "description": "Path of the registry credentials file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--src-cert-dir",
+          "description": "Use certificates at PATH (*.crt, *.cert, *.key) to connect to the registry or daemon",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--src-creds",
+          "description": "Use USERNAME[:PASSWORD] for accessing the registry",
+          "args": {
+            "name": "username"
+          }
+        },
+        {
+          "name": "--src-daemon-host",
+          "description": "Use docker daemon host at HOST (docker-daemon: only)",
+          "args": {
+            "name": "host"
+          }
+        },
+        {
+          "name": "--src-no-creds",
+          "description": "Access the registry anonymously"
+        },
+        {
+          "name": "--src-password",
+          "description": "Password for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--src-registry-token",
+          "description": "Provide a Bearer token for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--src-shared-blob-dir",
+          "description": "DIRECTORY to use to share blobs across OCI repositories",
+          "args": {
+            "name": "directory",
+            "template": "folders"
+          }
+        },
+        {
+          "name": "--src-tls-verify",
+          "description": "Require HTTPS and verify certificates when talking to the container registry or daemon"
+        },
+        {
+          "name": "--src-username",
+          "description": "Username for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "delete",
+      "description": "Delete image IMAGE-NAME",
+      "options": [
+        {
+          "name": "--authfile",
+          "description": "Path of the registry credentials file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--cert-dir",
+          "description": "Use certificates at PATH (*.crt, *.cert, *.key) to connect to the registry or daemon",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--creds",
+          "description": "Use USERNAME[:PASSWORD] for accessing the registry",
+          "args": {
+            "name": "username"
+          }
+        },
+        {
+          "name": "--daemon-host",
+          "description": "Use docker daemon host at HOST (docker-daemon: only)",
+          "args": {
+            "name": "host"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for delete"
+        },
+        {
+          "name": "--no-creds",
+          "description": "Access the registry anonymously"
+        },
+        {
+          "name": "--password",
+          "description": "Password for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--registry-token",
+          "description": "Provide a Bearer token for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--retry-delay",
+          "description": "Fixed delay between retries",
+          "args": {
+            "name": "duration"
+          }
+        },
+        {
+          "name": "--retry-times",
+          "description": "The number of times to possibly retry",
+          "args": {
+            "name": "int"
+          }
+        },
+        {
+          "name": "--shared-blob-dir",
+          "description": "DIRECTORY to use to share blobs across OCI repositories",
+          "args": {
+            "name": "directory",
+            "template": "folders"
+          }
+        },
+        {
+          "name": "--tls-verify",
+          "description": "Require HTTPS and verify certificates when talking to the container registry or daemon"
+        },
+        {
+          "name": "--username",
+          "description": "Username for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "generate-sigstore-key",
+      "description": "Generate a sigstore public/private key pair",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for generate-sigstore-key"
+        },
+        {
+          "name": "--output-prefix",
+          "description": "Write the keys to PREFIX.pub and `PREFIX`.private",
+          "args": {
+            "name": "prefix"
+          }
+        },
+        {
+          "name": "--passphrase-file",
+          "description": "Read a passphrase for the private key from PATH",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for help"
+        },
+        {
+          "name": "--command-timeout",
+          "description": "Timeout for the command execution",
+          "args": {
+            "name": "duration"
+          }
+        },
+        {
+          "name": "--debug",
+          "description": "Enable debug output"
+        },
+        {
+          "name": "--insecure-policy",
+          "description": "Run the tool without any policy check"
+        },
+        {
+          "name": "--override-arch",
+          "description": "Use ARCH instead of the architecture of the machine for choosing images",
+          "args": {
+            "name": "arch"
+          }
+        },
+        {
+          "name": "--override-os",
+          "description": "Use OS instead of the running OS for choosing images",
+          "args": {
+            "name": "os"
+          }
+        },
+        {
+          "name": "--override-variant",
+          "description": "Use VARIANT instead of the running architecture variant for choosing images",
+          "args": {
+            "name": "variant"
+          }
+        },
+        {
+          "name": "--policy",
+          "description": "Path to a trust policy file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--registries",
+          "description": "Use registry configuration files in DIR (e.g. for container signature storage)"
+        },
+        {
+          "name": "--tmpdir",
+          "description": "Directory used to store temporary files",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--user-agent-prefix",
+          "description": "Prefix to add to the user agent string",
+          "args": {
+            "name": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "inspect",
+      "description": "Inspect image IMAGE-NAME",
+      "options": [
+        {
+          "name": "--authfile",
+          "description": "Path of the registry credentials file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--cert-dir",
+          "description": "Use certificates at PATH (*.crt, *.cert, *.key) to connect to the registry or daemon",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--config",
+          "description": "Output configuration"
+        },
+        {
+          "name": "--creds",
+          "description": "Use USERNAME[:PASSWORD] for accessing the registry",
+          "args": {
+            "name": "username"
+          }
+        },
+        {
+          "name": "--daemon-host",
+          "description": "Use docker daemon host at HOST (docker-daemon: only)",
+          "args": {
+            "name": "host"
+          }
+        },
+        {
+          "name": [
+            "-f",
+            "--format"
+          ],
+          "description": "Format the output to a Go template",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for inspect"
+        },
+        {
+          "name": "--no-creds",
+          "description": "Access the registry anonymously"
+        },
+        {
+          "name": [
+            "-n",
+            "--no-tags"
+          ],
+          "description": "Do not list the available tags from the repository in the output"
+        },
+        {
+          "name": "--password",
+          "description": "Password for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--raw",
+          "description": "Output raw manifest or configuration"
+        },
+        {
+          "name": "--registry-token",
+          "description": "Provide a Bearer token for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--retry-delay",
+          "description": "Fixed delay between retries",
+          "args": {
+            "name": "duration"
+          }
+        },
+        {
+          "name": "--retry-times",
+          "description": "The number of times to possibly retry",
+          "args": {
+            "name": "int"
+          }
+        },
+        {
+          "name": "--shared-blob-dir",
+          "description": "DIRECTORY to use to share blobs across OCI repositories",
+          "args": {
+            "name": "directory",
+            "template": "folders"
+          }
+        },
+        {
+          "name": "--tls-verify",
+          "description": "Require HTTPS and verify certificates when talking to the container registry or daemon"
+        },
+        {
+          "name": "--username",
+          "description": "Username for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "list-tags",
+      "description": "List tags in the transport/repository specified by the SOURCE-IMAGE",
+      "options": [
+        {
+          "name": "--authfile",
+          "description": "Path of the registry credentials file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--cert-dir",
+          "description": "Use certificates at PATH (*.crt, *.cert, *.key) to connect to the registry or daemon",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--creds",
+          "description": "Use USERNAME[:PASSWORD] for accessing the registry",
+          "args": {
+            "name": "username"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for list-tags"
+        },
+        {
+          "name": "--no-creds",
+          "description": "Access the registry anonymously"
+        },
+        {
+          "name": "--password",
+          "description": "Password for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--registry-token",
+          "description": "Provide a Bearer token for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--retry-delay",
+          "description": "Fixed delay between retries",
+          "args": {
+            "name": "duration"
+          }
+        },
+        {
+          "name": "--retry-times",
+          "description": "The number of times to possibly retry",
+          "args": {
+            "name": "int"
+          }
+        },
+        {
+          "name": "--tls-verify",
+          "description": "Require HTTPS and verify certificates when talking to the container registry or daemon"
+        },
+        {
+          "name": "--username",
+          "description": "Username for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "login",
+      "description": "Login to a container registry",
+      "options": [
+        {
+          "name": "--authfile",
+          "description": "Path of the authentication file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--cert-dir",
+          "description": "Use certificates at the specified path to access the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--compat-auth-file",
+          "description": "Path of a Docker-compatible config file to update instead",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--get-login",
+          "description": "Return the current login user for the registry"
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for login"
+        },
+        {
+          "name": [
+            "-p",
+            "--password"
+          ],
+          "description": "Password for registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--password-stdin",
+          "description": "Take the password from stdin"
+        },
+        {
+          "name": "--tls-verify",
+          "description": "Require HTTPS and verify certificates when accessing the registry"
+        },
+        {
+          "name": [
+            "-u",
+            "--username"
+          ],
+          "description": "Username for registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": [
+            "-v",
+            "--verbose"
+          ],
+          "description": "Write more detailed information to stdout"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "logout",
+      "description": "Logout of a container registry",
+      "options": [
+        {
+          "name": [
+            "-a",
+            "--all"
+          ],
+          "description": "Remove the cached credentials for all registries in the auth file"
+        },
+        {
+          "name": "--authfile",
+          "description": "Path of the authentication file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--compat-auth-file",
+          "description": "Path of a Docker-compatible config file to update instead",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for logout"
+        },
+        {
+          "name": "--tls-verify",
+          "description": "Require HTTPS and verify certificates when accessing the registry"
+        }
+      ]
+    },
+    {
+      "name": "manifest-digest",
+      "description": "Compute a manifest digest of a file",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for manifest-digest"
+        }
+      ]
+    },
+    {
+      "name": "standalone-sign",
+      "description": "Create a signature using local files",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for standalone-sign"
+        },
+        {
+          "name": [
+            "-o",
+            "--output"
+          ],
+          "description": "Output the signature to SIGNATURE",
+          "args": {
+            "name": "signature"
+          }
+        },
+        {
+          "name": "--passphrase-file",
+          "description": "File that contains a passphrase for the --sign-by key",
+          "args": {
+            "name": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "standalone-verify",
+      "description": "Verify a signature using local files",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for standalone-verify"
+        },
+        {
+          "name": "--public-key-file",
+          "description": "File containing public keys",
+          "args": {
+            "name": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sync",
+      "description": "Synchronize one or more images from one location to another",
+      "options": [
+        {
+          "name": [
+            "-a",
+            "--all"
+          ],
+          "description": "Copy all images if SOURCE-IMAGE is a list"
+        },
+        {
+          "name": "--append-suffix",
+          "description": "String to append to DESTINATION tags",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--authfile",
+          "description": "Path of the registry credentials file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": [
+            "-d",
+            "--dest"
+          ],
+          "description": "DESTINATION transport type",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--dest-authfile",
+          "description": "Path of the registry credentials file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--dest-cert-dir",
+          "description": "Use certificates at PATH (*.crt, *.cert, *.key) to connect to the registry or daemon",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--dest-creds",
+          "description": "Use USERNAME[:PASSWORD] for accessing the registry",
+          "args": {
+            "name": "username"
+          }
+        },
+        {
+          "name": "--dest-no-creds",
+          "description": "Access the registry anonymously"
+        },
+        {
+          "name": "--dest-password",
+          "description": "Password for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--dest-registry-token",
+          "description": "Provide a Bearer token for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--dest-tls-verify",
+          "description": "Require HTTPS and verify certificates when talking to the container registry or daemon"
+        },
+        {
+          "name": "--dest-username",
+          "description": "Username for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--digestfile",
+          "description": "Write the digests and Image References of the resulting images to the specified file, separated by newlines",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--dry-run",
+          "description": "Run without actually copying data"
+        },
+        {
+          "name": [
+            "-f",
+            "--format"
+          ],
+          "description": "MANIFEST TYPE (oci, v2s1, or v2s2) to use in the destination (default is manifest type of source, with fallbacks)",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Help for sync"
+        },
+        {
+          "name": "--keep-going",
+          "description": "Do not abort the sync if any image copy fails"
+        },
+        {
+          "name": "--preserve-digests",
+          "description": "Preserve digests of images and lists"
+        },
+        {
+          "name": "--remove-signatures",
+          "description": "Do not copy signatures from source"
+        },
+        {
+          "name": "--retry-delay",
+          "description": "Fixed delay between retries",
+          "args": {
+            "name": "duration"
+          }
+        },
+        {
+          "name": "--retry-times",
+          "description": "The number of times to possibly retry",
+          "args": {
+            "name": "int"
+          }
+        },
+        {
+          "name": "--scoped",
+          "description": "Images at DESTINATION are prefix using the full source image path as scope"
+        },
+        {
+          "name": "--sign-by",
+          "description": "Sign the image using a GPG key with the specified FINGERPRINT",
+          "args": {
+            "name": "fingerprint"
+          }
+        },
+        {
+          "name": "--sign-by-sigstore",
+          "description": "Sign the image using a sigstore parameter file at PATH",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--sign-by-sigstore-private-key",
+          "description": "Sign the image using a sigstore private key at PATH",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--sign-by-sq-fingerprint",
+          "description": "Sign the image using a Sequoia-PGP key with the specified FINGERPRINT",
+          "args": {
+            "name": "fingerprint"
+          }
+        },
+        {
+          "name": "--sign-passphrase-file",
+          "description": "Read a passphrase for signing an image from PATH",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": [
+            "-s",
+            "--src"
+          ],
+          "description": "SOURCE transport type",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--src-authfile",
+          "description": "Path of the registry credentials file",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--src-cert-dir",
+          "description": "Use certificates at PATH (*.crt, *.cert, *.key) to connect to the registry or daemon",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--src-creds",
+          "description": "Use USERNAME[:PASSWORD] for accessing the registry",
+          "args": {
+            "name": "username"
+          }
+        },
+        {
+          "name": "--src-no-creds",
+          "description": "Access the registry anonymously"
+        },
+        {
+          "name": "--src-password",
+          "description": "Password for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--src-registry-token",
+          "description": "Provide a Bearer token for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "--src-tls-verify",
+          "description": "Require HTTPS and verify certificates when talking to the container registry or daemon"
+        },
+        {
+          "name": "--src-username",
+          "description": "Username for accessing the registry",
+          "args": {
+            "name": "string"
+          }
+        }
+      ],
+      "priority": 75
+    }
+  ],
+  "options": [
+    {
+      "name": "--command-timeout",
+      "description": "Timeout for the command execution",
+      "args": {
+        "name": "duration"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--debug",
+      "description": "Enable debug output",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Help for skopeo",
+      "isPersistent": true
+    },
+    {
+      "name": "--insecure-policy",
+      "description": "Run the tool without any policy check",
+      "isPersistent": true
+    },
+    {
+      "name": "--override-arch",
+      "description": "Use ARCH instead of the architecture of the machine for choosing images",
+      "args": {
+        "name": "arch"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--override-os",
+      "description": "Use OS instead of the running OS for choosing images",
+      "args": {
+        "name": "os"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--override-variant",
+      "description": "Use VARIANT instead of the running architecture variant for choosing images",
+      "args": {
+        "name": "variant"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--policy",
+      "description": "Path to a trust policy file",
+      "args": {
+        "name": "string"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--registries",
+      "description": "Use registry configuration files in DIR (e.g. for container signature storage)",
+      "isPersistent": true
+    },
+    {
+      "name": "--tmpdir",
+      "description": "Directory used to store temporary files",
+      "args": {
+        "name": "string"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--user-agent-prefix",
+      "description": "Prefix to add to the user agent string",
+      "args": {
+        "name": "string"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-v",
+        "--version"
+      ],
+      "description": "Version for Skopeo",
+      "isPersistent": true
+    }
+  ]
+}

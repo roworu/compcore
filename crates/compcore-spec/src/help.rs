@@ -18,6 +18,7 @@ impl Hints {
         let section = section.to_lowercase();
         if [
             "option",
+            "description",
             "example",
             "environment",
             "see also",
@@ -27,7 +28,9 @@ impl Hints {
             "usage",
         ]
         .iter()
+        // systemctl's `Unit File Commands` and `Environment Commands` list commands
         .any(|word| section.contains(word))
+            && !section.contains("commands")
         {
             return false;
         }
@@ -71,7 +74,10 @@ pub fn parse_help_as(name: &str, help: &str, prefix: &str, hints: &Hints) -> Spe
             continue;
         }
         if let Some(header) = header_text(line) {
-            section = header.to_lowercase();
+            // pip nests an indented `Subcommands:` with prose rows inside `Description:`
+            if !(display_indent(line) > 0 && section.contains("description")) {
+                section = header.to_lowercase();
+            }
             ix += 1;
             continue;
         }
@@ -79,7 +85,9 @@ pub fn parse_help_as(name: &str, help: &str, prefix: &str, hints: &Hints) -> Spe
             && let Some((sub, consumed)) = parse_subcommand(prefix, line, &lines, ix)
         {
             let first = sub.name.all()[0].clone();
-            if seen_commands.insert(first) {
+            // rm's `rm -- -foo` example and yargs' `opencode [project]` row are not subcommands
+            let is_self = prefix.split(' ').next() == Some(first.as_str());
+            if !is_self && seen_commands.insert(first) {
                 spec.subcommands.push(sub);
             }
             ix += consumed + 1;
@@ -264,9 +272,16 @@ fn column(text: &str) -> usize {
     column
 }
 
-/// a section title like `Commands:` or `Global options:`
+/// a section title like `Commands:`, `Global options:` or gh's `CORE COMMANDS`
 fn header_text(line: &str) -> Option<&str> {
     let trimmed = line.trim();
+    if display_indent(line) == 0
+        && trimmed.chars().any(char::is_alphabetic)
+        && !trimmed.chars().any(char::is_lowercase)
+        && trimmed.chars().all(|c| c.is_alphabetic() || c == ' ')
+    {
+        return Some(trimmed);
+    }
     let title = trimmed.strip_suffix(':')?;
     (display_indent(line) <= 4 && !title.starts_with('-') && title.chars().any(char::is_alphabetic))
         .then_some(title.trim())
@@ -401,7 +416,11 @@ fn parse_option(line: &str, lines: &[String], ix: usize) -> Option<(Opt, usize)>
         ..Default::default()
     };
     let values = choices(&format!("{head} {description}"));
-    if let Some(attached) = attached {
+    // kubectl writes a flag's default after it, `--all=false:`, so a bool takes no value
+    let default_bool = attached
+        .as_ref()
+        .is_some_and(|attached| matches!(attached.raw.trim_end_matches(':'), "true" | "false"));
+    if let Some(attached) = attached.filter(|_| !default_bool) {
         let mut arg = arg_from(&attached.raw, attached.optional, attached.variadic);
         arg.suggestions = values;
         option.args = Args::One(Box::new(arg));
@@ -579,6 +598,8 @@ fn arg_from(raw: &str, optional: bool, variadic: bool) -> Arg {
         .trim_end_matches("...")
         .split(|c: char| !(c.is_alphanumeric() || matches!(c, '_' | '-')))
         .find(|part| !part.is_empty())
+        // a default like kubectl's `--chunk-size=500` names nothing
+        .filter(|part| !part.starts_with(|c: char| c.is_ascii_digit()))
         .unwrap_or("value")
         .to_lowercase();
     let template = match is_folder_name(&name) {
@@ -722,6 +743,7 @@ fn strip_annotations(text: &str) -> String {
                 | "boolean"
                 | "required"
                 | "optional"
+                | "aliases"
         );
         if !drop {
             out.extend(&chars[ix..=end]);
@@ -799,7 +821,8 @@ fn parse_subcommand(
         Some(rest) if rest.starts_with(|c: char| c.is_ascii_lowercase()) => rest,
         _ => head,
     };
-    if head.starts_with('-') {
+    // apk continues its usage line with `or: apk info -W FILE`
+    if head.starts_with('-') || head.starts_with("or:") {
         return None;
     }
     // apt writes "install - Install packages" with single spaces
@@ -810,8 +833,18 @@ fn parse_subcommand(
         },
         false => (head, description, description_column),
     };
-    let names = command_names(head)?;
+    let mut names = command_names(head)?;
     let (description, consumed) = continuation(lines, ix, description, description_column, indent);
+    // yargs and clap print a command's other names as `[aliases: auth]`
+    if let Some((_, rest)) = description.split_once("[aliases: ")
+        && let Some((list, _)) = rest.split_once(']')
+    {
+        for alias in list.split(',').map(str::trim) {
+            if !alias.is_empty() && !names.iter().any(|name| name == alias) {
+                names.push(alias.to_string());
+            }
+        }
+    }
     let sub = Spec {
         name: match names.as_slice() {
             [one] => Names::One(one.clone()),
@@ -1003,6 +1036,41 @@ Commands:
     }
 
     #[test]
+    fn capital_section_titles_and_colon_rows() {
+        let help = "Work with GitHub.\n\nUSAGE\n  gh <command> [flags]\n\nCORE COMMANDS\n  \
+                    auth:        Authenticate gh\n  pr:          Manage pull requests\n\n\
+                    FLAGS\n  --help      Show help\n";
+        let spec = parse_help("gh", help);
+        let subs: Vec<&str> = spec
+            .subcommands
+            .iter()
+            .map(|s| s.name.all()[0].as_str())
+            .collect();
+        assert_eq!(subs, ["auth", "pr"]);
+        assert_eq!(spec.options.len(), 1);
+        let spec = parse_help(
+            "systemctl",
+            "Unit File Commands:\n  enable UNIT...   Enable units\n",
+        );
+        assert_eq!(spec.subcommands.len(), 1);
+    }
+
+    #[test]
+    fn kubectl_defaults_are_not_values() {
+        let help = "Options:\n    -A, --all-namespaces=false:\n\tIf present, list all\n\n\
+                    \x20   --chunk-size=500:\n\tReturn chunks\n\n    -o, --output='':\n\tOutput format\n";
+        let spec = parse_help("get", help);
+        let arg = |ix: usize| match &spec.options[ix].args {
+            Args::One(arg) => arg.name.clone(),
+            _ => None,
+        };
+        assert_eq!(spec.options.len(), 3);
+        assert_eq!(arg(0), None);
+        assert_eq!(arg(1).as_deref(), Some("value"));
+        assert_eq!(arg(2).as_deref(), Some("value"));
+    }
+
+    #[test]
     fn two_options_on_one_line() {
         let spec = parse_help(
             "zip",
@@ -1031,7 +1099,7 @@ Commands:
   --port, -p   Port to listen on          [number] [default: 3000]
   --mode       Mode of operation          [string] [choices: "fast", "safe"]
 Commands:
-  serve <file>   Serve a file
+  serve watch <file>   Watch a file   [aliases: w]
 "#,
         );
         let port = &spec.options[0];
@@ -1045,7 +1113,7 @@ Commands:
                 Suggestion::Plain("safe".into())
             ]
         );
-        assert_eq!(spec.subcommands[0].name, Names::One("serve".into()));
+        assert_eq!(spec.subcommands[0].name, names(&["watch", "w"]));
     }
 
     #[test]
@@ -1116,6 +1184,26 @@ Exit status:
         );
         assert_eq!(spec.subcommands.len(), 1);
         assert_eq!(spec.subcommands[0].name, Names::One("go".into()));
+    }
+
+    #[test]
+    fn prose_and_self_rows_are_not_commands() {
+        let apk = "Usage: apk add [<OPTIONS>...]\n   or: apk add -W FILE\n\nDescription:\n  apk add adds or updates given \
+                   constraints to WORLD and\n  commit changes to disk.\n";
+        let hints = Hints {
+            sections: Some(vec!["*".into()]),
+        };
+        assert!(
+            parse_help_as("add", apk, "apk add", &hints)
+                .subcommands
+                .is_empty()
+        );
+        let pip = "Description:\n  Manage configuration.\n\n  Subcommands:\n\n  - list: List it\n\n  \
+                   with the special prefix affecting any command.\n";
+        assert!(parse_help("config", pip).subcommands.is_empty());
+        let rm = "To remove a file named '-foo', use one of these commands:\n  rm -- -foo\n\n  \
+                  rm ./-foo\n";
+        assert!(parse_help("rm", rm).subcommands.is_empty());
     }
 
     #[test]

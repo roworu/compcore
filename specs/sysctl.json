@@ -1,0 +1,132 @@
+{
+  "name": "sysctl",
+  "description": "Read and set kernel parameters",
+  "options": [
+    {
+      "name": [
+        "-a",
+        "--all"
+      ],
+      "description": "Display all variables"
+    },
+    {
+      "name": "-A",
+      "description": "Alias of -a"
+    },
+    {
+      "name": "-X",
+      "description": "Alias of -a"
+    },
+    {
+      "name": "--deprecated",
+      "description": "Include deprecated parameters to listing"
+    },
+    {
+      "name": "--dry-run",
+      "description": "Print the key and values but do not write"
+    },
+    {
+      "name": [
+        "-b",
+        "--binary"
+      ],
+      "description": "Print value without new line"
+    },
+    {
+      "name": [
+        "-e",
+        "--ignore"
+      ],
+      "description": "Ignore unknown variables errors"
+    },
+    {
+      "name": [
+        "-N",
+        "--names"
+      ],
+      "description": "Print variable names without values"
+    },
+    {
+      "name": [
+        "-n",
+        "--values"
+      ],
+      "description": "Print only values of the given variable(s)"
+    },
+    {
+      "name": [
+        "-p",
+        "--load"
+      ],
+      "description": "Read values from file",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "-f",
+      "description": "Alias of -p"
+    },
+    {
+      "name": "--system",
+      "description": "Read values from all system directories"
+    },
+    {
+      "name": [
+        "-r",
+        "--pattern"
+      ],
+      "description": "Select setting that match expression",
+      "args": {
+        "name": "expression"
+      }
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Do not echo variable set"
+    },
+    {
+      "name": [
+        "-w",
+        "--write"
+      ],
+      "description": "Enable writing a value to variable"
+    },
+    {
+      "name": "-o",
+      "description": "Does nothing"
+    },
+    {
+      "name": "-x",
+      "description": "Does nothing"
+    },
+    {
+      "name": "-d",
+      "description": "Alias of -h"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Display this help and exit"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Output version information and exit"
+    }
+  ],
+  "args": {
+    "name": "variable",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

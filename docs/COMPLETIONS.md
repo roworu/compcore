@@ -57,8 +57,9 @@ the engine reads:
   really takes one, and `"isOptional": true` for `--opt[=VALUE]` forms.
 - `template`: `"filepaths"` (files and folders) or `"folders"`; args without one complete
   nothing, except their `suggestions`. `packages:<manager>`, `git:<branches|tags|remotes|refs|stashes>`,
-  `make:targets` and `<docker|podman>:<images|containers|volumes|networks>` (and `podman:pods`)
-  complete what the system has, see part 2.
+  `make:targets`, `<docker|podman>:<images|containers|volumes|networks>` (and `podman:pods`),
+  `ssh:<hosts|remotes>`, `systemd:units`, `processes:<pids|names>` and
+  `accounts:<users|groups>` complete what the system has, see part 2.
 - `isPersistent` options are also taken after subcommands, use it for global options.
 - `hidden` hides a name until it is typed whole.
 
@@ -84,7 +85,8 @@ not one parser per program:
 
 `tools/generator/manifest.json` groups commands by the container image their programs come
 from (`ubuntu`, `fedora`, `arch`, `opensuse`, `alpine`, `node` for tools installed from npm,
-and `llama` for the llama.cpp tools). each group has the image, an install command, and its
+`cloud` for kubectl, helm and terraform from their release downloads, and `llama` for the
+llama.cpp tools). each group has the image, an install command, and its
 commands. a command is either a name or an object:
 
 ```json
@@ -143,7 +145,7 @@ commands. a command is either a name or an object:
    the json, so the next regeneration keeps the fix.
 5. add the file to `BUNDLED` in `crates/compcore/src/spec.rs`, sorted. the test
    `every_bundled_spec_is_listed_and_parses` fails until every file is listed and parses.
-6. run the tests (`sh scripts/build-test.sh`, see AGENTS.md) and look at the candidates by
+6. run the tests (`sh scripts/build-test.sh`, see CLAUDE.md) and look at the candidates by
    hand: `compcore complete 'jq -'`.
 
 programs whose help is a usage line or a man page only (git, ssh, scp, find, less, ip, man,
@@ -180,10 +182,11 @@ node for it would add a runtime for little gain.
 fig's specs (MIT) are typescript modules. the engine reads their json form, the subset in part 1;
 `generators`, `script` and other code are ignored.
 
-about 150 commands are bundled: core tools (ls, cp, grep, find, tar, curl, ssh, rsync, ps,
+about 200 commands are bundled: core tools (ls, cp, grep, find, tar, curl, ssh, rsync, ps,
 systemctl, journalctl, ...), package managers (apt, apt-get, apt-cache, dpkg, dnf, yum, rpm,
-pacman, zypper, apk, brew, snap, flatpak, pip), git, cargo, docker, npm, podman, python, aws with all its services
-and operations, and the llama.cpp tools. each spec is embedded in the binary but only parsed
+pacman, zypper, apk, brew, snap, flatpak, pip), git, gh, cargo, rustup, go, docker, podman,
+buildah, kubectl, helm, terraform, node, npm, pnpm, yarn, bun, deno, python, tmux, aws with all
+its services and operations, and the llama.cpp tools. each spec is embedded in the binary but only parsed
 when its command is completed. a `<command>.json` in the specs folder the frontend passes
 (`Specs::load(Some(dir), ..)`, `compcore --specs DIR`) replaces the bundled one.
 
@@ -195,6 +198,13 @@ stashes of the repository around the cwd, read from its `.git` files (loose refs
 packed-refs, config, the stash log), worktrees included. `make:targets` reads the makefile in
 the cwd; a `## text` after a rule becomes its description. `docker:` and `podman:` templates
 run the program's own listing, kept for five seconds.
+
+`ssh:hosts` completes the `Host` names of `~/.ssh/config` and `/etc/ssh/ssh_config` (with
+their `Include`s) and the unhashed names of `~/.ssh/known_hosts`; `ssh:remotes` gives the same
+as `host:`, left open for the remote path of scp and rsync. `systemd:units` lists the unit
+files of the system and user unit folders. `processes:pids` and `processes:names` read
+`/proc`, without kernel threads. `accounts:users` and `accounts:groups` read `/etc/passwd` and
+`/etc/group`.
 
 for a command with no spec, the engine (unless the frontend turns probing off) runs
 `<command> [sub] --help` once, parses it with the same parser, and caches the result in memory
@@ -214,7 +224,8 @@ bundled and user specs are declarative and never run anything. package names com
 manager's local cache with cache-only queries (`apt-cache pkgnames`, `dnf -C repoquery
 --available`, `pacman -Ssq`, `zypper --no-refresh search`, `apk search`, `brew formulae`,
 `flatpak remote-ls --cached`): they print names, don't touch the network and change nothing.
-git refs and make targets are read from files, nothing runs. docker and podman objects come
+git refs, make targets, ssh hosts, systemd units, processes, users and groups are read from
+files, nothing runs. docker and podman objects come
 from `<docker|podman> image ls`, `ps --all`, `volume ls`, `network ls` and `pod ps` with a
 `--format`: they list, change nothing, and are bounded like a probe (one second, 1 MiB).
 commands come from listing PATH, files from listing folders, the rest from the specs.

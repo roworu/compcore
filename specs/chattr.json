@@ -1,0 +1,100 @@
+{
+ "name": "chattr",
+ "description": "Change file attributes on a Linux file system",
+ "options": [
+  {
+   "name": "-R",
+   "description": "Change folders and their contents recursively"
+  },
+  {
+   "name": "-V",
+   "description": "Verbose"
+  },
+  {
+   "name": "-f",
+   "description": "Suppress most error messages"
+  },
+  {
+   "name": "-p",
+   "description": "Set the project number",
+   "args": {
+    "name": "project"
+   }
+  },
+  {
+   "name": "-v",
+   "description": "Set the version or generation number",
+   "args": {
+    "name": "version"
+   }
+  }
+ ],
+ "args": [
+  {
+   "name": "mode",
+   "suggestions": [
+    {
+     "name": "+i",
+     "description": "Immutable"
+    },
+    {
+     "name": "-i",
+     "description": "Not immutable"
+    },
+    {
+     "name": "+a",
+     "description": "Append only"
+    },
+    {
+     "name": "-a",
+     "description": "Not append only"
+    },
+    {
+     "name": "+C",
+     "description": "No copy on write"
+    },
+    {
+     "name": "-C",
+     "description": "Copy on write"
+    },
+    {
+     "name": "+c",
+     "description": "Compressed"
+    },
+    {
+     "name": "+d",
+     "description": "No dump"
+    },
+    {
+     "name": "+e",
+     "description": "Extents"
+    },
+    {
+     "name": "+s",
+     "description": "Secure deletion"
+    },
+    {
+     "name": "+u",
+     "description": "Undeletable"
+    },
+    {
+     "name": "+A",
+     "description": "No atime updates"
+    },
+    {
+     "name": "+S",
+     "description": "Synchronous updates"
+    },
+    {
+     "name": "+D",
+     "description": "Synchronous folder updates"
+    }
+   ]
+  },
+  {
+   "name": "file",
+   "template": "filepaths",
+   "isVariadic": true
+  }
+ ]
+}

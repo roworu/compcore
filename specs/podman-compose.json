@@ -1,0 +1,1176 @@
+{
+  "name": "podman-compose",
+  "description": "Run docker-compose.yml files with podman",
+  "subcommands": [
+    {
+      "name": "help",
+      "description": "Show help",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        }
+      ],
+      "args": [
+        {
+          "name": "help"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Show version",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-f",
+            "--format"
+          ],
+          "description": "Format the output",
+          "args": {
+            "name": "pretty",
+            "suggestions": [
+              "pretty",
+              "json"
+            ]
+          }
+        },
+        {
+          "name": "--short",
+          "description": "Shows only Podman Compose's version number"
+        }
+      ],
+      "args": [
+        {
+          "name": "version"
+        },
+        {
+          "name": "pretty"
+        }
+      ]
+    },
+    {
+      "name": "wait",
+      "description": "Wait running containers to stop",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        }
+      ],
+      "args": [
+        {
+          "name": "wait"
+        }
+      ]
+    },
+    {
+      "name": "systemd",
+      "description": "Create systemd unit file and register its compose stacks",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-a",
+            "--action",
+            "-unit"
+          ],
+          "description": "Create systemd unit file or register compose stack to it",
+          "args": {
+            "name": "register",
+            "suggestions": [
+              "register",
+              "unregister",
+              "create-unit",
+              "list",
+              "ls"
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "systemd"
+        },
+        {
+          "name": "register"
+        }
+      ]
+    },
+    {
+      "name": "pull",
+      "description": "Pull stack images",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": "--force-local",
+          "description": "Also pull unprefixed images for services which have a build section"
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Services to pull"
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "push",
+      "description": "Push stack images",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": "--ignore-push-failures",
+          "description": "Push what it can and ignores images with push failures. (not implemented)"
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Services to push"
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "description": "Build stack images",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": "--pull",
+          "description": "Attempt to pull a newer version of the image"
+        },
+        {
+          "name": "--pull-always",
+          "description": "Attempt to pull a newer version of the image, Raise an error even if the image is present locally"
+        },
+        {
+          "name": "--build-arg",
+          "description": "Set build-time variables for services",
+          "args": {
+            "name": "key"
+          }
+        },
+        {
+          "name": "--no-cache",
+          "description": "Do not use cache when building the image"
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Affected services"
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "up",
+      "description": "Create and start the entire stack or some of its services",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-d",
+            "--detach"
+          ],
+          "description": "Detached mode: Run container in the background, print new container name"
+        },
+        {
+          "name": "--no-color",
+          "description": "Produce monochrome output"
+        },
+        {
+          "name": "--quiet-pull",
+          "description": "Pull without printing progress information"
+        },
+        {
+          "name": "--no-deps",
+          "description": "Don't start linked services"
+        },
+        {
+          "name": "--force-recreate",
+          "description": "Recreate containers even if their configuration and image haven't changed"
+        },
+        {
+          "name": "--always-recreate-deps",
+          "description": "Recreate dependent containers"
+        },
+        {
+          "name": "--no-recreate",
+          "description": "If containers already exist, don't recreate them"
+        },
+        {
+          "name": "--no-build",
+          "description": "Don't build an image, even if it's missing"
+        },
+        {
+          "name": "--no-start",
+          "description": "Don't start the services after creating them"
+        },
+        {
+          "name": "--build",
+          "description": "Build images before starting containers"
+        },
+        {
+          "name": "--abort-on-container-exit",
+          "description": "Stops all containers if any container was stopped"
+        },
+        {
+          "name": "--abort-on-container-failure",
+          "description": "Stops all containers if any container stops with a non-zero exit code"
+        },
+        {
+          "name": [
+            "-t",
+            "--timeout"
+          ],
+          "description": "Use this timeout in seconds for container shutdown when attached or when containers are already running",
+          "args": {
+            "name": "timeout"
+          }
+        },
+        {
+          "name": [
+            "-V",
+            "--renew-anon-volumes"
+          ],
+          "description": "Recreate anonymous volumes instead of retrieving data from the previous containers"
+        },
+        {
+          "name": "--remove-orphans",
+          "description": "Remove containers for services not defined in the Compose file"
+        },
+        {
+          "name": "--scale",
+          "description": "Scale SERVICE to NUM instances",
+          "args": {
+            "name": "service"
+          }
+        },
+        {
+          "name": "--exit-code-from",
+          "description": "Return the exit code of the selected service container",
+          "args": {
+            "name": "service"
+          }
+        },
+        {
+          "name": "--pull",
+          "description": "Attempt to pull a newer version of the image"
+        },
+        {
+          "name": "--pull-always",
+          "description": "Attempt to pull a newer version of the image, Raise an error even if the image is present locally"
+        },
+        {
+          "name": "--build-arg",
+          "description": "Set build-time variables for services",
+          "args": {
+            "name": "key"
+          }
+        },
+        {
+          "name": "--no-cache",
+          "description": "Do not use cache when building the image"
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Affected services"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "down",
+      "description": "Tear down entire stack",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-v",
+            "--volumes"
+          ],
+          "description": "Remove named volumes declared in the `volumes` section of the Compose file and anonymous volumes attached to containers"
+        },
+        {
+          "name": "--remove-orphans",
+          "description": "Remove containers for services not defined in the Compose file"
+        },
+        {
+          "name": "--rmi",
+          "description": "Remove images used by services. `local` remove only images that don't have a custom tag. (`local` or `all`)",
+          "args": {
+            "name": "local",
+            "suggestions": [
+              "local",
+              "all"
+            ],
+            "isOptional": true
+          }
+        },
+        {
+          "name": [
+            "-t",
+            "--timeout"
+          ],
+          "description": "Specify a shutdown timeout in seconds",
+          "args": {
+            "name": "timeout"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Affected services"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "ps",
+      "description": "Show status of containers",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-q",
+            "--quiet"
+          ],
+          "description": "Only display container IDs"
+        },
+        {
+          "name": [
+            "-f",
+            "--format"
+          ],
+          "description": "Pretty-print container statistics to JSON or using a Go template",
+          "args": {
+            "name": "format"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "ps"
+        },
+        {
+          "name": "format"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "run",
+      "description": "Create a container similar to a service to run a one-off command",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": "--build",
+          "description": "Build images before starting containers"
+        },
+        {
+          "name": [
+            "-d",
+            "--detach"
+          ],
+          "description": "Detached mode: Run container in the background, print new container name"
+        },
+        {
+          "name": "--name",
+          "description": "Assign a name to the container",
+          "args": {
+            "name": "name"
+          }
+        },
+        {
+          "name": "--entrypoint",
+          "description": "Override the entrypoint of the image",
+          "args": {
+            "name": "entrypoint"
+          }
+        },
+        {
+          "name": [
+            "-e",
+            "--env"
+          ],
+          "description": "Set an environment variable (can be used multiple times)",
+          "args": {
+            "name": "key"
+          }
+        },
+        {
+          "name": [
+            "-l",
+            "--label"
+          ],
+          "description": "Add or override a label (can be used multiple times)",
+          "args": {
+            "name": "key"
+          }
+        },
+        {
+          "name": [
+            "-u",
+            "--user"
+          ],
+          "description": "Run as specified username or uid",
+          "args": {
+            "name": "user"
+          }
+        },
+        {
+          "name": "--no-deps",
+          "description": "Don't start linked services"
+        },
+        {
+          "name": "--rm",
+          "description": "Remove container after run"
+        },
+        {
+          "name": [
+            "-p",
+            "--publish"
+          ],
+          "description": "Publish a container's port(s) to the host (can be used multiple times)",
+          "args": {
+            "name": "publish"
+          }
+        },
+        {
+          "name": "--service-ports",
+          "description": "Run command with the service's ports enabled and mapped to the host"
+        },
+        {
+          "name": [
+            "-v",
+            "--volume"
+          ],
+          "description": "Bind mount a volume (can be used multiple times)",
+          "args": {
+            "name": "volume"
+          }
+        },
+        {
+          "name": "-T",
+          "description": "Disable pseudo-tty allocation"
+        },
+        {
+          "name": [
+            "-w",
+            "--workdir"
+          ],
+          "description": "Working directory inside the container",
+          "args": {
+            "name": "workdir",
+            "template": "folders"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "service",
+          "description": "Service name"
+        },
+        {
+          "name": "command",
+          "description": "Command and its arguments"
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "exec",
+      "description": "Execute a command in a running container",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-d",
+            "--detach"
+          ],
+          "description": "Detached mode: Run container in the background, print new container name"
+        },
+        {
+          "name": "--privileged",
+          "description": "Give the process extended Linux capabilities inside the container"
+        },
+        {
+          "name": [
+            "-u",
+            "--user"
+          ],
+          "description": "Run as specified username or uid",
+          "args": {
+            "name": "user"
+          }
+        },
+        {
+          "name": "-T",
+          "description": "Disable pseudo-tty allocation"
+        },
+        {
+          "name": "--index",
+          "description": "Index of the container if there are multiple instances of a service",
+          "args": {
+            "name": "index"
+          }
+        },
+        {
+          "name": [
+            "-e",
+            "--env"
+          ],
+          "description": "Set an environment variable (can be used multiple times)",
+          "args": {
+            "name": "key"
+          }
+        },
+        {
+          "name": [
+            "-w",
+            "--workdir"
+          ],
+          "description": "Working directory inside the container",
+          "args": {
+            "name": "workdir",
+            "template": "folders"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "service",
+          "description": "Service name"
+        },
+        {
+          "name": "command",
+          "description": "Command and its arguments"
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "start",
+      "description": "Start specific services",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Affected services"
+        }
+      ]
+    },
+    {
+      "name": "stop",
+      "description": "Stop specific services",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-t",
+            "--timeout"
+          ],
+          "description": "Specify a shutdown timeout in seconds",
+          "args": {
+            "name": "timeout"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Affected services"
+        }
+      ]
+    },
+    {
+      "name": "restart",
+      "description": "Restart specific services",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-t",
+            "--timeout"
+          ],
+          "description": "Specify a shutdown timeout in seconds",
+          "args": {
+            "name": "timeout"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Affected services"
+        }
+      ],
+      "priority": 74
+    },
+    {
+      "name": "logs",
+      "description": "Show logs from services",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-f",
+            "--follow"
+          ],
+          "description": "Follow log output"
+        },
+        {
+          "name": [
+            "-l",
+            "--latest"
+          ],
+          "description": "Act on the latest container podman is aware of"
+        },
+        {
+          "name": [
+            "-n",
+            "--names"
+          ],
+          "description": "Output the container name in the log"
+        },
+        {
+          "name": "--since",
+          "description": "Show logs since TIMESTAMP",
+          "args": {
+            "name": "since"
+          }
+        },
+        {
+          "name": [
+            "-t",
+            "--timestamps"
+          ],
+          "description": "Show timestamps"
+        },
+        {
+          "name": "--tail",
+          "description": "Number of lines to show from the end of the logs for each container",
+          "args": {
+            "name": "tail"
+          }
+        },
+        {
+          "name": "--until",
+          "description": "Show logs until TIMESTAMP",
+          "args": {
+            "name": "until"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Service names"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "config",
+      "description": "Displays the compose file",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": "--no-normalize",
+          "description": "Don't normalize compose model"
+        },
+        {
+          "name": "--services",
+          "description": "Print the service names, one per line"
+        },
+        {
+          "name": [
+            "-q",
+            "--quiet"
+          ],
+          "description": "Do not print config, only parse"
+        }
+      ],
+      "args": [
+        {
+          "name": "config",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "port",
+      "description": "Prints the public port for a port binding",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": "--index",
+          "description": "Index of the container if there are multiple instances of a service",
+          "args": {
+            "name": "index"
+          }
+        },
+        {
+          "name": "--protocol",
+          "description": "Tcp or udp",
+          "args": {
+            "name": "tcp",
+            "suggestions": [
+              "tcp",
+              "udp"
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "service",
+          "description": "Service name"
+        },
+        {
+          "name": "private_port",
+          "description": "Private port"
+        }
+      ]
+    },
+    {
+      "name": "pause",
+      "description": "Pause all running containers",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Service names"
+        }
+      ]
+    },
+    {
+      "name": "unpause",
+      "description": "Unpause all running containers",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Service names"
+        }
+      ]
+    },
+    {
+      "name": "kill",
+      "description": "Kill one or more running containers with a specific signal",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-s",
+            "--signal"
+          ],
+          "description": "Signal to send to the container (default 'KILL')",
+          "args": {
+            "name": "signal"
+          }
+        },
+        {
+          "name": [
+            "-a",
+            "--all"
+          ],
+          "description": "Signal all running containers"
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Service names"
+        }
+      ]
+    },
+    {
+      "name": "stats",
+      "description": "Display percentage of CPU, memory, network I/O, block I/O and PIDs for services",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-i",
+            "--interval"
+          ],
+          "description": "Time in seconds between stats reports (default 5)",
+          "args": {
+            "name": "interval"
+          }
+        },
+        {
+          "name": "--no-reset",
+          "description": "Disable resetting the screen between intervals"
+        },
+        {
+          "name": "--no-stream",
+          "description": "Disable streaming stats and only pull the first result"
+        },
+        {
+          "name": [
+            "-f",
+            "--format"
+          ],
+          "description": "Pretty-print container statistics to JSON or using a Go template",
+          "args": {
+            "name": "format"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "services",
+          "description": "Service names"
+        }
+      ]
+    },
+    {
+      "name": "images",
+      "description": "List images used by the created containers",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-q",
+            "--quiet"
+          ],
+          "description": "Only display images IDs"
+        }
+      ],
+      "args": [
+        {
+          "name": "images"
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help message and exit"
+    },
+    {
+      "name": [
+        "-v",
+        "--version"
+      ],
+      "description": "Show version"
+    },
+    {
+      "name": "--in-pod",
+      "description": "Specify pod usage: 'true' - create/use a pod named pod_<project name> 'false' - do not use a pod '<name>' - create/use a custom pod with the given name",
+      "args": {
+        "name": "in_pod"
+      }
+    },
+    {
+      "name": "--pod-args",
+      "description": "Custom arguments to be passed to `podman pod`",
+      "args": {
+        "name": "pod_args"
+      }
+    },
+    {
+      "name": "--env-file",
+      "description": "Specify an alternate environment file",
+      "args": {
+        "name": "env_file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-f",
+        "--file"
+      ],
+      "description": "Specify an compose file or '-' to read from stdin",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--profile",
+      "description": "Specify a profile to enable",
+      "args": {
+        "name": "profile",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--project-name"
+      ],
+      "description": "Specify an alternate project name",
+      "args": {
+        "name": "project_name"
+      }
+    },
+    {
+      "name": "--podman-path",
+      "description": "Specify an alternate path to podman",
+      "args": {
+        "name": "podman_path"
+      }
+    },
+    {
+      "name": "--podman-args",
+      "description": "Custom global arguments to be passed to `podman`",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "--podman-pull-args",
+      "description": "Custom arguments to be passed to `podman pull`",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "--podman-push-args",
+      "description": "Custom arguments to be passed to `podman push`",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "--podman-build-args",
+      "description": "Custom arguments to be passed to `podman build`",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "--podman-inspect-args",
+      "description": "Custom arguments to be passed to `podman inspect`",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "--podman-run-args",
+      "description": "Custom arguments to be passed to `podman run`",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "--podman-start-args",
+      "description": "Custom arguments to be passed to `podman start`",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "--podman-stop-args",
+      "description": "Custom arguments to be passed to `podman stop`",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "--podman-rm-args",
+      "description": "Custom arguments to be passed to `podman rm`",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "--podman-volume-args",
+      "description": "Custom arguments to be passed to `podman volume`",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "--no-ansi",
+      "description": "Do not print ANSI control characters"
+    },
+    {
+      "name": "--no-cleanup",
+      "description": "Do not stop and remove existing pod & containers"
+    },
+    {
+      "name": "--dry-run",
+      "description": "No action"
+    },
+    {
+      "name": "--parallel",
+      "args": {
+        "name": "parallel"
+      }
+    },
+    {
+      "name": "--verbose",
+      "description": "Print debugging output"
+    }
+  ],
+  "args": [
+    {
+      "name": "in_pod"
+    },
+    {
+      "name": "pod_args"
+    },
+    {
+      "name": "env_file",
+      "template": "filepaths"
+    },
+    {
+      "name": "file",
+      "template": "filepaths"
+    }
+  ]
+}

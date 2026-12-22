@@ -1,0 +1,304 @@
+{
+  "name": "nmcli",
+  "description": "Control NetworkManager",
+  "subcommands": [
+    {
+      "name": [
+        "general",
+        "g"
+      ],
+      "description": "NetworkManager's general status and operations",
+      "subcommands": [
+        {
+          "name": "status"
+        },
+        {
+          "name": "hostname"
+        },
+        {
+          "name": "permissions"
+        },
+        {
+          "name": "logging"
+        },
+        {
+          "name": "reload"
+        }
+      ]
+    },
+    {
+      "name": [
+        "networking",
+        "n"
+      ],
+      "description": "Overall networking control",
+      "subcommands": [
+        {
+          "name": "on"
+        },
+        {
+          "name": "off"
+        },
+        {
+          "name": "connectivity"
+        }
+      ]
+    },
+    {
+      "name": [
+        "radio",
+        "r"
+      ],
+      "description": "NetworkManager radio switches",
+      "subcommands": [
+        {
+          "name": "all"
+        },
+        {
+          "name": "wifi"
+        },
+        {
+          "name": "wwan"
+        }
+      ]
+    },
+    {
+      "name": [
+        "connection",
+        "c"
+      ],
+      "description": "NetworkManager's connections",
+      "subcommands": [
+        {
+          "name": "show"
+        },
+        {
+          "name": "up"
+        },
+        {
+          "name": "down"
+        },
+        {
+          "name": "add"
+        },
+        {
+          "name": "modify"
+        },
+        {
+          "name": "clone"
+        },
+        {
+          "name": "edit"
+        },
+        {
+          "name": "delete"
+        },
+        {
+          "name": "monitor"
+        },
+        {
+          "name": "reload"
+        },
+        {
+          "name": "load"
+        },
+        {
+          "name": "import"
+        },
+        {
+          "name": "export"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": [
+        "device",
+        "d"
+      ],
+      "description": "Devices managed by NetworkManager",
+      "subcommands": [
+        {
+          "name": "status"
+        },
+        {
+          "name": "show"
+        },
+        {
+          "name": "set"
+        },
+        {
+          "name": "connect"
+        },
+        {
+          "name": "reapply"
+        },
+        {
+          "name": "modify"
+        },
+        {
+          "name": "disconnect"
+        },
+        {
+          "name": "delete"
+        },
+        {
+          "name": "monitor"
+        },
+        {
+          "name": "wifi"
+        },
+        {
+          "name": "lldp"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": [
+        "agent",
+        "a"
+      ],
+      "description": "NetworkManager secret agent or polkit agent",
+      "subcommands": [
+        {
+          "name": "secret"
+        },
+        {
+          "name": "polkit"
+        },
+        {
+          "name": "all"
+        }
+      ]
+    },
+    {
+      "name": [
+        "monitor",
+        "m"
+      ],
+      "description": "Monitor NetworkManager changes"
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-a",
+        "--ask"
+      ],
+      "description": "Ask for missing parameters"
+    },
+    {
+      "name": [
+        "-c",
+        "--colors"
+      ],
+      "description": "Whether to use colors in output",
+      "args": {
+        "name": "auto"
+      }
+    },
+    {
+      "name": [
+        "-e",
+        "--escape"
+      ],
+      "description": "Escape columns separators in values",
+      "args": {
+        "name": "yes"
+      }
+    },
+    {
+      "name": [
+        "-f",
+        "--fields"
+      ],
+      "description": "Specify fields to output",
+      "args": {
+        "name": "field",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": [
+        "-g",
+        "--get-values"
+      ],
+      "description": "Shortcut for -m tabular -t -f",
+      "args": {
+        "name": "field",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print this help"
+    },
+    {
+      "name": [
+        "-m",
+        "--mode"
+      ],
+      "description": "Output mode",
+      "args": {
+        "name": "tabular"
+      }
+    },
+    {
+      "name": [
+        "-o",
+        "--overview"
+      ],
+      "description": "Overview mode"
+    },
+    {
+      "name": [
+        "-p",
+        "--pretty"
+      ],
+      "description": "Pretty output"
+    },
+    {
+      "name": [
+        "-s",
+        "--show-secrets"
+      ],
+      "description": "Allow displaying passwords"
+    },
+    {
+      "name": [
+        "-t",
+        "--terse"
+      ],
+      "description": "Terse output"
+    },
+    {
+      "name": [
+        "-v",
+        "--version"
+      ],
+      "description": "Show program version"
+    },
+    {
+      "name": [
+        "-w",
+        "--wait"
+      ],
+      "description": "Set timeout waiting for finishing operations",
+      "args": {
+        "name": "seconds"
+      }
+    }
+  ],
+  "args": [
+    {
+      "name": "object"
+    },
+    {
+      "name": "help"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 //! values no spec can list because they live in the user's project or system: git refs and
 //! make targets are read from the files that hold them, nothing runs. docker and podman
 //! objects come from the program's own listing (`docker image ls --format ...`), bounded like
-//! a help probe and kept for a few seconds
+//! a help probe and kept for a few seconds. ssh hosts, systemd units, processes, users and
+//! groups are read from the files and folders that hold them, nothing runs
 
 use std::{
     collections::HashMap,
@@ -30,15 +31,250 @@ impl Value {
     }
 }
 
-/// values of a `git:`, `make:`, `docker:` or `podman:` template, none for other templates
-pub fn values(template: &str, cwd: &Path, path_var: &str) -> Option<Vec<Value>> {
+/// values of a `git:`, `make:`, `docker:`, `podman:`, `ssh:`, `systemd:`, `processes:` or
+/// `accounts:` template, none for other templates
+pub fn values(
+    template: &str,
+    cwd: &Path,
+    path_var: &str,
+    home: Option<&Path>,
+) -> Option<Vec<Value>> {
     let (source, kind) = template.split_once(':')?;
     match source {
         "git" => Some(git(kind, cwd)),
         "make" if kind == "targets" => Some(make_targets(cwd)),
         "docker" | "podman" => Some(containers(source, kind, path_var).to_vec()),
+        "ssh" => Some(ssh(kind, home, Path::new("/etc/ssh"))),
+        "systemd" if kind == "units" => Some(systemd_units(&unit_dirs(home))),
+        "processes" => Some(processes(kind, Path::new("/proc"))),
+        "accounts" => Some(accounts(kind, Path::new("/etc"))),
         _ => None,
     }
+}
+
+/// sorted by name, the first of equal names kept
+fn sorted(mut values: Vec<Value>) -> Vec<Value> {
+    values.sort_by(|a, b| a.name.cmp(&b.name));
+    values.dedup_by(|a, b| a.name == b.name);
+    values
+}
+
+// a config that includes itself must not loop
+const MAX_SSH_CONFIGS: usize = 32;
+
+/// hosts of the ssh configs and known_hosts. `remotes` gives `host:`, for scp and rsync
+fn ssh(kind: &str, home: Option<&Path>, etc_ssh: &Path) -> Vec<Value> {
+    let hosts = ssh_hosts(home, etc_ssh);
+    match kind {
+        "hosts" => hosts,
+        "remotes" => hosts
+            .into_iter()
+            .map(|host| Value {
+                name: format!("{}:", host.name),
+                ..host
+            })
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
+fn ssh_hosts(home: Option<&Path>, etc_ssh: &Path) -> Vec<Value> {
+    let user_ssh = home.map(|home| home.join(".ssh"));
+    // each config with the folder its relative includes start at
+    let mut configs: Vec<(PathBuf, PathBuf)> = Vec::new();
+    if let Some(dir) = &user_ssh {
+        configs.push((dir.join("config"), dir.clone()));
+    }
+    configs.push((etc_ssh.join("ssh_config"), etc_ssh.to_path_buf()));
+    let mut hosts = Vec::new();
+    let mut ix = 0;
+    while let Some((path, base)) = configs.get(ix).cloned()
+        && ix < MAX_SSH_CONFIGS
+    {
+        ix += 1;
+        let text = std::fs::read_to_string(&path).unwrap_or_default();
+        for line in text.lines() {
+            let Some((key, rest)) = line
+                .trim()
+                .split_once(|c: char| c.is_whitespace() || c == '=')
+            else {
+                continue;
+            };
+            match key.to_ascii_lowercase().as_str() {
+                // patterns match hosts, they aren't one
+                "host" => hosts.extend(
+                    rest.split_whitespace()
+                        .filter(|name| !name.contains(['*', '?', '!']))
+                        .map(|name| Value::new(name, Some("host"))),
+                ),
+                "include" => {
+                    for pattern in rest.split_whitespace() {
+                        let found = ssh_include(pattern, &base, home);
+                        configs.extend(found.into_iter().map(|path| (path, base.clone())));
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    if let Some(dir) = &user_ssh {
+        let text = std::fs::read_to_string(dir.join("known_hosts")).unwrap_or_default();
+        for line in text.lines() {
+            let mut fields = line.split_whitespace();
+            let first = match fields.next() {
+                Some(marker) if marker.starts_with('@') => fields.next(),
+                first => first,
+            };
+            // hashed names (`|1|...`) can't be read back
+            let Some(names) = first.filter(|names| !names.starts_with(['|', '#'])) else {
+                continue;
+            };
+            for name in names.split(',') {
+                // `[host]:port`
+                let name = name
+                    .strip_prefix('[')
+                    .and_then(|rest| rest.split_once(']'))
+                    .map_or(name, |(host, _)| host);
+                hosts.push(Value::new(name, Some("known host")));
+            }
+        }
+    }
+    sorted(hosts)
+}
+
+/// the files an `Include` names, with one `*` in the file name at most
+fn ssh_include(pattern: &str, base: &Path, home: Option<&Path>) -> Vec<PathBuf> {
+    let path = match (pattern.strip_prefix("~/"), home) {
+        (Some(rest), Some(home)) => home.join(rest),
+        (Some(_), None) => return Vec::new(),
+        (None, _) => base.join(pattern),
+    };
+    let name = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .unwrap_or("");
+    let Some((head, tail)) = name.split_once('*') else {
+        return vec![path];
+    };
+    let Some(Ok(entries)) = path.parent().map(std::fs::read_dir) else {
+        return Vec::new();
+    };
+    let mut found: Vec<PathBuf> = entries
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| {
+            path.file_name()
+                .and_then(|name| name.to_str())
+                .is_some_and(|name| {
+                    name.len() >= head.len() + tail.len()
+                        && name.starts_with(head)
+                        && name.ends_with(tail)
+                })
+        })
+        .collect();
+    found.sort();
+    found
+}
+
+const UNIT_TYPES: &[&str] = &[
+    "service",
+    "socket",
+    "target",
+    "timer",
+    "mount",
+    "automount",
+    "path",
+    "slice",
+    "swap",
+    "device",
+    "scope",
+];
+
+/// where systemd looks for system and user units
+fn unit_dirs(home: Option<&Path>) -> Vec<PathBuf> {
+    let mut dirs: Vec<PathBuf> = [
+        "/etc/systemd/system",
+        "/run/systemd/system",
+        "/usr/local/lib/systemd/system",
+        "/usr/lib/systemd/system",
+        "/lib/systemd/system",
+        "/etc/systemd/user",
+        "/usr/lib/systemd/user",
+    ]
+    .iter()
+    .map(PathBuf::from)
+    .collect();
+    dirs.extend(home.map(|home| home.join(".config/systemd/user")));
+    dirs
+}
+
+/// unit files by name, with their type. `.wants` and `.d` folders aren't units
+fn systemd_units(dirs: &[PathBuf]) -> Vec<Value> {
+    let mut units = Vec::new();
+    for entry in dirs
+        .iter()
+        .filter_map(|dir| std::fs::read_dir(dir).ok())
+        .flatten()
+        .flatten()
+    {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if let Some((_, kind)) = name.rsplit_once('.')
+            && UNIT_TYPES.contains(&kind)
+        {
+            let kind = kind.to_string();
+            units.push(Value::new(name, Some(&kind)));
+        }
+    }
+    sorted(units)
+}
+
+/// running processes: `pids` with their names, or `names`. kernel threads have no command
+/// line and can't be killed, so they are left out
+fn processes(kind: &str, proc: &Path) -> Vec<Value> {
+    let Ok(entries) = std::fs::read_dir(proc) else {
+        return Vec::new();
+    };
+    let mut found: Vec<(u32, String)> = entries
+        .flatten()
+        .filter_map(|entry| {
+            let pid = entry.file_name().to_str()?.parse().ok()?;
+            let cmdline = std::fs::read(entry.path().join("cmdline")).ok()?;
+            let name = std::fs::read_to_string(entry.path().join("comm")).ok()?;
+            (!cmdline.is_empty()).then(|| (pid, name.trim().to_string()))
+        })
+        .collect();
+    found.sort_unstable();
+    match kind {
+        "pids" => found
+            .into_iter()
+            .map(|(pid, name)| Value::new(pid.to_string(), Some(&name)))
+            .collect(),
+        "names" => sorted(
+            found
+                .into_iter()
+                .map(|(_, name)| Value::new(name, Some("process")))
+                .collect(),
+        ),
+        _ => Vec::new(),
+    }
+}
+
+/// `users` from passwd or `groups` from group
+fn accounts(kind: &str, etc: &Path) -> Vec<Value> {
+    let (file, description) = match kind {
+        "users" => ("passwd", "user"),
+        "groups" => ("group", "group"),
+        _ => return Vec::new(),
+    };
+    let text = std::fs::read_to_string(etc.join(file)).unwrap_or_default();
+    sorted(
+        text.lines()
+            .filter(|line| !line.starts_with('#'))
+            .filter_map(|line| line.split(':').next())
+            .filter(|name| !name.is_empty())
+            .map(|name| Value::new(name, Some(description)))
+            .collect(),
+    )
 }
 
 /// the git folder the repository's refs are in, the common one of a worktree
@@ -326,7 +562,7 @@ mod tests {
     }
 
     fn git_values(kind: &str, cwd: &Path) -> Vec<Value> {
-        values(&format!("git:{kind}"), cwd, "").unwrap()
+        values(&format!("git:{kind}"), cwd, "", None).unwrap()
     }
 
     #[test]
@@ -338,11 +574,11 @@ mod tests {
              build test:\n\t@echo a: b\n%.o: %.c\n$(OUT): x\ninstall:: all\n",
         )
         .unwrap();
-        let targets = values("make:targets", &dir, "").unwrap();
+        let targets = values("make:targets", &dir, "", None).unwrap();
         assert_eq!(names(&targets), ["all", "build", "test", "install"]);
         assert_eq!(targets[0].description.as_deref(), Some("build everything"));
         assert!(
-            values("make:targets", &dir.join("none"), "")
+            values("make:targets", &dir.join("none"), "", None)
                 .unwrap()
                 .is_empty()
         );
@@ -353,7 +589,7 @@ mod tests {
     fn listings_drop_untagged_images() {
         let parsed = parse_listing("b:latest\n<none>:<none>\na:1\n\nb:latest\n", "image");
         assert_eq!(names(&parsed), ["a:1", "b:latest"]);
-        assert_eq!(values("other:x", Path::new("/"), ""), None);
+        assert_eq!(values("other:x", Path::new("/"), "", None), None);
     }
 
     #[cfg(unix)]
@@ -372,6 +608,82 @@ mod tests {
         // a failing listing and an unknown program give nothing
         assert!(list_containers("podman", "images", &path_var).is_empty());
         assert!(list_containers("docker", "volumes", &path_var).is_empty());
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn ssh_hosts_come_from_configs_includes_and_known_hosts() {
+        let dir = temp("ssh");
+        let (home, etc) = (dir.join("home"), dir.join("etc"));
+        std::fs::create_dir_all(home.join(".ssh/conf.d")).unwrap();
+        std::fs::create_dir_all(&etc).unwrap();
+        std::fs::write(
+            home.join(".ssh/config"),
+            "Host box web\n  User me\nHost *.lan !x\nInclude conf.d/*.conf\nInclude config\n",
+        )
+        .unwrap();
+        std::fs::write(home.join(".ssh/conf.d/a.conf"), "host=lab\n").unwrap();
+        std::fs::write(home.join(".ssh/conf.d/b.txt"), "Host skipped\n").unwrap();
+        std::fs::write(etc.join("ssh_config"), "Host sys\n").unwrap();
+        std::fs::write(
+            home.join(".ssh/known_hosts"),
+            "box,10.0.0.1 ssh-ed25519 k\n[git.x]:2222 ssh-rsa k\n|1|ab= ssh-rsa k\n\
+             @cert-authority ca ssh-rsa k\n",
+        )
+        .unwrap();
+        let hosts = ssh("hosts", Some(&home), &etc);
+        assert_eq!(
+            names(&hosts),
+            ["10.0.0.1", "box", "ca", "git.x", "lab", "sys", "web"]
+        );
+        // a config's host wins over the same known host
+        assert_eq!(hosts[1].description.as_deref(), Some("host"));
+        assert_eq!(names(&ssh("remotes", Some(&home), &etc))[1], "box:");
+        assert_eq!(names(&ssh("hosts", None, &etc)), ["sys"]);
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn units_processes_and_accounts_are_read_from_files() {
+        let dir = temp("system");
+        let units = dir.join("units");
+        std::fs::create_dir_all(units.join("multi-user.target.wants")).unwrap();
+        std::fs::create_dir_all(units.join("sshd.service.d")).unwrap();
+        for name in ["sshd.service", "getty@.service", "backup.timer", "README"] {
+            std::fs::write(units.join(name), "").unwrap();
+        }
+        let found = systemd_units(&[units, dir.join("none")]);
+        assert_eq!(
+            names(&found),
+            ["backup.timer", "getty@.service", "sshd.service"]
+        );
+        assert_eq!(found[0].description.as_deref(), Some("timer"));
+
+        let proc = dir.join("proc");
+        for (pid, comm, cmdline) in [
+            ("42", "bash", "bash\0"),
+            ("7", "bash", "-bash\0"),
+            ("2", "kthreadd", ""),
+        ] {
+            std::fs::create_dir_all(proc.join(pid)).unwrap();
+            std::fs::write(proc.join(pid).join("comm"), format!("{comm}\n")).unwrap();
+            std::fs::write(proc.join(pid).join("cmdline"), cmdline).unwrap();
+        }
+        std::fs::create_dir_all(proc.join("self")).unwrap();
+        let pids = processes("pids", &proc);
+        assert_eq!(names(&pids), ["7", "42"]);
+        assert_eq!(pids[0].description.as_deref(), Some("bash"));
+        assert_eq!(names(&processes("names", &proc)), ["bash"]);
+
+        std::fs::write(
+            dir.join("passwd"),
+            "root:x:0:0::/root:/bin/sh\n#c\nme:x:1000:1000::/h:/bin/sh\n",
+        )
+        .unwrap();
+        std::fs::write(dir.join("group"), "wheel:x:10:me\nroot:x:0:\n").unwrap();
+        assert_eq!(names(&accounts("users", &dir)), ["me", "root"]);
+        assert_eq!(names(&accounts("groups", &dir)), ["root", "wheel"]);
+        assert!(accounts("other", &dir).is_empty());
         std::fs::remove_dir_all(&dir).ok();
     }
 }

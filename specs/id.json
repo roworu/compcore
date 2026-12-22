@@ -1,0 +1,93 @@
+{
+  "name": "id",
+  "description": "Print user and group IDs",
+  "options": [
+    {
+      "name": [
+        "-a",
+        "--ignore"
+      ],
+      "description": "Ignore, for compatibility with other versions"
+    },
+    {
+      "name": "-A",
+      "description": "Display the process audit user ID and other process audit properties, which requires privilege (not available on Linux)"
+    },
+    {
+      "name": [
+        "-u",
+        "--user"
+      ],
+      "description": "Display only the effective user ID as a number"
+    },
+    {
+      "name": [
+        "-g",
+        "--group"
+      ],
+      "description": "Display only the effective group ID as a number"
+    },
+    {
+      "name": [
+        "-G",
+        "--groups"
+      ],
+      "description": "Display only the different group IDs as white-space separated numbers, in no particular order"
+    },
+    {
+      "name": "-p",
+      "description": "Make the output human-readable"
+    },
+    {
+      "name": [
+        "-n",
+        "--name"
+      ],
+      "description": "Display the name of the user or group ID for the -G, -g and -u options instead of the number"
+    },
+    {
+      "name": "-P",
+      "description": "Display the id as a password file entry"
+    },
+    {
+      "name": [
+        "-r",
+        "--real"
+      ],
+      "description": "Display the real ID for the -G, -g and -u options instead of the effective ID"
+    },
+    {
+      "name": [
+        "-z",
+        "--zero"
+      ],
+      "description": "Delimit entries with NUL characters, not whitespace"
+    },
+    {
+      "name": [
+        "-Z",
+        "--context"
+      ],
+      "description": "Print only the security context of the process (not enabled)"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print version"
+    }
+  ],
+  "args": {
+    "name": "user",
+    "template": "accounts:users",
+    "isOptional": true
+  }
+}

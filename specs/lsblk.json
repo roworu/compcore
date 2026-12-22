@@ -1,0 +1,305 @@
+{
+  "name": "lsblk",
+  "description": "List block devices",
+  "options": [
+    {
+      "name": [
+        "-A",
+        "--noempty"
+      ],
+      "description": "Don't print empty devices"
+    },
+    {
+      "name": [
+        "-D",
+        "--discard"
+      ],
+      "description": "Print discard capabilities"
+    },
+    {
+      "name": [
+        "-E",
+        "--dedup",
+        "-duplicate"
+      ],
+      "args": {
+        "name": "column"
+      }
+    },
+    {
+      "name": [
+        "-I",
+        "--include"
+      ],
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": [
+        "-J",
+        "--json"
+      ],
+      "description": "Use JSON output format"
+    },
+    {
+      "name": [
+        "-M",
+        "--merge"
+      ],
+      "description": "Group parents of sub-trees (RAIDs, Multi-path)"
+    },
+    {
+      "name": [
+        "-O",
+        "--output-all"
+      ],
+      "description": "Output all columns"
+    },
+    {
+      "name": [
+        "-P",
+        "--pairs"
+      ],
+      "description": "Use key=\"value\" output format"
+    },
+    {
+      "name": [
+        "-Q",
+        "--filter"
+      ],
+      "description": "Print only lines matching the expression",
+      "args": {
+        "name": "expr"
+      }
+    },
+    {
+      "name": "--highlight",
+      "args": {
+        "name": "expr"
+      }
+    },
+    {
+      "name": "--ct-filter",
+      "args": {
+        "name": "expr"
+      }
+    },
+    {
+      "name": "--ct",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-S",
+        "--scsi"
+      ],
+      "description": "Output info about SCSI devices"
+    },
+    {
+      "name": [
+        "-N",
+        "--nvme"
+      ],
+      "description": "Output info about NVMe devices"
+    },
+    {
+      "name": [
+        "-v",
+        "--virtio"
+      ],
+      "description": "Output info about virtio devices"
+    },
+    {
+      "name": [
+        "-T",
+        "--tree"
+      ],
+      "args": {
+        "name": "column",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
+        "-a",
+        "--all"
+      ],
+      "description": "Print all devices"
+    },
+    {
+      "name": [
+        "-b",
+        "--bytes"
+      ],
+      "description": "Print SIZE in bytes instead of a human-readable format"
+    },
+    {
+      "name": [
+        "-d",
+        "--nodeps"
+      ],
+      "description": "Don't print slaves or holders"
+    },
+    {
+      "name": [
+        "-e",
+        "--exclude"
+      ],
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": [
+        "-f",
+        "--fs"
+      ],
+      "description": "Output info about filesystems"
+    },
+    {
+      "name": [
+        "-i",
+        "--ascii"
+      ],
+      "description": "Use ascii characters only"
+    },
+    {
+      "name": [
+        "-l",
+        "--list"
+      ],
+      "description": "Use list format output"
+    },
+    {
+      "name": [
+        "-m",
+        "--perms"
+      ],
+      "description": "Output info about permissions"
+    },
+    {
+      "name": [
+        "-n",
+        "--noheadings"
+      ],
+      "description": "Don't print headings"
+    },
+    {
+      "name": [
+        "-o",
+        "--output"
+      ],
+      "description": "Output columns (see --list-columns)",
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--paths"
+      ],
+      "description": "Print complete device path"
+    },
+    {
+      "name": [
+        "-r",
+        "--raw"
+      ],
+      "description": "Use raw output format"
+    },
+    {
+      "name": [
+        "-s",
+        "--inverse"
+      ],
+      "description": "Inverse dependencies"
+    },
+    {
+      "name": [
+        "-t",
+        "--topology"
+      ],
+      "description": "Output info about topology"
+    },
+    {
+      "name": [
+        "-w",
+        "--width"
+      ],
+      "description": "Specifies output width as number of characters",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": [
+        "-x",
+        "--sort"
+      ],
+      "description": "Sort output by <column>",
+      "args": {
+        "name": "column"
+      }
+    },
+    {
+      "name": [
+        "-y",
+        "--shell"
+      ],
+      "description": "Use column names that can be used as shell variables"
+    },
+    {
+      "name": [
+        "-z",
+        "--zoned"
+      ],
+      "description": "Print zone related information"
+    },
+    {
+      "name": "--sysroot",
+      "description": "Use specified directory as system root",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--properties-by",
+      "description": "Methods used to gather data",
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": [
+        "-H",
+        "--list-columns"
+      ],
+      "description": "List the available columns"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Display this help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Display version"
+    }
+  ],
+  "args": {
+    "name": "device",
+    "template": "filepaths",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

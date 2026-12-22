@@ -1,0 +1,243 @@
+{
+  "name": "loginctl",
+  "description": "Control the systemd login manager",
+  "subcommands": [
+    {
+      "name": "list-sessions",
+      "description": "List sessions"
+    },
+    {
+      "name": "session-status",
+      "description": "Show session status"
+    },
+    {
+      "name": "show-session",
+      "description": "Show properties of sessions or the manager"
+    },
+    {
+      "name": "activate",
+      "description": "Activate a session"
+    },
+    {
+      "name": "lock-session",
+      "description": "Screen lock one or more sessions"
+    },
+    {
+      "name": "unlock-session",
+      "description": "Screen unlock one or more sessions"
+    },
+    {
+      "name": "lock-sessions",
+      "description": "Screen lock all current sessions"
+    },
+    {
+      "name": "unlock-sessions",
+      "description": "Screen unlock all current sessions"
+    },
+    {
+      "name": "terminate-session",
+      "description": "Terminate one or more sessions"
+    },
+    {
+      "name": "kill-session",
+      "description": "Send signal to processes of a session"
+    },
+    {
+      "name": "list-users",
+      "description": "List users"
+    },
+    {
+      "name": "user-status",
+      "description": "Show user status"
+    },
+    {
+      "name": "show-user",
+      "description": "Show properties of users or the manager"
+    },
+    {
+      "name": "enable-linger",
+      "description": "Enable linger state of one or more users"
+    },
+    {
+      "name": "disable-linger"
+    },
+    {
+      "name": "terminate-user",
+      "description": "Terminate all sessions of one or more users"
+    },
+    {
+      "name": "kill-user",
+      "description": "Send signal to processes of a user"
+    },
+    {
+      "name": "list-seats",
+      "description": "List seats"
+    },
+    {
+      "name": "seat-status",
+      "description": "Show seat status"
+    },
+    {
+      "name": "show-seat",
+      "description": "Show properties of seats or the manager"
+    },
+    {
+      "name": "attach",
+      "description": "Attach one or more devices to a seat"
+    },
+    {
+      "name": "flush-devices",
+      "description": "Flush all device associations"
+    },
+    {
+      "name": "terminate-seat",
+      "description": "Terminate all sessions on one or more seats"
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help",
+      "isPersistent": true
+    },
+    {
+      "name": "--version",
+      "description": "Show package version",
+      "isPersistent": true
+    },
+    {
+      "name": "--no-pager",
+      "description": "Do not pipe output into a pager",
+      "isPersistent": true
+    },
+    {
+      "name": "--no-legend",
+      "description": "Do not show the headers and footers",
+      "isPersistent": true
+    },
+    {
+      "name": "--no-ask-password",
+      "description": "Don't prompt for password",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-H",
+        "--host"
+      ],
+      "description": "Operate on remote host",
+      "args": {
+        "name": "user"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-M",
+        "--machine"
+      ],
+      "description": "Operate on local container",
+      "args": {
+        "name": "container"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-p",
+        "--property"
+      ],
+      "description": "Show only properties by this name",
+      "args": {
+        "name": "name"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "-P",
+      "description": "Equivalent to --value --property=NAME",
+      "args": {
+        "name": "name"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-a",
+        "--all"
+      ],
+      "description": "Show all properties, including empty ones",
+      "isPersistent": true
+    },
+    {
+      "name": "--value",
+      "description": "When showing properties, only print the value",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-l",
+        "--full"
+      ],
+      "description": "Do not ellipsize output",
+      "isPersistent": true
+    },
+    {
+      "name": "--kill-whom",
+      "description": "Whom to send signal to",
+      "args": {
+        "name": "whom"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-s",
+        "--signal"
+      ],
+      "description": "Which signal to send",
+      "args": {
+        "name": "signal"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-n",
+        "--lines"
+      ],
+      "description": "Number of journal entries to show",
+      "args": {
+        "name": "integer"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--json",
+      "description": "Generate JSON output for list-sessions/users/seats (takes one of pretty, short, or off)",
+      "args": {
+        "name": "mode"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "-j",
+      "description": "Same as --json=pretty on tty, --json=short otherwise",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-o",
+        "--output"
+      ],
+      "description": "Change journal output mode (short, short-precise, short-iso, short-iso-precise, short-full, short-monotonic, short-unix, short-delta, json, json-pretty, json-sse, json-seq, cat, verbose, export, with-unit)",
+      "args": {
+        "name": "mode"
+      },
+      "isPersistent": true
+    }
+  ]
+}

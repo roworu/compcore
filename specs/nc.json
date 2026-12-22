@@ -1,0 +1,208 @@
+{
+ "name": "nc",
+ "description": "Read and write data across network connections",
+ "options": [
+  {
+   "name": "-4",
+   "description": "Use IPv4"
+  },
+  {
+   "name": "-6",
+   "description": "Use IPv6"
+  },
+  {
+   "name": "-b",
+   "description": "Allow broadcast"
+  },
+  {
+   "name": "-C",
+   "description": "Send CRLF as line-ending"
+  },
+  {
+   "name": "-D",
+   "description": "Enable the debug socket option"
+  },
+  {
+   "name": "-d",
+   "description": "Detach from stdin"
+  },
+  {
+   "name": "-F",
+   "description": "Pass socket fd"
+  },
+  {
+   "name": "-h",
+   "description": "Print help"
+  },
+  {
+   "name": "-I",
+   "description": "TCP receive buffer length",
+   "args": {
+    "name": "length"
+   }
+  },
+  {
+   "name": "-i",
+   "description": "Delay between lines sent and ports scanned",
+   "args": {
+    "name": "interval"
+   }
+  },
+  {
+   "name": "-k",
+   "description": "Keep inbound sockets open for multiple connects"
+  },
+  {
+   "name": "-l",
+   "description": "Listen for inbound connects"
+  },
+  {
+   "name": "-M",
+   "description": "Outgoing TTL or hop limit",
+   "args": {
+    "name": "ttl"
+   }
+  },
+  {
+   "name": "-m",
+   "description": "Minimum incoming TTL or hop limit",
+   "args": {
+    "name": "minttl"
+   }
+  },
+  {
+   "name": "-N",
+   "description": "Shut down the socket after EOF on stdin"
+  },
+  {
+   "name": "-n",
+   "description": "Don't resolve names or ports"
+  },
+  {
+   "name": "-O",
+   "description": "TCP send buffer length",
+   "args": {
+    "name": "length"
+   }
+  },
+  {
+   "name": "-P",
+   "description": "Username for proxy authentication",
+   "args": {
+    "name": "proxyuser"
+   }
+  },
+  {
+   "name": "-p",
+   "description": "Local port for remote connects",
+   "args": {
+    "name": "port"
+   }
+  },
+  {
+   "name": "-q",
+   "description": "Quit this many seconds after EOF on stdin",
+   "args": {
+    "name": "secs"
+   }
+  },
+  {
+   "name": "-r",
+   "description": "Randomize remote ports"
+  },
+  {
+   "name": "-S",
+   "description": "Enable the TCP MD5 signature option"
+  },
+  {
+   "name": "-s",
+   "description": "Local source address",
+   "args": {
+    "name": "sourceaddr"
+   }
+  },
+  {
+   "name": "-T",
+   "description": "TOS value",
+   "args": {
+    "name": "keyword"
+   }
+  },
+  {
+   "name": "-t",
+   "description": "Answer TELNET negotiation"
+  },
+  {
+   "name": "-U",
+   "description": "Use a UNIX domain socket"
+  },
+  {
+   "name": "-u",
+   "description": "UDP mode"
+  },
+  {
+   "name": "-V",
+   "description": "Routing table",
+   "args": {
+    "name": "rtable"
+   }
+  },
+  {
+   "name": "-v",
+   "description": "Verbose"
+  },
+  {
+   "name": "-W",
+   "description": "Quit after receiving this many packets",
+   "args": {
+    "name": "recvlimit"
+   }
+  },
+  {
+   "name": "-w",
+   "description": "Timeout for connects and final reads",
+   "args": {
+    "name": "timeout"
+   }
+  },
+  {
+   "name": "-X",
+   "description": "Proxy protocol",
+   "args": {
+    "name": "proto",
+    "suggestions": [
+     "4",
+     "4A",
+     "5",
+     "connect"
+    ]
+   }
+  },
+  {
+   "name": "-x",
+   "description": "Proxy address and port",
+   "args": {
+    "name": "addr[:port]"
+   }
+  },
+  {
+   "name": "-Z",
+   "description": "DCCP mode"
+  },
+  {
+   "name": "-z",
+   "description": "Scan without sending data"
+  }
+ ],
+ "args": [
+  {
+   "name": "destination",
+   "template": "ssh:hosts",
+   "isOptional": true
+  },
+  {
+   "name": "port",
+   "isOptional": true
+  }
+ ]
+}

@@ -68,6 +68,21 @@
     },
     {
       "name": [
+        "--inc-recursive",
+        "--i-r"
+      ],
+      "description": "Enable incremental recursion"
+    },
+    {
+      "name": "--no-inc-recursive",
+      "description": "Disable incremental recursion"
+    },
+    {
+      "name": "--no-i-r",
+      "description": "Same as --no-inc-recursive"
+    },
+    {
+      "name": [
         "--relative",
         "-R"
       ],
@@ -75,7 +90,7 @@
     },
     {
       "name": "--no-implied-dirs",
-      "description": "Don't send implied dirs with --relative"
+      "description": "Don't send implied directories with --relative"
     },
     {
       "name": [
@@ -125,11 +140,12 @@
       "description": "Transfer directories without recursing"
     },
     {
-      "name": [
-        "--old-dirs",
-        "--old-d"
-      ],
+      "name": "--old-dirs",
       "description": "Works like --dirs when talking to old rsync"
+    },
+    {
+      "name": "--old-d",
+      "description": "Same as --old-dirs"
     },
     {
       "name": "--mkpath",
@@ -147,7 +163,7 @@
         "--copy-links",
         "-L"
       ],
-      "description": "Transform symlink into referent file/dir"
+      "description": "Transform symlink into referent file/directory"
     },
     {
       "name": "--copy-unsafe-links",
@@ -158,6 +174,18 @@
       "description": "Ignore symlinks that point outside the tree"
     },
     {
+      "name": "--insecure-links",
+      "description": "Follow attacker-owned symlinks in operator paths"
+    },
+    {
+      "name": "--confine-root",
+      "description": "Refuse operator paths resolving outside DIR",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
       "name": "--munge-links",
       "description": "Munge symlinks to make them safe & unusable"
     },
@@ -166,14 +194,14 @@
         "--copy-dirlinks",
         "-k"
       ],
-      "description": "Transform symlink to dir into referent dir"
+      "description": "Transform symlink to directory into referent directory"
     },
     {
       "name": [
         "--keep-dirlinks",
         "-K"
       ],
-      "description": "Treat symlinked dir on receiver as dir"
+      "description": "Treat symlinked directory on receiver as directory"
     },
     {
       "name": [
@@ -246,6 +274,10 @@
     {
       "name": "--specials",
       "description": "Preserve special files"
+    },
+    {
+      "name": "--drop-D",
+      "description": "Receiver refuses to create devices/specials"
     },
     {
       "name": "-D",
@@ -324,6 +356,13 @@
       "description": "Copy files whole (w/o delta-xfer algorithm)"
     },
     {
+      "name": [
+        "--no-whole-file",
+        "--no-W"
+      ],
+      "description": "Use the delta-xfer algorithm"
+    },
+    {
       "name": "--checksum-choice",
       "description": "Choose the checksum algorithm (aka --cc)",
       "args": {
@@ -369,12 +408,16 @@
       "description": "Skip creating new files on receiver"
     },
     {
+      "name": "--ignore-non-existing",
+      "description": "Skip creating new files on receiver"
+    },
+    {
       "name": "--ignore-existing",
       "description": "Skip updating files that exist on receiver"
     },
     {
       "name": "--remove-source-files",
-      "description": "Sender removes synchronized files (non-dir)"
+      "description": "Sender removes synchronized files (non-directory)"
     },
     {
       "name": "--del",
@@ -382,7 +425,7 @@
     },
     {
       "name": "--delete",
-      "description": "Delete extraneous files from dest dirs"
+      "description": "Delete extraneous files from dest directories"
     },
     {
       "name": "--delete-before",
@@ -402,15 +445,15 @@
     },
     {
       "name": "--delete-excluded",
-      "description": "Also delete excluded files from dest dirs"
+      "description": "Also delete excluded files from dest directories"
     },
     {
       "name": "--ignore-missing-args",
-      "description": "Ignore missing source args without error"
+      "description": "Ignore missing source arguments without error"
     },
     {
       "name": "--delete-missing-args",
-      "description": "Delete missing source args from destination"
+      "description": "Delete missing source arguments from destination"
     },
     {
       "name": "--ignore-errors",
@@ -418,7 +461,7 @@
     },
     {
       "name": "--force",
-      "description": "Force deletion of dirs even if not empty"
+      "description": "Force deletion of directories even if not empty"
     },
     {
       "name": "--max-delete",
@@ -463,6 +506,10 @@
     {
       "name": "--delay-updates",
       "description": "Put all updated files into place at end"
+    },
+    {
+      "name": "--delay-symlinks",
+      "description": "Create symlinks after all files are in place"
     },
     {
       "name": [
@@ -592,6 +639,13 @@
       }
     },
     {
+      "name": "--compress-threads",
+      "description": "Explicitly set compression threads (aka --zt)",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
       "name": "--skip-compress",
       "description": "Skip compressing files with suffix in LIST",
       "args": {
@@ -666,14 +720,14 @@
     },
     {
       "name": "--old-args",
-      "description": "Disable the modern arg-protection idiom"
+      "description": "Disable the modern argument-protection idiom"
     },
     {
       "name": [
         "--secluded-args",
         "-s"
       ],
-      "description": "Use the protocol to safely send the args"
+      "description": "Use the protocol to safely send the arguments"
     },
     {
       "name": "--trust-sender",
@@ -888,6 +942,17 @@
       "description": "Prefer IPv6"
     },
     {
+      "name": "--nice",
+      "description": "Adjust rsync CPU and I/O priorities",
+      "args": {
+        "name": "settings"
+      }
+    },
+    {
+      "name": "--no-nice",
+      "description": "Clear earlier --nice settings"
+    },
+    {
       "name": [
         "--version",
         "-V"
@@ -908,17 +973,26 @@
   "args": [
     {
       "name": "src",
-      "template": "filepaths"
+      "template": [
+        "filepaths",
+        "ssh:remotes"
+      ]
     },
     {
       "name": "src",
-      "template": "filepaths",
+      "template": [
+        "filepaths",
+        "ssh:remotes"
+      ],
       "isOptional": true,
       "isVariadic": true
     },
     {
       "name": "dest",
-      "template": "filepaths"
+      "template": [
+        "filepaths",
+        "ssh:remotes"
+      ]
     }
   ]
 }

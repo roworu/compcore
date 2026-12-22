@@ -146,7 +146,7 @@ pub fn complete(request: &Request, specs: &Specs) -> Completions {
     candidates.sort_by(|a, b| {
         (a.score, std::cmp::Reverse(a.priority), a.kind)
             .cmp(&(b.score, std::cmp::Reverse(b.priority), b.kind))
-            .then_with(|| a.label.to_lowercase().cmp(&b.label.to_lowercase()))
+            .then_with(|| label_order(&a.label, &b.label))
     });
     // two sources may offer the same text with different scores, the best one stays
     let mut seen = std::collections::HashSet::new();
@@ -158,6 +158,15 @@ pub fn complete(request: &Request, specs: &Specs) -> Completions {
         typed: chars[context.start..cursor].iter().collect(),
         candidates,
     }
+}
+
+/// orders labels case-insensitively, and all-digit labels like pids by number
+fn label_order(a: &str, b: &str) -> std::cmp::Ordering {
+    let digits = |s: &str| !s.is_empty() && s.bytes().all(|c| c.is_ascii_digit());
+    if digits(a) && digits(b) {
+        return (a.len(), a).cmp(&(b.len(), b));
+    }
+    a.to_lowercase().cmp(&b.to_lowercase())
 }
 
 /// options of a wrapper that take the next word as their value, like `sudo -u root`
@@ -376,11 +385,18 @@ fn add_arg(found: &mut Found, arg: &Arg, context: &LineContext, request: &Reques
     {
         add_packages(found, manager, context, request);
     }
-    // git refs, make targets and docker objects, known only from the project or system
+    // git refs, make targets, docker objects, hosts, units, processes and accounts, known
+    // only from the project or system
+    let home = request.home.as_deref();
     for template in arg.template.all() {
-        for value in dynamic::values(template, &request.cwd, &request.path_var).unwrap_or_default()
+        for value in
+            dynamic::values(template, &request.cwd, &request.path_var, home).unwrap_or_default()
         {
-            let insert = |name: &str| format!("{} ", sources::escape(name, context.quote, true));
+            // `host:` stays open for the remote path, like a folder
+            let insert = |name: &str| match name.ends_with(':') {
+                true => sources::escape(name, context.quote, false),
+                false => format!("{} ", sources::escape(name, context.quote, true)),
+            };
             let names = std::slice::from_ref(&value.name);
             let kind = Kind::Suggestion;
             found.add(names, insert, value.description.as_ref(), kind, None, false);
@@ -734,6 +750,18 @@ mod tests {
         let make = complete_in(&dir, "make b");
         assert_eq!(labels(&make), ["build"]);
         assert_eq!(make.candidates[0].description.as_deref(), Some("build it"));
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn ssh_hosts_complete_and_remotes_stay_open() {
+        let dir = fixture("hosts");
+        std::fs::create_dir_all(dir.join("sub dir/.ssh")).unwrap();
+        std::fs::write(dir.join("sub dir/.ssh/config"), "Host box.lan\n").unwrap();
+        assert_eq!(inserts(&complete_in(&dir, "ssh box")), ["box.lan "]);
+        // the remote path follows the colon, so no space
+        assert_eq!(inserts(&complete_in(&dir, "scp box")), ["box.lan:"]);
+        assert_eq!(inserts(&complete_in(&dir, "rsync -a box")), ["box.lan:"]);
         std::fs::remove_dir_all(&dir).ok();
     }
 

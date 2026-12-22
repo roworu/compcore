@@ -1,0 +1,2848 @@
+{
+ "name": "tmux",
+ "description": "Terminal multiplexer",
+ "subcommands": [
+  {
+   "name": [
+    "attach-session",
+    "attach"
+   ],
+   "description": "Attach to a session",
+   "priority": 76,
+   "options": [
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-E"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-x"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "working-directory",
+      "template": "folders"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "flags"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "bind-key",
+    "bind"
+   ],
+   "description": "Bind a key to a command",
+   "options": [
+    {
+     "name": "-n"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-T",
+     "args": {
+      "name": "key-table"
+     }
+    },
+    {
+     "name": "-N",
+     "args": {
+      "name": "note"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "break-pane",
+    "breakp"
+   ],
+   "description": "Break a pane off into a new window",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-P"
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-n",
+     "args": {
+      "name": "window-name"
+     }
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "src-pane"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "dst-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "capture-pane",
+    "capturep"
+   ],
+   "description": "Capture the contents of a pane",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-C"
+    },
+    {
+     "name": "-e"
+    },
+    {
+     "name": "-J"
+    },
+    {
+     "name": "-M"
+    },
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-p"
+    },
+    {
+     "name": "-P"
+    },
+    {
+     "name": "-q"
+    },
+    {
+     "name": "-T"
+    },
+    {
+     "name": "-b",
+     "args": {
+      "name": "buffer-name"
+     }
+    },
+    {
+     "name": "-E",
+     "args": {
+      "name": "end-line"
+     }
+    },
+    {
+     "name": "-S",
+     "args": {
+      "name": "start-line"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": "choose-buffer",
+   "options": [
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "filter"
+     }
+    },
+    {
+     "name": "-K",
+     "args": {
+      "name": "key-format"
+     }
+    },
+    {
+     "name": "-O",
+     "args": {
+      "name": "sort-order"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": "choose-client",
+   "options": [
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "filter"
+     }
+    },
+    {
+     "name": "-K",
+     "args": {
+      "name": "key-format"
+     }
+    },
+    {
+     "name": "-O",
+     "args": {
+      "name": "sort-order"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": "choose-tree",
+   "description": "Choose a session, window or pane from a tree",
+   "options": [
+    {
+     "name": "-G"
+    },
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-s"
+    },
+    {
+     "name": "-w"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "filter"
+     }
+    },
+    {
+     "name": "-K",
+     "args": {
+      "name": "key-format"
+     }
+    },
+    {
+     "name": "-O",
+     "args": {
+      "name": "sort-order"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "clear-history",
+    "clearhist"
+   ],
+   "description": "Clear a pane's history",
+   "options": [
+    {
+     "name": "-H"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "clear-prompt-history",
+    "clearphist"
+   ],
+   "options": [
+    {
+     "name": "-T",
+     "args": {
+      "name": "prompt-type"
+     }
+    }
+   ]
+  },
+  {
+   "name": "clock-mode",
+   "options": [
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": "command-prompt",
+   "options": [
+    {
+     "name": "-1"
+    },
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-F"
+    },
+    {
+     "name": "-k"
+    },
+    {
+     "name": "-l"
+    },
+    {
+     "name": "-i"
+    },
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-I",
+     "args": {
+      "name": "inputs"
+     }
+    },
+    {
+     "name": "-p",
+     "args": {
+      "name": "prompts"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-client"
+     }
+    },
+    {
+     "name": "-T",
+     "args": {
+      "name": "prompt-type"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "confirm-before",
+    "confirm"
+   ],
+   "options": [
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-y"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "confirm-key"
+     }
+    },
+    {
+     "name": "-p",
+     "args": {
+      "name": "prompt"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-client"
+     }
+    }
+   ]
+  },
+  {
+   "name": "copy-mode",
+   "description": "Enter copy mode",
+   "options": [
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-e"
+    },
+    {
+     "name": "-H"
+    },
+    {
+     "name": "-M"
+    },
+    {
+     "name": "-q"
+    },
+    {
+     "name": "-S"
+    },
+    {
+     "name": "-u"
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "src-pane"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": "customize-mode",
+   "options": [
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "filter"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "delete-buffer",
+    "deleteb"
+   ],
+   "options": [
+    {
+     "name": "-b",
+     "args": {
+      "name": "buffer-name"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "detach-client",
+    "detach"
+   ],
+   "description": "Detach a client",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-P"
+    },
+    {
+     "name": "-E",
+     "args": {
+      "name": "shell-command"
+     }
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "target-session"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-client"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "display-menu",
+    "menu"
+   ],
+   "options": [
+    {
+     "name": "-M"
+    },
+    {
+     "name": "-O"
+    },
+    {
+     "name": "-b",
+     "args": {
+      "name": "border-lines"
+     }
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "target-client"
+     }
+    },
+    {
+     "name": "-C",
+     "args": {
+      "name": "starting-choice"
+     }
+    },
+    {
+     "name": "-H",
+     "args": {
+      "name": "selected-style"
+     }
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "style"
+     }
+    },
+    {
+     "name": "-S",
+     "args": {
+      "name": "border-style"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    },
+    {
+     "name": "-T",
+     "args": {
+      "name": "title"
+     }
+    },
+    {
+     "name": "-x",
+     "args": {
+      "name": "position"
+     }
+    },
+    {
+     "name": "-y",
+     "args": {
+      "name": "position"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "display-message",
+    "display"
+   ],
+   "description": "Show a message",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-C"
+    },
+    {
+     "name": "-I"
+    },
+    {
+     "name": "-l"
+    },
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-p"
+    },
+    {
+     "name": "-v"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "target-client"
+     }
+    },
+    {
+     "name": "-d",
+     "args": {
+      "name": "delay"
+     }
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "display-popup",
+    "popup"
+   ],
+   "description": "Show a popup",
+   "options": [
+    {
+     "name": "-B"
+    },
+    {
+     "name": "-C"
+    },
+    {
+     "name": "-E"
+    },
+    {
+     "name": "-k"
+    },
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-b",
+     "args": {
+      "name": "border-lines"
+     }
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "target-client"
+     }
+    },
+    {
+     "name": "-d",
+     "args": {
+      "name": "start-directory",
+      "template": "folders"
+     }
+    },
+    {
+     "name": "-e",
+     "args": {
+      "name": "environment"
+     }
+    },
+    {
+     "name": "-h",
+     "args": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "style"
+     }
+    },
+    {
+     "name": "-S",
+     "args": {
+      "name": "border-style"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    },
+    {
+     "name": "-T",
+     "args": {
+      "name": "title"
+     }
+    },
+    {
+     "name": "-w",
+     "args": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "-x",
+     "args": {
+      "name": "position"
+     }
+    },
+    {
+     "name": "-y",
+     "args": {
+      "name": "position"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "display-panes",
+    "displayp"
+   ],
+   "options": [
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-d",
+     "args": {
+      "name": "duration"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-client"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "find-window",
+    "findw"
+   ],
+   "description": "Find windows matching a pattern",
+   "options": [
+    {
+     "name": "-C"
+    },
+    {
+     "name": "-i"
+    },
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-T"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "has-session",
+    "has"
+   ],
+   "description": "Check if a session exists",
+   "options": [
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "if-shell",
+    "if"
+   ],
+   "description": "Run a command if a shell command succeeds",
+   "options": [
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-F"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "join-pane",
+    "joinp"
+   ],
+   "description": "Move a pane into another window",
+   "options": [
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-f"
+    },
+    {
+     "name": "-h"
+    },
+    {
+     "name": "-v"
+    },
+    {
+     "name": "-l",
+     "args": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "src-pane"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "dst-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "kill-pane",
+    "killp"
+   ],
+   "description": "Close a pane",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": "kill-server",
+   "description": "Stop the server and all sessions",
+   "priority": 76
+  },
+  {
+   "name": "kill-session",
+   "description": "Close a session",
+   "priority": 76,
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-C"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "kill-window",
+    "killw"
+   ],
+   "description": "Close a window",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "last-pane",
+    "lastp"
+   ],
+   "description": "Select the last pane",
+   "options": [
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-e"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "last-window",
+    "last"
+   ],
+   "description": "Select the last window",
+   "options": [
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "link-window",
+    "linkw"
+   ],
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-k"
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "src-window"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "dst-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "list-buffers",
+    "lsb"
+   ],
+   "description": "List paste buffers",
+   "options": [
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "filter"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "list-clients",
+    "lsc"
+   ],
+   "description": "List clients",
+   "options": [
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "filter"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "list-commands",
+    "lscm"
+   ],
+   "description": "List commands",
+   "options": [
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "list-keys",
+    "lsk"
+   ],
+   "description": "List key bindings",
+   "options": [
+    {
+     "name": "-1"
+    },
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-N"
+    },
+    {
+     "name": "-P",
+     "args": {
+      "name": "prefix-string"
+     }
+    },
+    {
+     "name": "-T",
+     "args": {
+      "name": "key-table"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "list-panes",
+    "lsp"
+   ],
+   "description": "List panes",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-s"
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "filter"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "list-sessions",
+    "ls"
+   ],
+   "description": "List sessions",
+   "priority": 76,
+   "options": [
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "filter"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "list-windows",
+    "lsw"
+   ],
+   "description": "List windows",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "filter"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "load-buffer",
+    "loadb"
+   ],
+   "description": "Load a file into a paste buffer",
+   "options": [
+    {
+     "name": "-b",
+     "args": {
+      "name": "buffer-name"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-client"
+     }
+    }
+   ],
+   "args": {
+    "name": "path",
+    "template": "filepaths"
+   }
+  },
+  {
+   "name": [
+    "lock-client",
+    "lockc"
+   ],
+   "options": [
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-client"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "lock-server",
+    "lock"
+   ]
+  },
+  {
+   "name": [
+    "lock-session",
+    "locks"
+   ],
+   "options": [
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "move-pane",
+    "movep"
+   ],
+   "description": "Move a pane",
+   "options": [
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-f"
+    },
+    {
+     "name": "-h"
+    },
+    {
+     "name": "-v"
+    },
+    {
+     "name": "-l",
+     "args": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "src-pane"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "dst-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "move-window",
+    "movew"
+   ],
+   "description": "Move a window",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-k"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "src-window"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "dst-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "new-session",
+    "new"
+   ],
+   "description": "Make a new session",
+   "priority": 76,
+   "options": [
+    {
+     "name": "-A"
+    },
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-D"
+    },
+    {
+     "name": "-E"
+    },
+    {
+     "name": "-P"
+    },
+    {
+     "name": "-X"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "start-directory",
+      "template": "folders"
+     }
+    },
+    {
+     "name": "-e",
+     "args": {
+      "name": "environment"
+     }
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "flags"
+     }
+    },
+    {
+     "name": "-n",
+     "args": {
+      "name": "window-name"
+     }
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "session-name"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    },
+    {
+     "name": "-x",
+     "args": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "-y",
+     "args": {
+      "name": "height"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "new-window",
+    "neww"
+   ],
+   "description": "Make a new window",
+   "priority": 76,
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-k"
+    },
+    {
+     "name": "-P"
+    },
+    {
+     "name": "-S"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "start-directory",
+      "template": "folders"
+     }
+    },
+    {
+     "name": "-e",
+     "args": {
+      "name": "environment"
+     }
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-n",
+     "args": {
+      "name": "window-name"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "next-layout",
+    "nextl"
+   ],
+   "description": "Select the next layout",
+   "options": [
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "next-window",
+    "next"
+   ],
+   "description": "Select the next window",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "paste-buffer",
+    "pasteb"
+   ],
+   "description": "Paste a buffer into a pane",
+   "options": [
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-p"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "separator"
+     }
+    },
+    {
+     "name": "-b",
+     "args": {
+      "name": "buffer-name"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "pipe-pane",
+    "pipep"
+   ],
+   "description": "Pipe a pane's output to a command",
+   "options": [
+    {
+     "name": "-I"
+    },
+    {
+     "name": "-O"
+    },
+    {
+     "name": "-o"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "previous-layout",
+    "prevl"
+   ],
+   "description": "Select the previous layout",
+   "options": [
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "previous-window",
+    "prev"
+   ],
+   "description": "Select the previous window",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "refresh-client",
+    "refresh"
+   ],
+   "description": "Redraw a client",
+   "options": [
+    {
+     "name": "-c"
+    },
+    {
+     "name": "-D"
+    },
+    {
+     "name": "-l"
+    },
+    {
+     "name": "-L"
+    },
+    {
+     "name": "-R"
+    },
+    {
+     "name": "-S"
+    },
+    {
+     "name": "-U"
+    },
+    {
+     "name": "-A",
+     "args": {
+      "name": "pane:state"
+     }
+    },
+    {
+     "name": "-B",
+     "args": {
+      "name": "name:what:format"
+     }
+    },
+    {
+     "name": "-C",
+     "args": {
+      "name": "XxY"
+     }
+    },
+    {
+     "name": "-f",
+     "args": {
+      "name": "flags"
+     }
+    },
+    {
+     "name": "-r",
+     "args": {
+      "name": "pane:report"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-client"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "rename-session",
+    "rename"
+   ],
+   "description": "Rename a session",
+   "options": [
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "rename-window",
+    "renamew"
+   ],
+   "description": "Rename a window",
+   "options": [
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "resize-pane",
+    "resizep"
+   ],
+   "description": "Resize a pane",
+   "options": [
+    {
+     "name": "-D"
+    },
+    {
+     "name": "-L"
+    },
+    {
+     "name": "-M"
+    },
+    {
+     "name": "-R"
+    },
+    {
+     "name": "-T"
+    },
+    {
+     "name": "-U"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-x",
+     "args": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "-y",
+     "args": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "resize-window",
+    "resizew"
+   ],
+   "description": "Resize a window",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-A"
+    },
+    {
+     "name": "-D"
+    },
+    {
+     "name": "-L"
+    },
+    {
+     "name": "-R"
+    },
+    {
+     "name": "-U"
+    },
+    {
+     "name": "-x",
+     "args": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "-y",
+     "args": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "respawn-pane",
+    "respawnp"
+   ],
+   "description": "Restart a pane's command",
+   "options": [
+    {
+     "name": "-k"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "start-directory",
+      "template": "folders"
+     }
+    },
+    {
+     "name": "-e",
+     "args": {
+      "name": "environment"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "respawn-window",
+    "respawnw"
+   ],
+   "description": "Restart a window's command",
+   "options": [
+    {
+     "name": "-k"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "start-directory",
+      "template": "folders"
+     }
+    },
+    {
+     "name": "-e",
+     "args": {
+      "name": "environment"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "rotate-window",
+    "rotatew"
+   ],
+   "description": "Rotate the panes of a window",
+   "options": [
+    {
+     "name": "-D"
+    },
+    {
+     "name": "-U"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "run-shell",
+    "run"
+   ],
+   "description": "Run a shell command",
+   "options": [
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-C"
+    },
+    {
+     "name": "-E"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "start-directory",
+      "template": "folders"
+     }
+    },
+    {
+     "name": "-d",
+     "args": {
+      "name": "delay"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "save-buffer",
+    "saveb"
+   ],
+   "description": "Save a paste buffer to a file",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-b",
+     "args": {
+      "name": "buffer-name"
+     }
+    }
+   ],
+   "args": {
+    "name": "path",
+    "template": "filepaths"
+   }
+  },
+  {
+   "name": [
+    "select-layout",
+    "selectl"
+   ],
+   "description": "Choose a layout",
+   "options": [
+    {
+     "name": "-E"
+    },
+    {
+     "name": "-n"
+    },
+    {
+     "name": "-o"
+    },
+    {
+     "name": "-p"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "select-pane",
+    "selectp"
+   ],
+   "description": "Select a pane",
+   "options": [
+    {
+     "name": "-D"
+    },
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-e"
+    },
+    {
+     "name": "-L"
+    },
+    {
+     "name": "-l"
+    },
+    {
+     "name": "-M"
+    },
+    {
+     "name": "-m"
+    },
+    {
+     "name": "-R"
+    },
+    {
+     "name": "-U"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-T",
+     "args": {
+      "name": "title"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "select-window",
+    "selectw"
+   ],
+   "description": "Select a window",
+   "options": [
+    {
+     "name": "-l"
+    },
+    {
+     "name": "-n"
+    },
+    {
+     "name": "-p"
+    },
+    {
+     "name": "-T"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "send-keys",
+    "send"
+   ],
+   "description": "Send keys to a pane",
+   "options": [
+    {
+     "name": "-F"
+    },
+    {
+     "name": "-H"
+    },
+    {
+     "name": "-K"
+    },
+    {
+     "name": "-l"
+    },
+    {
+     "name": "-M"
+    },
+    {
+     "name": "-R"
+    },
+    {
+     "name": "-X"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "target-client"
+     }
+    },
+    {
+     "name": "-N",
+     "args": {
+      "name": "repeat-count"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": "send-prefix",
+   "options": [
+    {
+     "name": "-2"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": "server-access",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-l"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-w"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "set-buffer",
+    "setb"
+   ],
+   "description": "Set a paste buffer",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-w"
+    },
+    {
+     "name": "-b",
+     "args": {
+      "name": "buffer-name"
+     }
+    },
+    {
+     "name": "-n",
+     "args": {
+      "name": "new-buffer-name"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-client"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "set-environment",
+    "setenv"
+   ],
+   "description": "Set an environment variable",
+   "options": [
+    {
+     "name": "-F"
+    },
+    {
+     "name": "-h"
+    },
+    {
+     "name": "-g"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-u"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": "set-hook",
+   "description": "Set a hook",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-g"
+    },
+    {
+     "name": "-p"
+    },
+    {
+     "name": "-R"
+    },
+    {
+     "name": "-u"
+    },
+    {
+     "name": "-w"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "set-option",
+    "set"
+   ],
+   "description": "Set an option",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-F"
+    },
+    {
+     "name": "-g"
+    },
+    {
+     "name": "-o"
+    },
+    {
+     "name": "-p"
+    },
+    {
+     "name": "-q"
+    },
+    {
+     "name": "-s"
+    },
+    {
+     "name": "-u"
+    },
+    {
+     "name": "-U"
+    },
+    {
+     "name": "-w"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "set-window-option",
+    "setw"
+   ],
+   "description": "Set a window option",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-F"
+    },
+    {
+     "name": "-g"
+    },
+    {
+     "name": "-o"
+    },
+    {
+     "name": "-q"
+    },
+    {
+     "name": "-u"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "show-buffer",
+    "showb"
+   ],
+   "description": "Show a paste buffer",
+   "options": [
+    {
+     "name": "-b",
+     "args": {
+      "name": "buffer-name"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "show-environment",
+    "showenv"
+   ],
+   "description": "Show environment variables",
+   "options": [
+    {
+     "name": "-h"
+    },
+    {
+     "name": "-g"
+    },
+    {
+     "name": "-s"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    }
+   ]
+  },
+  {
+   "name": "show-hooks",
+   "description": "Show hooks",
+   "options": [
+    {
+     "name": "-g"
+    },
+    {
+     "name": "-p"
+    },
+    {
+     "name": "-w"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "show-messages",
+    "showmsgs"
+   ],
+   "description": "Show server messages",
+   "options": [
+    {
+     "name": "-J"
+    },
+    {
+     "name": "-T"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-client"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "show-options",
+    "show"
+   ],
+   "description": "Show options",
+   "options": [
+    {
+     "name": "-A"
+    },
+    {
+     "name": "-g"
+    },
+    {
+     "name": "-H"
+    },
+    {
+     "name": "-p"
+    },
+    {
+     "name": "-q"
+    },
+    {
+     "name": "-s"
+    },
+    {
+     "name": "-v"
+    },
+    {
+     "name": "-w"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "show-prompt-history",
+    "showphist"
+   ],
+   "options": [
+    {
+     "name": "-T",
+     "args": {
+      "name": "prompt-type"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "show-window-options",
+    "showw"
+   ],
+   "description": "Show window options",
+   "options": [
+    {
+     "name": "-g"
+    },
+    {
+     "name": "-v"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "source-file",
+    "source"
+   ],
+   "description": "Run commands from a file",
+   "priority": 76,
+   "options": [
+    {
+     "name": "-F"
+    },
+    {
+     "name": "-n"
+    },
+    {
+     "name": "-q"
+    },
+    {
+     "name": "-v"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ],
+   "args": {
+    "name": "path",
+    "template": "filepaths"
+   }
+  },
+  {
+   "name": [
+    "split-window",
+    "splitw"
+   ],
+   "description": "Split a pane into two",
+   "priority": 76,
+   "options": [
+    {
+     "name": "-b"
+    },
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-e"
+    },
+    {
+     "name": "-f"
+    },
+    {
+     "name": "-h"
+    },
+    {
+     "name": "-I"
+    },
+    {
+     "name": "-P"
+    },
+    {
+     "name": "-v"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "start-directory",
+      "template": "folders"
+     }
+    },
+    {
+     "name": "-e",
+     "args": {
+      "name": "environment"
+     }
+    },
+    {
+     "name": "-F",
+     "args": {
+      "name": "format"
+     }
+    },
+    {
+     "name": "-l",
+     "args": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "start-server",
+    "start"
+   ],
+   "description": "Start the server"
+  },
+  {
+   "name": [
+    "suspend-client",
+    "suspendc"
+   ],
+   "description": "Suspend a client",
+   "options": [
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-client"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "swap-pane",
+    "swapp"
+   ],
+   "description": "Swap two panes",
+   "options": [
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-D"
+    },
+    {
+     "name": "-U"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "src-pane"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "dst-pane"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "swap-window",
+    "swapw"
+   ],
+   "description": "Swap two windows",
+   "options": [
+    {
+     "name": "-d"
+    },
+    {
+     "name": "-s",
+     "args": {
+      "name": "src-window"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "dst-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "switch-client",
+    "switchc"
+   ],
+   "description": "Switch a client to another session",
+   "options": [
+    {
+     "name": "-E"
+    },
+    {
+     "name": "-l"
+    },
+    {
+     "name": "-n"
+    },
+    {
+     "name": "-p"
+    },
+    {
+     "name": "-r"
+    },
+    {
+     "name": "-Z"
+    },
+    {
+     "name": "-c",
+     "args": {
+      "name": "target-client"
+     }
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-session"
+     }
+    },
+    {
+     "name": "-T",
+     "args": {
+      "name": "key-table"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "unbind-key",
+    "unbind"
+   ],
+   "description": "Remove a key binding",
+   "options": [
+    {
+     "name": "-a"
+    },
+    {
+     "name": "-n"
+    },
+    {
+     "name": "-q"
+    },
+    {
+     "name": "-T",
+     "args": {
+      "name": "key-table"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "unlink-window",
+    "unlinkw"
+   ],
+   "options": [
+    {
+     "name": "-k"
+    },
+    {
+     "name": "-t",
+     "args": {
+      "name": "target-window"
+     }
+    }
+   ]
+  },
+  {
+   "name": [
+    "wait-for",
+    "wait"
+   ],
+   "description": "Wait for or signal a channel",
+   "options": [
+    {
+     "name": "-L"
+    },
+    {
+     "name": "-S"
+    },
+    {
+     "name": "-U"
+    }
+   ]
+  }
+ ],
+ "options": [
+  {
+   "name": "-2",
+   "description": "Assume 256 colours"
+  },
+  {
+   "name": "-C",
+   "description": "Start in control mode"
+  },
+  {
+   "name": "-D",
+   "description": "Don't fork the server"
+  },
+  {
+   "name": "-l",
+   "description": "Act as a login shell"
+  },
+  {
+   "name": "-N",
+   "description": "Don't start the server"
+  },
+  {
+   "name": "-u",
+   "description": "Write UTF-8 output"
+  },
+  {
+   "name": "-V",
+   "description": "Print the version"
+  },
+  {
+   "name": "-v",
+   "description": "Log verbosely",
+   "isRepeatable": true
+  },
+  {
+   "name": "-c",
+   "description": "Run a shell command",
+   "args": {
+    "name": "shell-command"
+   }
+  },
+  {
+   "name": "-f",
+   "description": "Use another config file",
+   "args": {
+    "name": "file",
+    "template": "filepaths"
+   }
+  },
+  {
+   "name": "-L",
+   "description": "Use another socket name",
+   "args": {
+    "name": "socket-name"
+   }
+  },
+  {
+   "name": "-S",
+   "description": "Use another socket path",
+   "args": {
+    "name": "socket-path",
+    "template": "filepaths"
+   }
+  },
+  {
+   "name": "-T",
+   "description": "Set terminal features",
+   "args": {
+    "name": "features"
+   }
+  }
+ ]
+}

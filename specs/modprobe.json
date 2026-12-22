@@ -1,0 +1,203 @@
+{
+  "name": "modprobe",
+  "description": "Add and remove kernel modules",
+  "options": [
+    {
+      "name": [
+        "-a",
+        "--all"
+      ],
+      "description": "Consider every non-argument to be a module name to be inserted or removed (-r)"
+    },
+    {
+      "name": [
+        "-r",
+        "--remove"
+      ],
+      "description": "Remove modules instead of inserting"
+    },
+    {
+      "name": "--remove-dependencies",
+      "description": "Deprecated: use --remove-holders"
+    },
+    {
+      "name": "--remove-holders",
+      "description": "Also remove module holders (use together with -r)"
+    },
+    {
+      "name": [
+        "-w",
+        "--wait"
+      ],
+      "description": "When removing a module, wait up to MSEC for module's refcount to become 0 so it can be removed (use together with -r)",
+      "args": {
+        "name": "msec"
+      }
+    },
+    {
+      "name": "--first-time",
+      "description": "Fail if module already inserted or removed"
+    },
+    {
+      "name": [
+        "-i",
+        "--ignore-install"
+      ],
+      "description": "Ignore install commands"
+    },
+    {
+      "name": [
+        "-i",
+        "--ignore-remove"
+      ],
+      "description": "Ignore remove commands"
+    },
+    {
+      "name": [
+        "-b",
+        "--use-blacklist"
+      ],
+      "description": "Apply blacklist to resolved alias"
+    },
+    {
+      "name": [
+        "-f",
+        "--force"
+      ],
+      "description": "Force module insertion or removal. implies --force-modversions and --force-vermagic"
+    },
+    {
+      "name": "--force-modversion",
+      "description": "Ignore module's version"
+    },
+    {
+      "name": "--force-vermagic",
+      "description": "Ignore module's version magic"
+    },
+    {
+      "name": [
+        "-R",
+        "--resolve-alias"
+      ],
+      "description": "Only lookup and print alias and exit"
+    },
+    {
+      "name": [
+        "-D",
+        "--show-depends"
+      ],
+      "description": "Only print module dependencies and exit"
+    },
+    {
+      "name": [
+        "-c",
+        "--showconfig"
+      ],
+      "description": "Print out known configuration and exit"
+    },
+    {
+      "name": [
+        "-c",
+        "--show-config"
+      ],
+      "description": "Same as --showconfig"
+    },
+    {
+      "name": "--show-modversions",
+      "description": "Dump module symbol version and exit"
+    },
+    {
+      "name": "--dump-modversions",
+      "description": "Same as --show-modversions"
+    },
+    {
+      "name": "--show-exports",
+      "description": "Only print module exported symbol versions and exit"
+    },
+    {
+      "name": [
+        "-n",
+        "--dry-run"
+      ],
+      "description": "Do not execute operations, just print out"
+    },
+    {
+      "name": [
+        "-n",
+        "--show"
+      ],
+      "description": "Same as --dry-run"
+    },
+    {
+      "name": [
+        "-C",
+        "--config"
+      ],
+      "description": "Use FILE instead of default search paths",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-d",
+        "--dirname"
+      ],
+      "description": "Use DIR as filesystem root for /lib/modules",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": [
+        "-S",
+        "--set-version"
+      ],
+      "description": "Use VERSION instead of `uname -r`",
+      "args": {
+        "name": "version"
+      }
+    },
+    {
+      "name": [
+        "-s",
+        "--syslog"
+      ],
+      "description": "Print to syslog, not stderr"
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Disable messages"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Enables more messages"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Show version"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help"
+    }
+  ],
+  "args": {
+    "name": "module",
+    "isVariadic": true
+  }
+}

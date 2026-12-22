@@ -1,0 +1,103 @@
+{
+  "name": "groupadd",
+  "description": "Create a new group",
+  "options": [
+    {
+      "name": [
+        "-f",
+        "--force"
+      ],
+      "description": "Exit successfully if the group already exists, and cancel -g if the GID is already used"
+    },
+    {
+      "name": [
+        "-g",
+        "--gid"
+      ],
+      "description": "Use GID for the new group",
+      "args": {
+        "name": "gid"
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Display this help message and exit"
+    },
+    {
+      "name": [
+        "-K",
+        "--key"
+      ],
+      "description": "Override /etc/login.defs defaults",
+      "args": {
+        "name": "key"
+      }
+    },
+    {
+      "name": [
+        "-o",
+        "--non-unique"
+      ],
+      "description": "Allow to create groups with duplicate (non-unique) GID"
+    },
+    {
+      "name": [
+        "-p",
+        "--password"
+      ],
+      "description": "Use this encrypted password for the new group",
+      "args": {
+        "name": "password"
+      }
+    },
+    {
+      "name": [
+        "-r",
+        "--system"
+      ],
+      "description": "Create a system account"
+    },
+    {
+      "name": [
+        "-R",
+        "--root"
+      ],
+      "description": "Directory to chroot into",
+      "args": {
+        "name": "chroot_dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": [
+        "-P",
+        "--prefix"
+      ],
+      "description": "Directory prefix",
+      "args": {
+        "name": "prefix_dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": [
+        "-U",
+        "--users"
+      ],
+      "description": "List of user members of this group",
+      "args": {
+        "name": "users"
+      }
+    },
+    {
+      "name": "--extrausers",
+      "description": "Use the extra users database"
+    }
+  ],
+  "args": {
+    "name": "group"
+  }
+}

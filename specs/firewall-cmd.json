@@ -1,0 +1,1373 @@
+{
+  "name": "firewall-cmd",
+  "description": "Control firewalld",
+  "options": [
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Prints a short help text and exits"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print the version string of firewalld"
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Do not print status messages"
+    },
+    {
+      "name": "--state",
+      "description": "Return and print firewalld state"
+    },
+    {
+      "name": "--reload",
+      "description": "Reload firewall and keep state information"
+    },
+    {
+      "name": "--complete-reload",
+      "description": "Reload firewall and lose state information"
+    },
+    {
+      "name": "--runtime-to-permanent",
+      "description": "Create permanent from runtime configuration"
+    },
+    {
+      "name": "--reset-to-defaults",
+      "description": "Reset configuration to firewalld's default configuration"
+    },
+    {
+      "name": "--check-config",
+      "description": "Check permanent configuration for errors"
+    },
+    {
+      "name": "--get-log-denied",
+      "description": "Print the log denied value"
+    },
+    {
+      "name": "--set-log-denied",
+      "description": "Set log denied value",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--permanent",
+      "description": "Set an option permanently Usable for options marked with [P]"
+    },
+    {
+      "name": "--get-default-zone",
+      "description": "Print default zone for connections and interfaces"
+    },
+    {
+      "name": "--set-default-zone",
+      "description": "Set default zone",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--get-active-zones",
+      "description": "Print currently active zones"
+    },
+    {
+      "name": "--get-zones",
+      "description": "Print predefined zones [P]"
+    },
+    {
+      "name": "--get-services",
+      "description": "Print predefined services [P]"
+    },
+    {
+      "name": "--get-icmptypes",
+      "description": "Print predefined icmptypes [P]"
+    },
+    {
+      "name": "--get-zone-of-interface",
+      "description": "Print name of the zone the interface is bound to [P]",
+      "args": {
+        "name": "interface"
+      }
+    },
+    {
+      "name": "--get-zone-of-source",
+      "description": "Print name of the zone the source is bound to [P]",
+      "args": {
+        "name": "source",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--list-all-zones",
+      "description": "List everything added for or enabled in all zones [P]"
+    },
+    {
+      "name": "--new-zone",
+      "description": "Add a new zone [P only]",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": [
+        "--new-zone-from-file",
+        "--name"
+      ],
+      "description": "Add a new zone from file with optional name [P only]",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--delete-zone",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--load-zone-defaults",
+      "description": "Load zone default settings [P only]",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--zone",
+      "description": "Use this zone to set or query options, else default zone Usable for options marked with [Z]",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--info-zone",
+      "description": "Print information about a zone",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--path-zone",
+      "description": "Print file path of a zone [P only]",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--get-policies",
+      "description": "Print predefined policies"
+    },
+    {
+      "name": "--get-active-policies",
+      "description": "Print currently active policies"
+    },
+    {
+      "name": "--list-all-policies",
+      "description": "List everything added for or enabled in all policies"
+    },
+    {
+      "name": "--new-policy",
+      "description": "Add a new empty policy",
+      "args": {
+        "name": "policy"
+      }
+    },
+    {
+      "name": [
+        "--new-policy-from-file",
+        "--name"
+      ],
+      "description": "Add a new policy from file with optional name override [P only]",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--delete-policy",
+      "description": "Delete an existing policy",
+      "args": {
+        "name": "policy"
+      }
+    },
+    {
+      "name": "--load-policy-defaults",
+      "description": "Load policy default settings",
+      "args": {
+        "name": "policy"
+      }
+    },
+    {
+      "name": "--policy",
+      "description": "Use this policy to set or query options Usable for options marked with [O]",
+      "args": {
+        "name": "policy"
+      }
+    },
+    {
+      "name": "--info-policy",
+      "description": "Print information about a policy",
+      "args": {
+        "name": "policy"
+      }
+    },
+    {
+      "name": "--path-policy",
+      "description": "Print file path of a policy",
+      "args": {
+        "name": "policy"
+      }
+    },
+    {
+      "name": "--get-ipset-types",
+      "description": "Print the supported ipset types"
+    },
+    {
+      "name": [
+        "--new-ipset",
+        "--type",
+        "--option"
+      ],
+      "description": "Add a new ipset [P only]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": [
+        "--new-ipset-from-file",
+        "--name"
+      ],
+      "description": "Add a new ipset from file with optional name [P only]",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--delete-ipset",
+      "description": "Delete an existing ipset [P only]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": "--load-ipset-defaults",
+      "description": "Load ipset default settings [P only]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": "--info-ipset",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": "--path-ipset",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": "--get-ipsets",
+      "description": "Print predefined ipsets"
+    },
+    {
+      "name": [
+        "--ipset",
+        "--set-description"
+      ],
+      "description": "Set new description to ipset [P only]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": [
+        "--ipset",
+        "--get-description"
+      ],
+      "description": "Print description for ipset [P only]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": [
+        "--ipset",
+        "--set-short"
+      ],
+      "description": "Set new short description to ipset [P only]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": [
+        "--ipset",
+        "--get-short"
+      ],
+      "description": "Print short description for ipset [P only]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": [
+        "--ipset",
+        "--add-entry"
+      ],
+      "description": "Add a new entry to an ipset [P]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": [
+        "--ipset",
+        "--remove-entry"
+      ],
+      "description": "Remove an entry from an ipset [P]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": [
+        "--ipset",
+        "--query-entry"
+      ],
+      "description": "Return whether ipset has an entry [P]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": [
+        "--ipset",
+        "--get-entries"
+      ],
+      "description": "List entries of an ipset [P]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": [
+        "--ipset",
+        "--add-entries-from-file"
+      ],
+      "description": "Add a new entries to an ipset [P]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": [
+        "--ipset",
+        "--remove-entries-from-file"
+      ],
+      "description": "Remove entries from an ipset [P]",
+      "args": {
+        "name": "ipset"
+      }
+    },
+    {
+      "name": "--new-icmptype",
+      "description": "Add a new icmptype [P only]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": [
+        "--new-icmptype-from-file",
+        "--name"
+      ],
+      "description": "Add a new icmptype from file with optional name [P only]",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--delete-icmptype",
+      "description": "Delete an existing icmptype [P only]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": "--load-icmptype-defaults",
+      "description": "Load icmptype default settings [P only]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": "--info-icmptype",
+      "description": "Print information about an icmptype",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": "--path-icmptype",
+      "description": "Print file path of an icmptype [P only]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": [
+        "--icmptype",
+        "--set-description"
+      ],
+      "description": "Set new description to icmptype [P only]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": [
+        "--icmptype",
+        "--add-destination"
+      ],
+      "description": "Enable destination for ipv in icmptype [P only]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": [
+        "--icmptype",
+        "--remove-destination"
+      ],
+      "description": "Disable destination for ipv in icmptype [P only]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": [
+        "--icmptype",
+        "--query-destination"
+      ],
+      "description": "Return whether destination ipv is enabled in icmptype [P only]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": [
+        "--icmptype",
+        "--get-destinations"
+      ],
+      "description": "List destinations in icmptype [P only]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": "--new-service",
+      "description": "Add a new service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--new-service-from-file",
+        "--name"
+      ],
+      "description": "Add a new service from file with optional name [P only]",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--delete-service",
+      "description": "Delete an existing service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": "--load-service-defaults",
+      "description": "Load icmptype default settings [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": "--info-service",
+      "description": "Print information about a service",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": "--path-service",
+      "description": "Print file path of a service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--set-description"
+      ],
+      "description": "Set new description to service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--add-port"
+      ],
+      "description": "Add a new port to service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--remove-port"
+      ],
+      "description": "Remove a port from service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--query-port"
+      ],
+      "description": "Return whether the port has been added for service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--get-ports"
+      ],
+      "description": "List ports of service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--add-protocol"
+      ],
+      "description": "Add a new protocol to service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--remove-protocol"
+      ],
+      "description": "Remove a protocol from service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--query-protocol"
+      ],
+      "description": "Return whether the protocol has been added for service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--get-protocols"
+      ],
+      "description": "List protocols of service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--add-source-port"
+      ],
+      "description": "Add a new source port to service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--remove-source-port"
+      ],
+      "description": "Remove a source port from service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--query-source-port"
+      ],
+      "description": "Return whether the source port has been added for service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--get-source-ports"
+      ],
+      "description": "List source ports of service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--add-helper"
+      ],
+      "description": "Add a new helper to service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--remove-helper"
+      ],
+      "description": "Remove a helper from service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--query-helper"
+      ],
+      "description": "Return whether the helper has been added for service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--get-service-helpers"
+      ],
+      "description": "List helpers of service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--set-destination"
+      ],
+      "description": "Set destination for ipv to address in service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--add-include"
+      ],
+      "description": "Add a new include to service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--remove-include"
+      ],
+      "description": "Remove a include from service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--query-include"
+      ],
+      "description": "Return whether the include has been added for service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": [
+        "--service",
+        "--get-includes"
+      ],
+      "description": "List includes of service [P only]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": "--list-all",
+      "description": "List everything added for or enabled [P] [Z] [O]"
+    },
+    {
+      "name": "--timeout",
+      "description": "Enable an option for timeval time, where timeval is a number followed by one of letters 's' or 'm' or 'h' Usable for options marked with [T]",
+      "args": {
+        "name": "timeval"
+      }
+    },
+    {
+      "name": "--get-target",
+      "description": "Get the target [P only] [Z] [O]"
+    },
+    {
+      "name": "--set-target",
+      "description": "Set the target [P only] [Z] [O]",
+      "args": {
+        "name": "target",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--list-services",
+      "description": "List services added [P] [Z]"
+    },
+    {
+      "name": "--add-service",
+      "description": "Add a service [P] [Z] [O] [T]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": "--remove-service",
+      "description": "Remove a service [P] [Z] [O]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": "--query-service",
+      "description": "Return whether service has been added [P] [Z] [O]",
+      "args": {
+        "name": "service"
+      }
+    },
+    {
+      "name": "--list-ports",
+      "description": "List ports added [P] [Z] [O]"
+    },
+    {
+      "name": "--list-protocols",
+      "description": "List protocols added [P] [Z] [O]"
+    },
+    {
+      "name": "--list-source-ports",
+      "description": "List source ports added [P] [Z] [O]"
+    },
+    {
+      "name": "--list-icmp-blocks",
+      "description": "List Internet ICMP type blocks added [P] [Z] [O]"
+    },
+    {
+      "name": "--add-icmp-block",
+      "description": "Add an ICMP block [P] [Z] [O] [T]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": "--remove-icmp-block",
+      "description": "Remove the ICMP block [P] [Z] [O]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": "--query-icmp-block",
+      "description": "Return whether an ICMP block has been added [P] [Z] [O]",
+      "args": {
+        "name": "icmptype"
+      }
+    },
+    {
+      "name": "--list-forward-ports",
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": "--add-forward-port",
+      "description": "Add the IPv4 forward port [P] [Z] [O] [T]",
+      "args": {
+        "name": "port"
+      }
+    },
+    {
+      "name": "--remove-forward-port",
+      "description": "Remove the IPv4 forward port [P] [Z] [O]",
+      "args": {
+        "name": "port"
+      }
+    },
+    {
+      "name": "--query-forward-port",
+      "description": "Return whether the IPv4 forward port has been added [P] [Z] [O]",
+      "args": {
+        "name": "port"
+      }
+    },
+    {
+      "name": "--add-masquerade",
+      "description": "Enable IPv4 masquerade [P] [Z] [O] [T]"
+    },
+    {
+      "name": "--remove-masquerade",
+      "description": "Disable IPv4 masquerade [P] [Z] [O]"
+    },
+    {
+      "name": "--query-masquerade",
+      "description": "Return whether IPv4 masquerading has been enabled [P] [Z] [O]"
+    },
+    {
+      "name": "--list-rich-rules",
+      "description": "List rich language rules added [P] [Z] [O]"
+    },
+    {
+      "name": "--add-rich-rule",
+      "description": "Add rich language rule 'rule' [P] [Z] [O] [T]",
+      "args": {
+        "name": "rule"
+      }
+    },
+    {
+      "name": "--remove-rich-rule",
+      "description": "Remove rich language rule 'rule' [P] [Z] [O]",
+      "args": {
+        "name": "rule"
+      }
+    },
+    {
+      "name": "--query-rich-rule",
+      "description": "Return whether a rich language rule 'rule' has been added [P] [Z] [O]",
+      "args": {
+        "name": "rule"
+      }
+    },
+    {
+      "name": "--add-icmp-block-inversion",
+      "description": "Enable inversion of icmp blocks for a zone [P] [Z]"
+    },
+    {
+      "name": "--remove-icmp-block-inversion",
+      "description": "Disable inversion of icmp blocks for a zone [P] [Z]"
+    },
+    {
+      "name": "--query-icmp-block-inversion",
+      "description": "Return whether inversion of icmp blocks has been enabled for a zone [P] [Z]"
+    },
+    {
+      "name": "--add-forward",
+      "description": "Enable forwarding of packets between interfaces and sources in a zone [P] [Z] [T]"
+    },
+    {
+      "name": "--remove-forward",
+      "description": "Disable forwarding of packets between interfaces and sources in a zone [P] [Z]"
+    },
+    {
+      "name": "--query-forward",
+      "description": "Return whether forwarding of packets between interfaces and sources has been enabled for a zone [P] [Z]"
+    },
+    {
+      "name": "--get-priority",
+      "description": "Get the priority [P only] [Z]"
+    },
+    {
+      "name": "--set-priority",
+      "description": "Set the priority [P only] [Z]",
+      "args": {
+        "name": "priority"
+      }
+    },
+    {
+      "name": "--get-ingress-priority",
+      "description": "Get the ingress priority [P only] [Z]"
+    },
+    {
+      "name": "--set-ingress-priority",
+      "description": "Set the ingress priority [P only] [Z]",
+      "args": {
+        "name": "priority"
+      }
+    },
+    {
+      "name": "--get-egress-priority",
+      "description": "Get the egress priority [P only] [Z]"
+    },
+    {
+      "name": "--set-egress-priority",
+      "description": "Set the egress priority [P only] [Z]",
+      "args": {
+        "name": "priority"
+      }
+    },
+    {
+      "name": "--list-ingress-zones",
+      "description": "List ingress zones that are bound to a policy [P] [O]"
+    },
+    {
+      "name": "--add-ingress-zone",
+      "description": "Add the ingress zone to a policy [P] [O]",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--remove-ingress-zone",
+      "description": "Remove the ingress zone from a policy [P] [O]",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--query-ingress-zone",
+      "description": "Query whether the ingress zone has been adedd to a policy [P] [O]",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--list-egress-zones",
+      "description": "List egress zones that are bound to a policy [P] [O]"
+    },
+    {
+      "name": "--add-egress-zone",
+      "description": "Add the egress zone to a policy [P] [O]",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--remove-egress-zone",
+      "description": "Remove the egress zone from a policy [P] [O]",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--query-egress-zone",
+      "description": "Query whether the egress zone has been adedd to a policy [P] [O]",
+      "args": {
+        "name": "zone"
+      }
+    },
+    {
+      "name": "--list-interfaces",
+      "description": "List interfaces that are bound to a zone [P] [Z]"
+    },
+    {
+      "name": "--add-interface",
+      "description": "Bind the <interface> to a zone [P] [Z]",
+      "args": {
+        "name": "interface"
+      }
+    },
+    {
+      "name": "--change-interface",
+      "description": "Change zone the <interface> is bound to [P] [Z]",
+      "args": {
+        "name": "interface"
+      }
+    },
+    {
+      "name": "--query-interface",
+      "description": "Query whether <interface> is bound to a zone [P] [Z]",
+      "args": {
+        "name": "interface"
+      }
+    },
+    {
+      "name": "--remove-interface",
+      "description": "Remove binding of <interface> from a zone [P] [Z]",
+      "args": {
+        "name": "interface"
+      }
+    },
+    {
+      "name": "--list-sources",
+      "description": "List sources that are bound to a zone [P] [Z]"
+    },
+    {
+      "name": "--add-source",
+      "description": "Bind the source to a zone [P] [Z]",
+      "args": {
+        "name": "source",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--change-source",
+      "description": "Change zone the source is bound to [Z]",
+      "args": {
+        "name": "source",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--query-source",
+      "description": "Query whether the source is bound to a zone [P] [Z]",
+      "args": {
+        "name": "source",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--remove-source",
+      "description": "Remove binding of the source from a zone [P] [Z]",
+      "args": {
+        "name": "source",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "--new-helper",
+        "--module",
+        "--family"
+      ],
+      "description": "Add a new helper [P only]",
+      "args": {
+        "name": "helper"
+      }
+    },
+    {
+      "name": [
+        "--new-helper-from-file",
+        "--name"
+      ],
+      "description": "Add a new helper from file with optional name [P only]",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--delete-helper",
+      "description": "Delete an existing helper [P only]",
+      "args": {
+        "name": "helper"
+      }
+    },
+    {
+      "name": "--load-helper-defaults",
+      "description": "Load helper default settings [P only]",
+      "args": {
+        "name": "helper"
+      }
+    },
+    {
+      "name": "--info-helper",
+      "args": {
+        "name": "helper"
+      }
+    },
+    {
+      "name": "--path-helper",
+      "args": {
+        "name": "helper"
+      }
+    },
+    {
+      "name": "--get-helpers",
+      "description": "Print predefined helpers"
+    },
+    {
+      "name": [
+        "--helper",
+        "--set-description"
+      ],
+      "description": "Set new description to helper [P only]",
+      "args": {
+        "name": "helper"
+      }
+    },
+    {
+      "name": [
+        "--helper",
+        "--set-module"
+      ],
+      "description": "Set module to helper [P only]",
+      "args": {
+        "name": "helper"
+      }
+    },
+    {
+      "name": [
+        "--helper",
+        "--get-module"
+      ],
+      "description": "Get module from helper [P only]",
+      "args": {
+        "name": "helper"
+      }
+    },
+    {
+      "name": [
+        "--helper",
+        "--set-family"
+      ],
+      "description": "Set family for helper [P only]",
+      "args": {
+        "name": "helper",
+        "suggestions": [
+          "ipv4",
+          "ipv6"
+        ]
+      }
+    },
+    {
+      "name": [
+        "--helper",
+        "--get-family"
+      ],
+      "description": "Get module from helper [P only]",
+      "args": {
+        "name": "helper"
+      }
+    },
+    {
+      "name": "--direct",
+      "description": "First option for all direct options"
+    },
+    {
+      "name": "--get-all-chains",
+      "description": "Get all chains [P]"
+    },
+    {
+      "name": "--get-chains",
+      "description": "Get all chains added to the table [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--add-chain",
+      "description": "Add a new chain to the table [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--remove-chain",
+      "description": "Remove the chain from the table [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--query-chain",
+      "description": "Return whether the chain has been added to the table [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--get-all-rules",
+      "description": "Get all rules [P]"
+    },
+    {
+      "name": "--get-rules",
+      "description": "Get all rules added to chain in table [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--add-rule",
+      "description": "Add rule to chain in table [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--remove-rule",
+      "description": "Remove rule with priority from chain in table [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--remove-rules",
+      "description": "Remove rules from chain in table [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--query-rule",
+      "description": "Return whether a rule with priority has been added to chain in table [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--passthrough",
+      "description": "Pass a command through (untracked by firewalld)",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--get-all-passthroughs",
+      "description": "Get all tracked passthrough rules [P]"
+    },
+    {
+      "name": "--get-passthroughs",
+      "description": "Get tracked passthrough rules [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--add-passthrough",
+      "description": "Add a new tracked passthrough rule [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--remove-passthrough",
+      "description": "Remove a tracked passthrough rule [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--query-passthrough",
+      "description": "Return whether the tracked passthrough rule has been added [P]",
+      "args": {
+        "name": "ipv4",
+        "suggestions": [
+          "ipv4",
+          "ipv6",
+          "eb"
+        ]
+      }
+    },
+    {
+      "name": "--panic-on",
+      "description": "Enable panic mode"
+    },
+    {
+      "name": "--panic-off",
+      "description": "Disable panic mode"
+    },
+    {
+      "name": "--query-panic",
+      "description": "Query whether panic mode is enabled"
+    }
+  ]
+}

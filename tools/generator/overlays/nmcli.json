@@ -1,0 +1,181 @@
+{
+  "subcommands": [
+    {
+      "name": [
+        "general",
+        "g"
+      ],
+      "description": "NetworkManager's general status and operations",
+      "subcommands": [
+        {
+          "name": "status"
+        },
+        {
+          "name": "hostname"
+        },
+        {
+          "name": "permissions"
+        },
+        {
+          "name": "logging"
+        },
+        {
+          "name": "reload"
+        }
+      ]
+    },
+    {
+      "name": [
+        "networking",
+        "n"
+      ],
+      "description": "Overall networking control",
+      "subcommands": [
+        {
+          "name": "on"
+        },
+        {
+          "name": "off"
+        },
+        {
+          "name": "connectivity"
+        }
+      ]
+    },
+    {
+      "name": [
+        "radio",
+        "r"
+      ],
+      "description": "NetworkManager radio switches",
+      "subcommands": [
+        {
+          "name": "all"
+        },
+        {
+          "name": "wifi"
+        },
+        {
+          "name": "wwan"
+        }
+      ]
+    },
+    {
+      "name": [
+        "connection",
+        "c"
+      ],
+      "description": "NetworkManager's connections",
+      "priority": 76,
+      "subcommands": [
+        {
+          "name": "show"
+        },
+        {
+          "name": "up"
+        },
+        {
+          "name": "down"
+        },
+        {
+          "name": "add"
+        },
+        {
+          "name": "modify"
+        },
+        {
+          "name": "clone"
+        },
+        {
+          "name": "edit"
+        },
+        {
+          "name": "delete"
+        },
+        {
+          "name": "monitor"
+        },
+        {
+          "name": "reload"
+        },
+        {
+          "name": "load"
+        },
+        {
+          "name": "import"
+        },
+        {
+          "name": "export"
+        }
+      ]
+    },
+    {
+      "name": [
+        "device",
+        "d"
+      ],
+      "description": "Devices managed by NetworkManager",
+      "priority": 76,
+      "subcommands": [
+        {
+          "name": "status"
+        },
+        {
+          "name": "show"
+        },
+        {
+          "name": "set"
+        },
+        {
+          "name": "connect"
+        },
+        {
+          "name": "reapply"
+        },
+        {
+          "name": "modify"
+        },
+        {
+          "name": "disconnect"
+        },
+        {
+          "name": "delete"
+        },
+        {
+          "name": "monitor"
+        },
+        {
+          "name": "wifi"
+        },
+        {
+          "name": "lldp"
+        }
+      ]
+    },
+    {
+      "name": [
+        "agent",
+        "a"
+      ],
+      "description": "NetworkManager secret agent or polkit agent",
+      "subcommands": [
+        {
+          "name": "secret"
+        },
+        {
+          "name": "polkit"
+        },
+        {
+          "name": "all"
+        }
+      ]
+    },
+    {
+      "name": [
+        "monitor",
+        "m"
+      ],
+      "description": "Monitor NetworkManager changes"
+    }
+  ]
+}

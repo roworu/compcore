@@ -1,0 +1,162 @@
+{
+  "subcommands": [
+    {
+      "name": "get",
+      "args": [
+        {
+          "name": "resource",
+          "suggestions": [
+            "pods",
+            "deployments",
+            "services",
+            "nodes",
+            "namespaces",
+            "configmaps",
+            "secrets",
+            "ingresses",
+            "jobs",
+            "cronjobs",
+            "statefulsets",
+            "daemonsets",
+            "replicasets",
+            "persistentvolumeclaims",
+            "persistentvolumes",
+            "serviceaccounts",
+            "events",
+            "all"
+          ]
+        },
+        {
+          "name": "name",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "describe",
+      "args": [
+        {
+          "name": "resource",
+          "suggestions": [
+            "pods",
+            "deployments",
+            "services",
+            "nodes",
+            "namespaces",
+            "configmaps",
+            "secrets",
+            "ingresses",
+            "jobs",
+            "cronjobs",
+            "statefulsets",
+            "daemonsets",
+            "replicasets",
+            "persistentvolumeclaims",
+            "persistentvolumes",
+            "serviceaccounts",
+            "events",
+            "all"
+          ]
+        },
+        {
+          "name": "name",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "args": [
+        {
+          "name": "resource",
+          "suggestions": [
+            "pods",
+            "deployments",
+            "services",
+            "nodes",
+            "namespaces",
+            "configmaps",
+            "secrets",
+            "ingresses",
+            "jobs",
+            "cronjobs",
+            "statefulsets",
+            "daemonsets",
+            "replicasets",
+            "persistentvolumeclaims",
+            "persistentvolumes",
+            "serviceaccounts",
+            "events",
+            "all"
+          ]
+        },
+        {
+          "name": "name",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "edit",
+      "args": [
+        {
+          "name": "resource",
+          "suggestions": [
+            "pods",
+            "deployments",
+            "services",
+            "nodes",
+            "namespaces",
+            "configmaps",
+            "secrets",
+            "ingresses",
+            "jobs",
+            "cronjobs",
+            "statefulsets",
+            "daemonsets",
+            "replicasets",
+            "persistentvolumeclaims",
+            "persistentvolumes",
+            "serviceaccounts",
+            "events",
+            "all"
+          ]
+        },
+        {
+          "name": "name",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "explain",
+      "args": {
+        "name": "resource",
+        "suggestions": [
+          "pods",
+          "deployments",
+          "services",
+          "nodes",
+          "namespaces",
+          "configmaps",
+          "secrets",
+          "ingresses",
+          "jobs",
+          "cronjobs",
+          "statefulsets",
+          "daemonsets",
+          "replicasets",
+          "persistentvolumeclaims",
+          "persistentvolumes",
+          "serviceaccounts",
+          "events",
+          "all"
+        ]
+      }
+    }
+  ]
+}

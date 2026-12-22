@@ -1,0 +1,308 @@
+{
+  "name": "bootctl",
+  "description": "Control EFI firmware and boot loader settings",
+  "subcommands": [
+    {
+      "name": "status",
+      "description": "Show status of installed boot loader and EFI variables"
+    },
+    {
+      "name": "reboot-to-firmware",
+      "description": "Query or set reboot-to-firmware EFI flag"
+    },
+    {
+      "name": "list",
+      "description": "List boot loader entries"
+    },
+    {
+      "name": "unlink",
+      "description": "Remove boot loader entry"
+    },
+    {
+      "name": "cleanup",
+      "description": "Remove files in ESP not referenced in any boot entry"
+    },
+    {
+      "name": "set-default",
+      "description": "Set default boot loader entry"
+    },
+    {
+      "name": "set-oneshot",
+      "description": "Set default boot loader entry, for next boot only"
+    },
+    {
+      "name": "set-sysfail",
+      "description": "Set boot loader entry used in case of a system failure"
+    },
+    {
+      "name": "set-timeout",
+      "description": "Set the menu timeout"
+    },
+    {
+      "name": "set-timeout-oneshot",
+      "description": "Set the menu timeout for the next boot only"
+    },
+    {
+      "name": "install",
+      "description": "Install systemd-boot to the ESP and EFI variables"
+    },
+    {
+      "name": "update",
+      "description": "Update systemd-boot in the ESP and EFI variables"
+    },
+    {
+      "name": "remove",
+      "description": "Remove systemd-boot from the ESP and EFI variables"
+    },
+    {
+      "name": "is-installed",
+      "description": "Test whether systemd-boot is installed in the ESP"
+    },
+    {
+      "name": "random-seed",
+      "description": "Initialize or refresh random seed in ESP and EFI variables"
+    },
+    {
+      "name": "kernel-identify",
+      "description": "Identify kernel image type"
+    },
+    {
+      "name": "kernel-inspect",
+      "description": "Prints details about the kernel image"
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-p",
+        "--print-esp-path"
+      ],
+      "description": "Print path to the EFI System Partition mount point",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-x",
+        "--print-boot-path"
+      ],
+      "args": {
+        "name": "print"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--print-loader-path",
+      "description": "Print path to currently booted boot loader binary",
+      "isPersistent": true
+    },
+    {
+      "name": "--print-stub-path",
+      "args": {
+        "name": "print"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-R",
+        "--print-root-device"
+      ],
+      "description": "Print path to the block device node backing the root file system (returns e.g. /dev/nvme0n1p5)",
+      "isPersistent": true
+    },
+    {
+      "name": "-RR",
+      "description": "Print path to the whole disk block device node backing the root FS (returns e.g. /dev/nvme0n1)",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help",
+      "isPersistent": true
+    },
+    {
+      "name": "--version",
+      "description": "Print version",
+      "isPersistent": true
+    },
+    {
+      "name": "--esp-path",
+      "description": "Path to the EFI System Partition (ESP)",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--boot-path",
+      "description": "Path to the $BOOT partition",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--root",
+      "description": "Operate on an alternate filesystem root",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--image",
+      "description": "Operate on disk image as filesystem root",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--image-policy",
+      "description": "Specify disk image dissection policy",
+      "args": {
+        "name": "policy"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--install-source",
+      "description": "Where to pick files when using --root=/--image=",
+      "args": {
+        "name": "auto"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--variables",
+      "description": "Whether to modify EFI variables",
+      "args": {
+        "name": "yes"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--random-seed",
+      "description": "Whether to create random-seed file during install",
+      "args": {
+        "name": "yes"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--no-pager",
+      "description": "Do not pipe output into a pager",
+      "isPersistent": true
+    },
+    {
+      "name": "--graceful",
+      "description": "Don't fail when the ESP cannot be found or EFI variables cannot be written",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Suppress output",
+      "isPersistent": true
+    },
+    {
+      "name": "--make-entry-directory",
+      "description": "Create $BOOT/ENTRY-TOKEN/ directory",
+      "args": {
+        "name": "yes"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "--entry-token",
+        "-id",
+        "-image-id"
+      ],
+      "description": "Entry token to use for this installation",
+      "args": {
+        "name": "machine-id"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--json",
+      "description": "Generate JSON output",
+      "args": {
+        "name": "pretty"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--all-architectures",
+      "description": "Install all supported EFI architectures",
+      "isPersistent": true
+    },
+    {
+      "name": "--efi-boot-option-description",
+      "description": "Description of the entry in the boot option list",
+      "args": {
+        "name": "description"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--dry-run",
+      "description": "Dry run (unlink and cleanup)",
+      "isPersistent": true
+    },
+    {
+      "name": "--secure-boot-auto-enroll",
+      "description": "Set up secure boot auto-enrollment",
+      "args": {
+        "name": "yes"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--private-key",
+      "description": "Private key to use when setting up secure boot auto-enrollment or an engine or provider specific designation if --private-key-source= is used",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--private-key-source",
+      "description": "Specify how to use KEY for --private-key=",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--certificate",
+      "description": "PEM certificate to use when setting up Secure Boot auto-enrollment, or a provider specific designation if --certificate-source= is used",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--certificate-source",
+      "description": "Specify how to interpret the certificate from",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      },
+      "isPersistent": true
+    }
+  ]
+}

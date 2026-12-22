@@ -67,6 +67,7 @@
   ],
   "args": {
     "name": "pid",
+    "template": "processes:pids",
     "isVariadic": true
   }
 }

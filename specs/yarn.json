@@ -1,0 +1,431 @@
+{
+  "name": "yarn",
+  "description": "Fast, reliable and secure dependency management",
+  "subcommands": [
+    {
+      "name": "access"
+    },
+    {
+      "name": "add",
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      },
+      "priority": 76
+    },
+    {
+      "name": "audit"
+    },
+    {
+      "name": "autoclean"
+    },
+    {
+      "name": "bin"
+    },
+    {
+      "name": "cache"
+    },
+    {
+      "name": "check"
+    },
+    {
+      "name": "config"
+    },
+    {
+      "name": "create"
+    },
+    {
+      "name": "exec"
+    },
+    {
+      "name": "generate-lock-entry"
+    },
+    {
+      "name": "global"
+    },
+    {
+      "name": "help"
+    },
+    {
+      "name": "import"
+    },
+    {
+      "name": "info",
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "init",
+      "priority": 76
+    },
+    {
+      "name": "install",
+      "priority": 76
+    },
+    {
+      "name": "licenses"
+    },
+    {
+      "name": "link"
+    },
+    {
+      "name": "list"
+    },
+    {
+      "name": "login"
+    },
+    {
+      "name": "logout"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "outdated"
+    },
+    {
+      "name": "owner"
+    },
+    {
+      "name": "pack"
+    },
+    {
+      "name": "policies"
+    },
+    {
+      "name": "publish"
+    },
+    {
+      "name": "remove",
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      },
+      "priority": 76
+    },
+    {
+      "name": "run",
+      "args": {
+        "name": "script"
+      },
+      "priority": 76
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "team"
+    },
+    {
+      "name": "unlink"
+    },
+    {
+      "name": "unplug"
+    },
+    {
+      "name": "upgrade",
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      },
+      "priority": 76
+    },
+    {
+      "name": "upgrade-interactive"
+    },
+    {
+      "name": "version"
+    },
+    {
+      "name": "versions"
+    },
+    {
+      "name": "why",
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "workspace"
+    },
+    {
+      "name": "workspaces"
+    }
+  ],
+  "options": [
+    {
+      "name": "--cache-folder",
+      "description": "Specify a custom folder that must be used to store the yarn cache",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--check-files",
+      "description": "Install will verify file tree of packages for consistency"
+    },
+    {
+      "name": "--cwd",
+      "description": "Working directory to use",
+      "args": {
+        "name": "cwd"
+      }
+    },
+    {
+      "name": "--disable-pnp",
+      "description": "Disable the Plug'n'Play installation"
+    },
+    {
+      "name": "--emoji",
+      "description": "Enable emoji in output",
+      "args": {
+        "name": "bool",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
+        "--enable-pnp",
+        "--pnp"
+      ],
+      "description": "Enable the Plug'n'Play installation"
+    },
+    {
+      "name": "--flat",
+      "description": "Only allow one version of a package"
+    },
+    {
+      "name": "--focus",
+      "description": "Focus on a single workspace by installing remote copies of its sibling workspaces"
+    },
+    {
+      "name": "--force",
+      "description": "Install and build packages even if they were built before, overwrite lockfile"
+    },
+    {
+      "name": "--frozen-lockfile",
+      "description": "Don't generate a lockfile and fail if an update is needed"
+    },
+    {
+      "name": "--global-folder",
+      "description": "Specify a custom folder to store global packages",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--har",
+      "description": "Save HAR output of network traffic"
+    },
+    {
+      "name": "--https-proxy",
+      "args": {
+        "name": "host"
+      }
+    },
+    {
+      "name": "--ignore-engines",
+      "description": "Ignore engines check"
+    },
+    {
+      "name": "--ignore-optional",
+      "description": "Ignore optional dependencies"
+    },
+    {
+      "name": "--ignore-platform",
+      "description": "Ignore platform checks"
+    },
+    {
+      "name": "--ignore-scripts",
+      "description": "Don't run lifecycle scripts"
+    },
+    {
+      "name": "--json",
+      "description": "Format Yarn log messages as lines of JSON (see jsonlines.org)"
+    },
+    {
+      "name": "--link-duplicates",
+      "description": "Create hardlinks to the repeated modules in node_modules"
+    },
+    {
+      "name": "--link-folder",
+      "description": "Specify a custom folder to store global links",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--modules-folder",
+      "description": "Rather than installing modules into the node_modules folder relative to the cwd, output them here",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--mutex",
+      "description": "Use a mutex to ensure only one yarn instance is executing",
+      "args": {
+        "name": "type"
+      }
+    },
+    {
+      "name": "--network-concurrency",
+      "description": "Maximum number of concurrent network requests",
+      "args": {
+        "name": "number"
+      }
+    },
+    {
+      "name": "--network-timeout",
+      "description": "TCP timeout for network requests",
+      "args": {
+        "name": "milliseconds"
+      }
+    },
+    {
+      "name": "--no-bin-links",
+      "description": "Don't generate bin links when setting up packages"
+    },
+    {
+      "name": "--no-default-rc",
+      "description": "Prevent Yarn from automatically detecting yarnrc and npmrc files"
+    },
+    {
+      "name": "--no-lockfile",
+      "description": "Don't read or generate a lockfile"
+    },
+    {
+      "name": "--non-interactive",
+      "description": "Do not show interactive prompts"
+    },
+    {
+      "name": "--no-node-version-check",
+      "description": "Do not warn when using a potentially unsupported Node version"
+    },
+    {
+      "name": "--no-progress",
+      "description": "Disable progress bar"
+    },
+    {
+      "name": "--offline",
+      "description": "Trigger an error if any required dependencies are not available in local cache"
+    },
+    {
+      "name": "--otp",
+      "description": "One-time password for two factor authentication",
+      "args": {
+        "name": "otpcode"
+      }
+    },
+    {
+      "name": "--prefer-offline",
+      "description": "Use network only if dependencies are not available in local cache"
+    },
+    {
+      "name": "--preferred-cache-folder",
+      "description": "Specify a custom folder to store the yarn cache if possible",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "--prod",
+        "--production"
+      ],
+      "args": {
+        "name": "prod",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--proxy",
+      "args": {
+        "name": "host"
+      }
+    },
+    {
+      "name": "--pure-lockfile",
+      "description": "Don't generate a lockfile"
+    },
+    {
+      "name": "--registry",
+      "description": "Override configuration registry",
+      "args": {
+        "name": "url"
+      }
+    },
+    {
+      "name": [
+        "-s",
+        "--silent"
+      ],
+      "description": "Skip Yarn console logs, other types of logs (script output) will be printed"
+    },
+    {
+      "name": "--scripts-prepend-node-path",
+      "description": "Prepend the node executable dir to the PATH in scripts",
+      "args": {
+        "name": "bool",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--skip-integrity-check",
+      "description": "Run install without checking if node_modules is installed"
+    },
+    {
+      "name": "--strict-semver"
+    },
+    {
+      "name": "--update-checksums",
+      "description": "Update package checksums from current repository"
+    },
+    {
+      "name": "--use-yarnrc",
+      "description": "Specifies a yarnrc file that Yarn should use (.yarnrc only, not .npmrc)",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-v",
+        "--version"
+      ],
+      "description": "Output the version number"
+    },
+    {
+      "name": "--verbose",
+      "description": "Output verbose messages on internal operations"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Output usage information"
+    },
+    {
+      "name": "-lock-entry",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-interactive",
+      "args": {
+        "name": "value"
+      }
+    }
+  ]
+}

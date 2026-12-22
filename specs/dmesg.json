@@ -1,0 +1,258 @@
+{
+  "name": "dmesg",
+  "description": "Print or control the kernel ring buffer",
+  "options": [
+    {
+      "name": [
+        "-C",
+        "--clear"
+      ],
+      "description": "Clear the kernel ring buffer"
+    },
+    {
+      "name": [
+        "-c",
+        "--read-clear"
+      ],
+      "description": "Read and clear all messages"
+    },
+    {
+      "name": [
+        "-D",
+        "--console-off"
+      ],
+      "description": "Disable printing messages to console"
+    },
+    {
+      "name": [
+        "-E",
+        "--console-on"
+      ],
+      "description": "Enable printing messages to console"
+    },
+    {
+      "name": [
+        "-F",
+        "--file"
+      ],
+      "description": "Use the file instead of the kernel log buffer",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-K",
+        "--kmsg-file"
+      ],
+      "description": "Use the file in kmsg format",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-f",
+        "--facility"
+      ],
+      "description": "Restrict output to defined facilities",
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": [
+        "-H",
+        "--human"
+      ],
+      "description": "Human readable output"
+    },
+    {
+      "name": [
+        "-J",
+        "--json"
+      ],
+      "description": "Use JSON output format"
+    },
+    {
+      "name": [
+        "-k",
+        "--kernel"
+      ],
+      "description": "Display kernel messages"
+    },
+    {
+      "name": [
+        "-L",
+        "--color"
+      ],
+      "description": "Colorize messages (auto, always or never) colors are enabled by default",
+      "args": {
+        "name": "when",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
+        "-l",
+        "--level"
+      ],
+      "description": "Restrict output to defined levels",
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": [
+        "-n",
+        "--console-level"
+      ],
+      "args": {
+        "name": "level"
+      }
+    },
+    {
+      "name": [
+        "-P",
+        "--nopager"
+      ],
+      "description": "Do not pipe output into a pager"
+    },
+    {
+      "name": [
+        "-p",
+        "--force-prefix"
+      ],
+      "description": "Force timestamp output on each line of multi-line messages"
+    },
+    {
+      "name": [
+        "-r",
+        "--raw"
+      ],
+      "description": "Print the raw message buffer"
+    },
+    {
+      "name": "--noescape",
+      "description": "Don't escape unprintable character"
+    },
+    {
+      "name": [
+        "-S",
+        "--syslog"
+      ],
+      "description": "Force to use syslog(2) rather than /dev/kmsg"
+    },
+    {
+      "name": [
+        "-s",
+        "--buffer-size"
+      ],
+      "description": "Buffer size to query the kernel ring buffer",
+      "args": {
+        "name": "size"
+      }
+    },
+    {
+      "name": [
+        "-u",
+        "--userspace"
+      ],
+      "description": "Display userspace messages"
+    },
+    {
+      "name": [
+        "-w",
+        "--follow"
+      ],
+      "description": "Wait for new messages"
+    },
+    {
+      "name": [
+        "-W",
+        "--follow-new"
+      ],
+      "description": "Wait and print only new messages"
+    },
+    {
+      "name": [
+        "-x",
+        "--decode"
+      ],
+      "description": "Decode facility and level to readable string"
+    },
+    {
+      "name": [
+        "-d",
+        "--show-delta"
+      ],
+      "description": "Show time delta between printed messages"
+    },
+    {
+      "name": [
+        "-e",
+        "--reltime"
+      ],
+      "description": "Show local time and time delta in readable format"
+    },
+    {
+      "name": [
+        "-T",
+        "--ctime"
+      ],
+      "description": "Show human-readable timestamp (may be inaccurate!)"
+    },
+    {
+      "name": [
+        "-t",
+        "--notime"
+      ],
+      "description": "Don't show any timestamp with messages"
+    },
+    {
+      "name": "--time-format",
+      "description": "Show timestamp using the given format: [delta|reltime|ctime|notime|iso|raw]",
+      "args": {
+        "name": "format",
+        "suggestions": [
+          "delta",
+          "reltime",
+          "ctime",
+          "notime",
+          "iso",
+          "raw"
+        ]
+      }
+    },
+    {
+      "name": "--since",
+      "description": "Display the lines since the specified time",
+      "args": {
+        "name": "time"
+      }
+    },
+    {
+      "name": "--until",
+      "description": "Display the lines until the specified time",
+      "args": {
+        "name": "time"
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Display this help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Display version"
+    }
+  ]
+}

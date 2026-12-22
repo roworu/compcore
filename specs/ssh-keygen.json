@@ -1,0 +1,282 @@
+{
+ "name": "ssh-keygen",
+ "description": "Make, manage and convert ssh keys",
+ "options": [
+  {
+   "name": "-A",
+   "description": "Make missing host keys"
+  },
+  {
+   "name": "-a",
+   "description": "KDF rounds for the private key",
+   "args": {
+    "name": "rounds"
+   }
+  },
+  {
+   "name": "-B",
+   "description": "Print the bubblebabble digest of a key"
+  },
+  {
+   "name": "-b",
+   "description": "Number of bits in the key",
+   "args": {
+    "name": "bits"
+   }
+  },
+  {
+   "name": "-C",
+   "description": "Comment",
+   "args": {
+    "name": "comment"
+   }
+  },
+  {
+   "name": "-c",
+   "description": "Change the comment of a key"
+  },
+  {
+   "name": "-D",
+   "description": "Download keys from a PKCS#11 provider",
+   "args": {
+    "name": "pkcs11"
+   }
+  },
+  {
+   "name": "-E",
+   "description": "Fingerprint hash",
+   "args": {
+    "name": "fingerprint_hash",
+    "suggestions": [
+     "sha256",
+     "md5"
+    ]
+   }
+  },
+  {
+   "name": "-e",
+   "description": "Export a key to another format"
+  },
+  {
+   "name": "-F",
+   "description": "Find a host in known_hosts",
+   "args": {
+    "name": "hostname",
+    "template": "ssh:hosts"
+   }
+  },
+  {
+   "name": "-f",
+   "description": "Key file",
+   "args": {
+    "name": "keyfile",
+    "template": "filepaths"
+   }
+  },
+  {
+   "name": "-g",
+   "description": "Use generic DNS format with -r"
+  },
+  {
+   "name": "-H",
+   "description": "Hash the names in known_hosts"
+  },
+  {
+   "name": "-h",
+   "description": "Make a host certificate"
+  },
+  {
+   "name": "-I",
+   "description": "Certificate identity",
+   "args": {
+    "name": "certificate_identity"
+   }
+  },
+  {
+   "name": "-i",
+   "description": "Import a key from another format"
+  },
+  {
+   "name": "-K",
+   "description": "Download resident keys from a FIDO authenticator"
+  },
+  {
+   "name": "-k",
+   "description": "Make a key revocation list"
+  },
+  {
+   "name": "-L",
+   "description": "Print the contents of a certificate"
+  },
+  {
+   "name": "-l",
+   "description": "Print the fingerprint of a key"
+  },
+  {
+   "name": "-M",
+   "description": "Make or screen moduli",
+   "args": {
+    "name": "action",
+    "suggestions": [
+     "generate",
+     "screen"
+    ]
+   }
+  },
+  {
+   "name": "-m",
+   "description": "Key format for import or export",
+   "args": {
+    "name": "format",
+    "suggestions": [
+     "RFC4716",
+     "PKCS8",
+     "PEM"
+    ]
+   }
+  },
+  {
+   "name": "-N",
+   "description": "New passphrase",
+   "args": {
+    "name": "new_passphrase"
+   }
+  },
+  {
+   "name": "-n",
+   "description": "Principals of a certificate, or a signature namespace",
+   "args": {
+    "name": "principals"
+   }
+  },
+  {
+   "name": "-O",
+   "description": "Key or certificate option",
+   "args": {
+    "name": "option"
+   }
+  },
+  {
+   "name": "-P",
+   "description": "Old passphrase",
+   "args": {
+    "name": "passphrase"
+   }
+  },
+  {
+   "name": "-p",
+   "description": "Change the passphrase of a key"
+  },
+  {
+   "name": "-Q",
+   "description": "Test whether keys are revoked in a KRL"
+  },
+  {
+   "name": "-q",
+   "description": "Quiet"
+  },
+  {
+   "name": "-R",
+   "description": "Remove a host from known_hosts",
+   "args": {
+    "name": "hostname",
+    "template": "ssh:hosts"
+   }
+  },
+  {
+   "name": "-r",
+   "description": "Print the SSHFP record of a host",
+   "args": {
+    "name": "hostname"
+   }
+  },
+  {
+   "name": "-s",
+   "description": "Sign a public key with a CA key",
+   "args": {
+    "name": "ca_key",
+    "template": "filepaths"
+   }
+  },
+  {
+   "name": "-t",
+   "description": "Key type",
+   "args": {
+    "name": "type",
+    "suggestions": [
+     "ed25519",
+     "ecdsa",
+     "ed25519-sk",
+     "ecdsa-sk",
+     "rsa"
+    ]
+   }
+  },
+  {
+   "name": "-U",
+   "description": "The CA key is in ssh-agent"
+  },
+  {
+   "name": "-u",
+   "description": "Update a KRL"
+  },
+  {
+   "name": "-V",
+   "description": "Certificate validity interval",
+   "args": {
+    "name": "validity_interval"
+   }
+  },
+  {
+   "name": "-v",
+   "description": "Verbose",
+   "isRepeatable": true
+  },
+  {
+   "name": "-w",
+   "description": "FIDO authenticator provider library",
+   "args": {
+    "name": "provider",
+    "template": "filepaths"
+   }
+  },
+  {
+   "name": "-Y",
+   "description": "Sign or verify data",
+   "args": {
+    "name": "action",
+    "suggestions": [
+     "find-principals",
+     "match-principals",
+     "check-novalidate",
+     "sign",
+     "verify"
+    ]
+   }
+  },
+  {
+   "name": "-y",
+   "description": "Print the public key of a private key"
+  },
+  {
+   "name": "-Z",
+   "description": "Cipher to encrypt the private key",
+   "args": {
+    "name": "cipher"
+   }
+  },
+  {
+   "name": "-z",
+   "description": "Certificate serial number",
+   "args": {
+    "name": "serial_number"
+   }
+  }
+ ],
+ "args": {
+  "name": "file",
+  "template": "filepaths",
+  "isOptional": true,
+  "isVariadic": true
+ }
+}

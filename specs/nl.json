@@ -1,0 +1,135 @@
+{
+  "name": "nl",
+  "description": "Number lines of files",
+  "options": [
+    {
+      "name": "--help",
+      "description": "Print help information"
+    },
+    {
+      "name": [
+        "-b",
+        "--body-numbering"
+      ],
+      "description": "Use STYLE for numbering body lines",
+      "args": {
+        "name": "style"
+      }
+    },
+    {
+      "name": [
+        "-d",
+        "--section-delimiter"
+      ],
+      "description": "Use CC for separating logical pages",
+      "args": {
+        "name": "cc"
+      }
+    },
+    {
+      "name": [
+        "-f",
+        "--footer-numbering"
+      ],
+      "description": "Use STYLE for numbering footer lines",
+      "args": {
+        "name": "style"
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--header-numbering"
+      ],
+      "description": "Use STYLE for numbering header lines",
+      "args": {
+        "name": "style"
+      }
+    },
+    {
+      "name": [
+        "-i",
+        "--line-increment"
+      ],
+      "description": "Line number increment at each line",
+      "args": {
+        "name": "number"
+      }
+    },
+    {
+      "name": [
+        "-l",
+        "--join-blank-lines"
+      ],
+      "description": "Group of NUMBER empty lines counted as one",
+      "args": {
+        "name": "number"
+      }
+    },
+    {
+      "name": [
+        "-n",
+        "--number-format"
+      ],
+      "description": "Insert line numbers according to FORMAT",
+      "args": {
+        "name": "format",
+        "suggestions": [
+          "ln",
+          "rn",
+          "rz"
+        ]
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--no-renumber"
+      ],
+      "description": "Do not reset line numbers at logical pages"
+    },
+    {
+      "name": [
+        "-s",
+        "--number-separator"
+      ],
+      "description": "Add STRING after (possible) line number",
+      "args": {
+        "name": "string"
+      }
+    },
+    {
+      "name": [
+        "-v",
+        "--starting-line-number"
+      ],
+      "description": "First line number on each logical page",
+      "args": {
+        "name": "number"
+      }
+    },
+    {
+      "name": [
+        "-w",
+        "--number-width"
+      ],
+      "description": "Use NUMBER columns for line numbers",
+      "args": {
+        "name": "number"
+      }
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print version"
+    }
+  ],
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

@@ -1,7 +1,7 @@
 #!/bin/sh
 # regenerate the bundled completion specs from the programs themselves, inside a throwaway
 # container, so nothing a recipe runs touches the host. writes into specs/.
-#   sh tools/generator/generate.sh <ubuntu|fedora|arch|opensuse|alpine|node|llama> [command...]
+#   sh tools/generator/generate.sh <ubuntu|fedora|arch|opensuse|alpine|node|cloud|llama> [command...]
 #   sh tools/generator/generate.sh aws
 # the commands, their packages and their help quirks are data in manifest.json; the parser is
 # the same one the engine runs at runtime (crates/compcore-spec).

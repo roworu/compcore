@@ -1,0 +1,113 @@
+{
+  "name": "bunzip2",
+  "description": "Expand bzip2 files",
+  "options": [
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print this message"
+    },
+    {
+      "name": [
+        "-d",
+        "--decompress"
+      ],
+      "description": "Force decompression"
+    },
+    {
+      "name": [
+        "-z",
+        "--compress"
+      ],
+      "description": "Force compression"
+    },
+    {
+      "name": [
+        "-k",
+        "--keep"
+      ],
+      "description": "Keep (don't delete) input files"
+    },
+    {
+      "name": [
+        "-f",
+        "--force"
+      ],
+      "description": "Overwrite existing output files"
+    },
+    {
+      "name": [
+        "-t",
+        "--test"
+      ],
+      "description": "Test compressed file integrity"
+    },
+    {
+      "name": [
+        "-c",
+        "--stdout"
+      ],
+      "description": "Output to standard out"
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Suppress noncritical error messages"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Be verbose (a 2nd -v gives more)"
+    },
+    {
+      "name": [
+        "-L",
+        "--license"
+      ],
+      "description": "Display software version & license"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Display software version & license"
+    },
+    {
+      "name": [
+        "-s",
+        "--small"
+      ],
+      "description": "Use less memory (at most 2500k)"
+    },
+    {
+      "name": [
+        "-1",
+        "-9"
+      ],
+      "description": "Set block size to 100k .. 900k",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--fast",
+      "description": "Alias for -1"
+    },
+    {
+      "name": "--best",
+      "description": "Alias for -9"
+    }
+  ],
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

@@ -235,14 +235,11 @@ fn build(command: &Command, overlays: &Path) -> Result<Spec, String> {
     if let Some(description) = &command.description {
         spec.description = Some(description.clone());
     }
-    if command.persistent {
-        for option in &mut spec.options {
-            option.is_persistent = true;
-        }
-    }
     if let Some(args) = &command.args {
         spec.args = args.clone();
     }
+    // openssl lists its commands in a grid without descriptions, they come from the recipe
+    spec.subcommands.extend(command.extra_subcommands.clone());
     priorities(&mut spec.subcommands, &command.top);
     for args in &command.extra_help {
         let text = help_text(&command.name, args);
@@ -251,6 +248,12 @@ fn build(command: &Command, overlays: &Path) -> Result<Spec, String> {
         }
         let extra = help::parse_help_with(&command.name, &text, &hints);
         merge_extra(&mut spec, extra);
+    }
+    // after the extra help, kubectl's global options are only in `kubectl options`
+    if command.persistent {
+        for option in &mut spec.options {
+            option.is_persistent = true;
+        }
     }
     if command.depth > 0
         && let Some(template) = &command.sub_help
@@ -268,7 +271,6 @@ fn build(command: &Command, overlays: &Path) -> Result<Spec, String> {
     }
     apply_sub_args(&mut spec, &command.sub_args, "");
     spec.options.extend(command.extra_options.clone());
-    spec.subcommands.extend(command.extra_subcommands.clone());
     if let Some(overlay) = &command.overlay {
         apply_overlay(&mut spec, &overlays.join(overlay))?;
     }
@@ -337,7 +339,8 @@ fn fill(
         let text = help_text(program, &args);
         if !text.trim().is_empty() {
             // yargs prints the whole path before each command, the parser strips it
-            let parsed = help::parse_help_as(path.last().unwrap(), &text, &path.join(" "), hints);
+            let shown = format!("{program} {}", path.join(" "));
+            let parsed = help::parse_help_as(path.last().unwrap(), &text, &shown, hints);
             merge_child(&mut sub, parsed);
             fill(&mut sub, program, &path, template, hints, depth - 1, budget);
         }

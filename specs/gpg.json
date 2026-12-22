@@ -1,0 +1,343 @@
+{
+  "name": "gpg",
+  "description": "OpenPGP encryption and signing tool",
+  "options": [
+    {
+      "name": [
+        "-s",
+        "--sign"
+      ],
+      "description": "Make a signature"
+    },
+    {
+      "name": "--clear-sign",
+      "description": "Make a clear text signature"
+    },
+    {
+      "name": [
+        "-b",
+        "--detach-sign"
+      ],
+      "description": "Make a detached signature"
+    },
+    {
+      "name": [
+        "-e",
+        "--encrypt"
+      ],
+      "description": "Encrypt data"
+    },
+    {
+      "name": [
+        "-c",
+        "--symmetric"
+      ],
+      "description": "Encryption only with symmetric cipher"
+    },
+    {
+      "name": [
+        "-d",
+        "--decrypt"
+      ],
+      "description": "Decrypt data"
+    },
+    {
+      "name": "--verify",
+      "description": "Verify a signature"
+    },
+    {
+      "name": [
+        "-k",
+        "--list-keys"
+      ],
+      "description": "List keys"
+    },
+    {
+      "name": "--list-signatures",
+      "description": "List keys and signatures"
+    },
+    {
+      "name": "--check-signatures",
+      "description": "List and check key signatures"
+    },
+    {
+      "name": "--fingerprint",
+      "description": "List keys and fingerprints"
+    },
+    {
+      "name": [
+        "-K",
+        "--list-secret-keys"
+      ],
+      "description": "List secret keys"
+    },
+    {
+      "name": "--generate-key",
+      "description": "Generate a new key pair"
+    },
+    {
+      "name": "--quick-generate-key",
+      "description": "Quickly generate a new key pair"
+    },
+    {
+      "name": "--quick-add-uid",
+      "description": "Quickly add a new user-id"
+    },
+    {
+      "name": "--quick-revoke-uid",
+      "description": "Quickly revoke a user-id"
+    },
+    {
+      "name": "--quick-set-expire",
+      "description": "Quickly set a new expiration date"
+    },
+    {
+      "name": "--full-generate-key",
+      "description": "Full featured key pair generation"
+    },
+    {
+      "name": "--generate-revocation",
+      "description": "Generate a revocation certificate"
+    },
+    {
+      "name": "--delete-keys",
+      "description": "Remove keys from the public keyring"
+    },
+    {
+      "name": "--delete-secret-keys",
+      "description": "Remove keys from the secret keyring"
+    },
+    {
+      "name": "--quick-sign-key",
+      "description": "Quickly sign a key"
+    },
+    {
+      "name": "--quick-lsign-key",
+      "description": "Quickly sign a key locally"
+    },
+    {
+      "name": "--quick-revoke-sig",
+      "description": "Quickly revoke a key signature"
+    },
+    {
+      "name": "--sign-key",
+      "description": "Sign a key"
+    },
+    {
+      "name": "--lsign-key",
+      "description": "Sign a key locally"
+    },
+    {
+      "name": "--edit-key",
+      "description": "Sign or edit a key"
+    },
+    {
+      "name": "--change-passphrase",
+      "description": "Change a passphrase"
+    },
+    {
+      "name": "--export",
+      "description": "Export keys"
+    },
+    {
+      "name": "--send-keys",
+      "description": "Export keys to a keyserver"
+    },
+    {
+      "name": "--receive-keys",
+      "description": "Import keys from a keyserver"
+    },
+    {
+      "name": "--search-keys",
+      "description": "Search for keys on a keyserver"
+    },
+    {
+      "name": "--refresh-keys",
+      "description": "Update all keys from a keyserver"
+    },
+    {
+      "name": "--import",
+      "description": "Import/merge keys"
+    },
+    {
+      "name": "--card-status",
+      "description": "Print the card status"
+    },
+    {
+      "name": "--edit-card",
+      "description": "Change data on a card"
+    },
+    {
+      "name": "--change-pin",
+      "description": "Change a card's PIN"
+    },
+    {
+      "name": "--update-trustdb",
+      "description": "Update the trust database"
+    },
+    {
+      "name": "--print-md",
+      "description": "Print message digests"
+    },
+    {
+      "name": "--server",
+      "description": "Run in server mode"
+    },
+    {
+      "name": "--tofu-policy",
+      "description": "Set the TOFU policy for a key",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Verbose"
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Be somewhat more quiet"
+    },
+    {
+      "name": "--options",
+      "description": "Read options from FILE",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--log-file",
+      "description": "Write server mode logs to FILE",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--default-key",
+      "description": "Use NAME as default secret key",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--encrypt-to",
+      "description": "Encrypt to user ID NAME as well",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--group",
+      "description": "Set up email aliases",
+      "args": {
+        "name": "spec"
+      }
+    },
+    {
+      "name": "--openpgp",
+      "description": "Use strict OpenPGP behavior"
+    },
+    {
+      "name": [
+        "-n",
+        "--dry-run"
+      ],
+      "description": "Do not make any changes"
+    },
+    {
+      "name": [
+        "-i",
+        "--interactive"
+      ],
+      "description": "Prompt before overwriting"
+    },
+    {
+      "name": [
+        "-a",
+        "--armor"
+      ],
+      "description": "Create ascii armored output"
+    },
+    {
+      "name": [
+        "-o",
+        "--output"
+      ],
+      "description": "Write output to FILE",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-z",
+      "description": "Set compress level to N (0 disables)",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "--auto-key-locate",
+      "description": "Use MECHANISMS to locate keys by mail address",
+      "args": {
+        "name": "mechanisms"
+      }
+    },
+    {
+      "name": "--auto-key-import",
+      "description": "Import missing key from a signature"
+    },
+    {
+      "name": "--include-key-block",
+      "description": "Include the public key in signatures"
+    },
+    {
+      "name": "--disable-dirmngr",
+      "description": "Disable all access to the dirmngr"
+    },
+    {
+      "name": [
+        "-r",
+        "--recipient"
+      ],
+      "description": "Encrypt for USER-ID",
+      "args": {
+        "name": "user-id"
+      }
+    },
+    {
+      "name": [
+        "-u",
+        "--local-user"
+      ],
+      "description": "Use USER-ID to sign or decrypt",
+      "args": {
+        "name": "user-id"
+      }
+    },
+    {
+      "name": [
+        "-se",
+        "-r"
+      ],
+      "description": "Sign and encrypt for user Bob",
+      "args": {
+        "name": "bob"
+      }
+    }
+  ],
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

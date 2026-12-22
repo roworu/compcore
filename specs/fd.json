@@ -1,0 +1,387 @@
+{
+  "name": "fd",
+  "description": "Find files by name, fast",
+  "options": [
+    {
+      "name": "--glob",
+      "args": {
+        "name": "is"
+      }
+    },
+    {
+      "name": [
+        "-H",
+        "--hidden"
+      ],
+      "description": "Include hidden directories and files in the search results"
+    },
+    {
+      "name": [
+        "-I",
+        "--no-ignore"
+      ],
+      "description": "Show search results from files and directories that would otherwise be ignored by '.gitignore', '.ignore', '.fdignore', or the global ignore file, The flag can be overridden with --ignore"
+    },
+    {
+      "name": "--no-ignore-vcs",
+      "description": "Show search results from files and directories that would otherwise be ignored by '.gitignore' files"
+    },
+    {
+      "name": "--no-require-git",
+      "description": "Do not require a git repository to respect gitignores"
+    },
+    {
+      "name": "--no-ignore-parent",
+      "description": "Show search results from files and directories that would otherwise be ignored by '.gitignore', '.ignore', or '.fdignore' files in parent directories"
+    },
+    {
+      "name": [
+        "-u",
+        "--unrestricted"
+      ],
+      "description": "Perform an unrestricted search, including ignored and hidden files",
+      "isRepeatable": true
+    },
+    {
+      "name": [
+        "-s",
+        "--case-sensitive"
+      ],
+      "description": "Perform a case-sensitive search"
+    },
+    {
+      "name": [
+        "-i",
+        "--ignore-case"
+      ],
+      "description": "Perform a case-insensitive search"
+    },
+    {
+      "name": [
+        "-g",
+        "--glob"
+      ],
+      "description": "Perform a glob-based search instead of a regular expression search"
+    },
+    {
+      "name": "--regex",
+      "description": "Perform a regular-expression based search"
+    },
+    {
+      "name": [
+        "-F",
+        "--fixed-strings"
+      ],
+      "description": "Treat the pattern as a literal string instead of a regular expression"
+    },
+    {
+      "name": "--and",
+      "description": "Add additional required search patterns, all of which must be matched",
+      "args": {
+        "name": "pattern"
+      }
+    },
+    {
+      "name": [
+        "-a",
+        "--absolute-path"
+      ],
+      "description": "Shows the full path starting from the root as opposed to relative paths"
+    },
+    {
+      "name": [
+        "-l",
+        "--list-details"
+      ],
+      "description": "Use a detailed listing format like 'ls -l'"
+    },
+    {
+      "name": [
+        "-L",
+        "--follow"
+      ],
+      "description": "By default, fd does not descend into symlinked directories"
+    },
+    {
+      "name": [
+        "-p",
+        "--full-path"
+      ],
+      "description": "By default, the search pattern is only matched against the filename (or directory name)"
+    },
+    {
+      "name": [
+        "-0",
+        "--print0"
+      ],
+      "description": "Separate search results by the null character (instead of newlines)"
+    },
+    {
+      "name": [
+        "-d",
+        "--max-depth"
+      ],
+      "description": "Limit the directory traversal to a given depth",
+      "args": {
+        "name": "depth"
+      }
+    },
+    {
+      "name": "--min-depth",
+      "description": "Only show search results starting at the given depth",
+      "args": {
+        "name": "depth"
+      }
+    },
+    {
+      "name": "--exact-depth",
+      "description": "Only show search results at the exact given depth",
+      "args": {
+        "name": "depth"
+      }
+    },
+    {
+      "name": [
+        "-E",
+        "--exclude"
+      ],
+      "description": "Exclude files/directories that match the given glob pattern",
+      "args": {
+        "name": "pattern"
+      }
+    },
+    {
+      "name": "--prune",
+      "description": "Do not traverse into directories that match the search criteria"
+    },
+    {
+      "name": [
+        "-t",
+        "--type"
+      ],
+      "description": "Filter the search by type: 'f' or 'file': regular files 'd' or 'dir' or 'directory': directories 'l' or 'symlink': symbolic links 's' or 'socket': socket 'p' or 'pipe': named pipe (FIFO) 'b' or 'block-device': block device 'c' or 'char-device': character device",
+      "args": {
+        "name": "filetype"
+      }
+    },
+    {
+      "name": [
+        "-e",
+        "--extension"
+      ],
+      "description": "(Additionally) filter search results by their file extension",
+      "args": {
+        "name": "ext"
+      }
+    },
+    {
+      "name": [
+        "-S",
+        "--size"
+      ],
+      "description": "Limit results based on the size of files using the format <+-><NUM><UNIT>. '+': file size must be greater than or equal to this '-': file size must be less than or equal to this",
+      "args": {
+        "name": "size"
+      }
+    },
+    {
+      "name": "--changed-within",
+      "description": "Filter results based on the file modification time",
+      "args": {
+        "name": "date",
+        "suggestions": [
+          "date",
+          "dur"
+        ]
+      }
+    },
+    {
+      "name": "--changed-before",
+      "description": "Filter results based on the file modification time",
+      "args": {
+        "name": "date",
+        "suggestions": [
+          "date",
+          "dur"
+        ]
+      }
+    },
+    {
+      "name": [
+        "-o",
+        "--owner"
+      ],
+      "description": "Filter files by their user and/or group",
+      "args": {
+        "name": "user",
+        "suggestions": [
+          "user",
+          "uid"
+        ]
+      }
+    },
+    {
+      "name": "--format",
+      "description": "Print results according to template",
+      "args": {
+        "name": "fmt"
+      }
+    },
+    {
+      "name": [
+        "-x",
+        "--exec"
+      ],
+      "description": "Execute a command for each search result in parallel (use --threads=1 for sequential command execution)",
+      "args": {
+        "name": "cmd",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": [
+        "-format",
+        "-i"
+      ],
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": [
+        "-X",
+        "--exec-batch"
+      ],
+      "description": "Execute the given command once, with all search results as arguments",
+      "args": {
+        "name": "cmd",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--batch-size",
+      "description": "Maximum number of arguments to pass to the command given with -X",
+      "args": {
+        "name": "size"
+      }
+    },
+    {
+      "name": "--ignore-file",
+      "description": "Add a custom ignore-file in '.gitignore' format",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-c",
+        "--color"
+      ],
+      "description": "Declare when to use color for the pattern match output",
+      "args": {
+        "name": "when"
+      }
+    },
+    {
+      "name": "--hyperlink",
+      "description": "Add a terminal hyperlink to a file:// url for each path in the output",
+      "args": {
+        "name": "when",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
+        "-j",
+        "--threads"
+      ],
+      "description": "Set number of threads to use for searching & executing",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": "--max-results",
+      "description": "Limit the number of search results to 'count' and quit immediately",
+      "args": {
+        "name": "count"
+      }
+    },
+    {
+      "name": "-1",
+      "description": "Limit the search to a single result and quit immediately"
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "When the flag is present, the program does not print anything and will return with an exit code of 0 if there is at least one match"
+    },
+    {
+      "name": "--show-errors",
+      "description": "Enable the display of filesystem errors for situations such as insufficient permissions or dead symlinks"
+    },
+    {
+      "name": "--base-directory",
+      "description": "Change the current working directory of fd to the provided path",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--path-separator",
+      "description": "Set the path separator to use when printing file paths",
+      "args": {
+        "name": "separator"
+      }
+    },
+    {
+      "name": "--search-path",
+      "description": "Provide paths to search as an alternative to the positional <path> argument",
+      "args": {
+        "name": "search-path"
+      }
+    },
+    {
+      "name": "--strip-cwd-prefix",
+      "description": "By default, relative paths are prefixed with './' when -x/--exec, -X/--exec-batch, or",
+      "args": {
+        "name": "when",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--one-file-system",
+      "description": "By default, fd will traverse the file system tree as far as other options dictate"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print help (see a summary with '-h')"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print version"
+    }
+  ],
+  "args": [
+    {
+      "name": "pattern",
+      "isOptional": true
+    },
+    {
+      "name": "path",
+      "template": "folders",
+      "isOptional": true,
+      "isVariadic": true
+    }
+  ]
+}

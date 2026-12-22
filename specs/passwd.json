@@ -147,6 +147,7 @@
   ],
   "args": {
     "name": "login",
+    "template": "accounts:users",
     "isOptional": true
   }
 }

@@ -1,0 +1,177 @@
+{
+  "name": "nft",
+  "description": "Administer nftables rules",
+  "options": [
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help"
+    },
+    {
+      "name": [
+        "-v",
+        "--version"
+      ],
+      "description": "Show version information"
+    },
+    {
+      "name": "-V",
+      "description": "Show extended version information"
+    },
+    {
+      "name": [
+        "-f",
+        "--file"
+      ],
+      "description": "Read input from <filename>",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-D",
+        "--define"
+      ],
+      "description": "Define variable, e.g. --define foo=1.2.3.4",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-i",
+        "--interactive"
+      ],
+      "description": "Read input from interactive CLI"
+    },
+    {
+      "name": [
+        "-I",
+        "--includepath"
+      ],
+      "description": "Add <directory> to the paths searched for include files",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": [
+        "-c",
+        "--check"
+      ],
+      "description": "Check commands validity without actually applying the changes"
+    },
+    {
+      "name": [
+        "-o",
+        "--optimize"
+      ],
+      "description": "Optimize ruleset"
+    },
+    {
+      "name": [
+        "-a",
+        "--handle"
+      ],
+      "description": "Output rule handle"
+    },
+    {
+      "name": [
+        "-s",
+        "--stateless"
+      ],
+      "description": "Omit stateful information of ruleset"
+    },
+    {
+      "name": [
+        "-t",
+        "--terse"
+      ],
+      "description": "Omit contents of sets"
+    },
+    {
+      "name": [
+        "-S",
+        "--service"
+      ],
+      "description": "Translate ports to service names as described in /etc/services"
+    },
+    {
+      "name": [
+        "-N",
+        "--reversedns"
+      ],
+      "description": "Translate IP addresses to names"
+    },
+    {
+      "name": [
+        "-u",
+        "--guid"
+      ],
+      "description": "Print UID/GID as defined in /etc/passwd and /etc/group"
+    },
+    {
+      "name": [
+        "-n",
+        "--numeric"
+      ],
+      "description": "Print fully numerical output"
+    },
+    {
+      "name": [
+        "-y",
+        "--numeric-priority"
+      ],
+      "description": "Print chain priority numerically"
+    },
+    {
+      "name": [
+        "-p",
+        "--numeric-protocol"
+      ],
+      "description": "Print layer 4 protocols numerically"
+    },
+    {
+      "name": [
+        "-T",
+        "--numeric-time"
+      ],
+      "description": "Print time values numerically"
+    },
+    {
+      "name": [
+        "-e",
+        "--echo"
+      ],
+      "description": "Echo what has been added, inserted or replaced"
+    },
+    {
+      "name": [
+        "-j",
+        "--json"
+      ],
+      "description": "Format output in JSON"
+    },
+    {
+      "name": [
+        "-d",
+        "--debug",
+        "-ctx"
+      ],
+      "args": {
+        "name": "level",
+        "isVariadic": true
+      }
+    }
+  ],
+  "args": {
+    "name": "command",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

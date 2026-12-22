@@ -1,0 +1,1179 @@
+{
+  "name": "rustup",
+  "description": "Install and manage Rust toolchains",
+  "subcommands": [
+    {
+      "name": "show",
+      "description": "Show the active and installed toolchains or profiles",
+      "subcommands": [
+        {
+          "name": "active-toolchain",
+          "description": "Show the active toolchain",
+          "options": [
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Enable verbose output with rustc information"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "show"
+            },
+            {
+              "name": "active-toolchain"
+            }
+          ]
+        },
+        {
+          "name": "home",
+          "description": "Display the computed value of RUSTUP_HOME",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "show"
+            },
+            {
+              "name": "home"
+            }
+          ]
+        },
+        {
+          "name": "profile",
+          "description": "Show the default profile used for the `rustup install` command",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "show"
+            },
+            {
+              "name": "profile",
+              "template": "filepaths"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "show"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-v",
+            "--verbose"
+          ],
+          "description": "Enable verbose output with rustc information for all installed toolchains"
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "show"
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "update",
+      "description": "Update Rust toolchains and rustup",
+      "options": [
+        {
+          "name": "--no-self-update",
+          "description": "Don't perform self update when running the `rustup update` command"
+        },
+        {
+          "name": "--force",
+          "description": "Force an update, even if some components are missing"
+        },
+        {
+          "name": "--force-non-host",
+          "description": "Install toolchains that require an emulator"
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "toolchain",
+          "description": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'",
+          "isOptional": true,
+          "isVariadic": true
+        },
+        {
+          "name": "toolchain"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "check",
+      "description": "Check for updates to Rust toolchains and rustup",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "check"
+        }
+      ]
+    },
+    {
+      "name": "default",
+      "description": "Set the default toolchain",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "toolchain",
+          "description": "'none', a toolchain name, such as 'stable', 'nightly', '1.8.0', or a custom toolchain name",
+          "isOptional": true
+        },
+        {
+          "name": "information"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "toolchain",
+      "description": "Modify or query the installed toolchains",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List installed toolchains",
+          "options": [
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Enable verbose output with toolchain information"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "toolchain"
+            },
+            {
+              "name": "list"
+            }
+          ]
+        },
+        {
+          "name": "install",
+          "description": "Install or update a given toolchain",
+          "options": [
+            {
+              "name": "--profile",
+              "args": {
+                "name": "profile",
+                "suggestions": [
+                  "minimal",
+                  "default",
+                  "complete"
+                ],
+                "template": "filepaths"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--component"
+              ],
+              "description": "Add specific components on installation",
+              "args": {
+                "name": "components",
+                "isVariadic": true
+              }
+            },
+            {
+              "name": [
+                "-t",
+                "--target"
+              ],
+              "description": "Add specific targets on installation",
+              "args": {
+                "name": "targets",
+                "isVariadic": true
+              }
+            },
+            {
+              "name": "--no-self-update",
+              "description": "Don't perform self update when running the`rustup toolchain install` command"
+            },
+            {
+              "name": "--force",
+              "description": "Force an update, even if some components are missing"
+            },
+            {
+              "name": "--allow-downgrade",
+              "description": "Allow rustup to downgrade the toolchain to satisfy your component choice"
+            },
+            {
+              "name": "--force-non-host",
+              "description": "Install toolchains that require an emulator"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "toolchain",
+              "description": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'",
+              "isVariadic": true
+            },
+            {
+              "name": "toolchain"
+            }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "description": "Uninstall a toolchain",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "toolchain",
+              "description": "Toolchain name, such as 'stable', 'nightly', '1.8.0', or a custom toolchain name",
+              "isVariadic": true
+            },
+            {
+              "name": "see"
+            }
+          ]
+        },
+        {
+          "name": "link",
+          "description": "Create a custom toolchain by symlinking to a directory",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "toolchain",
+              "description": "Custom toolchain name"
+            },
+            {
+              "name": "path",
+              "description": "Path to the directory",
+              "template": "filepaths"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "toolchain"
+            }
+          ]
+        },
+        {
+          "name": "rustup",
+          "description": "Error: unrecognized subcommand 'rustup'",
+          "args": [
+            {
+              "name": "toolchain"
+            }
+          ]
+        },
+        {
+          "name": "often",
+          "description": "Error: unrecognized subcommand 'often'",
+          "args": [
+            {
+              "name": "toolchain"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "toolchain"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "target",
+      "description": "Modify a toolchain's supported targets",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List installed and available targets",
+          "options": [
+            {
+              "name": "--toolchain",
+              "description": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'",
+              "args": {
+                "name": "toolchain"
+              }
+            },
+            {
+              "name": "--installed",
+              "description": "List only installed targets"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "target",
+              "template": "filepaths"
+            },
+            {
+              "name": "list"
+            }
+          ]
+        },
+        {
+          "name": "add",
+          "description": "Add a target to a Rust toolchain",
+          "options": [
+            {
+              "name": "--toolchain",
+              "description": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'",
+              "args": {
+                "name": "toolchain"
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "target",
+              "description": "List of targets to install",
+              "template": "filepaths",
+              "isVariadic": true
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "Remove a target from a Rust toolchain",
+          "options": [
+            {
+              "name": "--toolchain",
+              "description": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'",
+              "args": {
+                "name": "toolchain"
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "target",
+              "description": "List of targets to uninstall",
+              "template": "filepaths",
+              "isVariadic": true
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "target",
+              "template": "filepaths"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "target",
+          "template": "filepaths"
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "component",
+      "description": "Modify a toolchain's installed components",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List installed and available components",
+          "options": [
+            {
+              "name": "--toolchain",
+              "description": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'",
+              "args": {
+                "name": "toolchain"
+              }
+            },
+            {
+              "name": "--installed",
+              "description": "List only installed components"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "component"
+            },
+            {
+              "name": "list"
+            }
+          ]
+        },
+        {
+          "name": "add",
+          "description": "Add a component to a Rust toolchain",
+          "options": [
+            {
+              "name": "--toolchain",
+              "description": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'",
+              "args": {
+                "name": "toolchain"
+              }
+            },
+            {
+              "name": "--target",
+              "args": {
+                "name": "target",
+                "template": "filepaths"
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "component",
+              "isVariadic": true
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "Remove a component from a Rust toolchain",
+          "options": [
+            {
+              "name": "--toolchain",
+              "description": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'",
+              "args": {
+                "name": "toolchain"
+              }
+            },
+            {
+              "name": "--target",
+              "args": {
+                "name": "target",
+                "template": "filepaths"
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "component",
+              "isVariadic": true
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "component"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "component"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "override",
+      "description": "Modify toolchain overrides for directories",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List directory toolchain overrides",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "override"
+            },
+            {
+              "name": "list"
+            }
+          ]
+        },
+        {
+          "name": "set",
+          "description": "Set the override toolchain for a directory",
+          "options": [
+            {
+              "name": "--path",
+              "description": "Path to the directory",
+              "args": {
+                "name": "path",
+                "template": "filepaths"
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "toolchain",
+              "description": "Toolchain name, such as 'stable', 'nightly', '1.8.0', or a custom toolchain name"
+            },
+            {
+              "name": "see"
+            }
+          ]
+        },
+        {
+          "name": "unset",
+          "description": "Remove the override toolchain for a directory",
+          "options": [
+            {
+              "name": "--path",
+              "description": "Path to the directory",
+              "args": {
+                "name": "path",
+                "template": "filepaths"
+              }
+            },
+            {
+              "name": "--nonexistent",
+              "description": "Remove override toolchain for all nonexistent directories"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "override"
+            },
+            {
+              "name": "unset"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "override"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "override"
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "run",
+      "description": "Run a command with an environment configured for a given toolchain",
+      "options": [
+        {
+          "name": "--install",
+          "description": "Install the requested toolchain if needed"
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "toolchain",
+          "description": "Toolchain name, such as 'stable', 'nightly', '1.8.0', or a custom toolchain name, or an absolute path"
+        },
+        {
+          "name": "for"
+        },
+        {
+          "name": "command",
+          "isVariadic": true
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "which",
+      "description": "Display which binary will be run for a given command",
+      "options": [
+        {
+          "name": "--toolchain",
+          "description": "Toolchain name, such as 'stable', 'nightly', '1.8.0', or a custom toolchain name",
+          "args": {
+            "name": "toolchain"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "command"
+        }
+      ]
+    },
+    {
+      "name": "doc",
+      "description": "Open the documentation for the current toolchain",
+      "options": [
+        {
+          "name": "--path",
+          "description": "Only print the path to the documentation"
+        },
+        {
+          "name": "--toolchain",
+          "description": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'",
+          "args": {
+            "name": "toolchain"
+          }
+        },
+        {
+          "name": "--alloc",
+          "description": "The Rust core allocation and collections library"
+        },
+        {
+          "name": "--book",
+          "description": "The Rust Programming Language book"
+        },
+        {
+          "name": "--cargo",
+          "description": "The Cargo Book"
+        },
+        {
+          "name": "--core",
+          "description": "The Rust Core Library"
+        },
+        {
+          "name": "--edition-guide",
+          "description": "The Rust Edition Guide"
+        },
+        {
+          "name": "--nomicon",
+          "description": "The Dark Arts of Advanced and Unsafe Rust Programming"
+        },
+        {
+          "name": "--proc_macro",
+          "description": "A support library for macro authors when defining new macros"
+        },
+        {
+          "name": "--reference",
+          "description": "The Rust Reference"
+        },
+        {
+          "name": "--rust-by-example",
+          "description": "A collection of runnable examples that illustrate various Rust concepts and standard libraries"
+        },
+        {
+          "name": "--rustc",
+          "description": "The compiler for the Rust programming language"
+        },
+        {
+          "name": "--rustdoc",
+          "description": "Documentation generator for Rust projects"
+        },
+        {
+          "name": "--std",
+          "description": "Standard library API documentation"
+        },
+        {
+          "name": "--test",
+          "description": "Support code for rustc's built in unit-test and micro-benchmarking framework"
+        },
+        {
+          "name": "--unstable-book",
+          "description": "The Unstable Book"
+        },
+        {
+          "name": "--embedded-book",
+          "description": "The Embedded Rust Book"
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "topic",
+          "description": "Topic such as 'core', 'fn', 'usize', 'eprintln!', 'core::arch', 'alloc::format!', 'std::fs'",
+          "isOptional": true
+        },
+        {
+          "name": "std"
+        }
+      ]
+    },
+    {
+      "name": "man",
+      "description": "View the man page for a given command",
+      "options": [
+        {
+          "name": "--toolchain",
+          "description": "Toolchain name, such as 'stable', 'nightly', or '1.8.0'",
+          "args": {
+            "name": "toolchain"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "command"
+        }
+      ]
+    },
+    {
+      "name": "self",
+      "description": "Modify the rustup installation",
+      "subcommands": [
+        {
+          "name": "update",
+          "description": "Download and install updates to rustup",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "self"
+            },
+            {
+              "name": "update"
+            }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "description": "Uninstall rustup",
+          "options": [
+            {
+              "name": "-y"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "self"
+            },
+            {
+              "name": "uninstall"
+            }
+          ]
+        },
+        {
+          "name": "upgrade-data",
+          "description": "Upgrade the internal data format",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "self"
+            },
+            {
+              "name": "upgrade-data"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "self"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "self"
+        }
+      ]
+    },
+    {
+      "name": "set",
+      "description": "Alter rustup settings",
+      "subcommands": [
+        {
+          "name": "default-host",
+          "description": "The triple used to identify toolchains when not specified",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "host_triple"
+            }
+          ]
+        },
+        {
+          "name": "profile",
+          "description": "The default components installed with a toolchain",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "profile-name"
+            }
+          ]
+        },
+        {
+          "name": "auto-self-update",
+          "description": "The rustup auto self update mode",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Print help"
+            }
+          ],
+          "args": [
+            {
+              "name": "auto-self-update-mode"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Print this message or the help of the given subcommand(s)",
+          "args": [
+            {
+              "name": "set"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "set"
+        }
+      ]
+    },
+    {
+      "name": "completions",
+      "description": "Generate tab-completion scripts for your shell",
+      "subcommands": [
+        {
+          "name": "log",
+          "description": "Error: error: invalid value 'log' for '[shell]'"
+        },
+        {
+          "name": "for",
+          "description": "Error: error: invalid value 'for' for '[shell]'"
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        }
+      ],
+      "args": [
+        {
+          "name": "shell",
+          "isOptional": true
+        },
+        {
+          "name": "command",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Print this message or the help of the given subcommand(s)"
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Enable verbose output"
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Disable progress output"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print version"
+    }
+  ],
+  "args": [
+    {
+      "name": "toolchain",
+      "description": "Release channel (e.g. +stable) or custom toolchain to set override",
+      "isOptional": true
+    }
+  ]
+}

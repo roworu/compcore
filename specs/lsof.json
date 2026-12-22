@@ -1,0 +1,247 @@
+{
+ "name": "lsof",
+ "description": "List open files",
+ "options": [
+  {
+   "name": "-?",
+   "description": "Print help"
+  },
+  {
+   "name": "-h",
+   "description": "Print help"
+  },
+  {
+   "name": "-a",
+   "description": "AND the selections"
+  },
+  {
+   "name": "-b",
+   "description": "Avoid kernel functions that may block"
+  },
+  {
+   "name": "-c",
+   "description": "Select by command name",
+   "args": {
+    "name": "c",
+    "template": "processes:names"
+   }
+  },
+  {
+   "name": "+c",
+   "description": "Width of the COMMAND column",
+   "args": {
+    "name": "w"
+   }
+  },
+  {
+   "name": "+d",
+   "description": "Files in this folder",
+   "args": {
+    "name": "s",
+    "template": "folders"
+   }
+  },
+  {
+   "name": "+D",
+   "description": "Files in this folder tree",
+   "args": {
+    "name": "D",
+    "template": "folders"
+   }
+  },
+  {
+   "name": "-d",
+   "description": "Select by file descriptor set",
+   "args": {
+    "name": "s"
+   }
+  },
+  {
+   "name": "-E",
+   "description": "Show endpoint info"
+  },
+  {
+   "name": "+E",
+   "description": "Show endpoint info and files"
+  },
+  {
+   "name": "-e",
+   "description": "Exempt a file system from blocking calls",
+   "args": {
+    "name": "s"
+   }
+  },
+  {
+   "name": "-F",
+   "description": "Output fields for other programs",
+   "args": {
+    "name": "f"
+   }
+  },
+  {
+   "name": "-g",
+   "description": "Select by process group IDs",
+   "args": {
+    "name": "s"
+   }
+  },
+  {
+   "name": "-H",
+   "description": "Human readable sizes"
+  },
+  {
+   "name": "-i",
+   "description": "Select by network address",
+   "args": {
+    "name": "i"
+   }
+  },
+  {
+   "name": "-K",
+   "description": "List tasks"
+  },
+  {
+   "name": "-l",
+   "description": "List UID numbers"
+  },
+  {
+   "name": "-L",
+   "description": "Suppress link counts"
+  },
+  {
+   "name": "+L",
+   "description": "List link counts"
+  },
+  {
+   "name": "-M",
+   "description": "Disable portmap registration"
+  },
+  {
+   "name": "-N",
+   "description": "Select NFS files"
+  },
+  {
+   "name": "-n",
+   "description": "No host names"
+  },
+  {
+   "name": "-o",
+   "description": "List file offset"
+  },
+  {
+   "name": "-O",
+   "description": "No overhead"
+  },
+  {
+   "name": "-P",
+   "description": "No port names"
+  },
+  {
+   "name": "-p",
+   "description": "Select by PIDs",
+   "args": {
+    "name": "s",
+    "template": "processes:pids"
+   }
+  },
+  {
+   "name": "-Q",
+   "description": "Allow failed search"
+  },
+  {
+   "name": "-R",
+   "description": "List parent PID"
+  },
+  {
+   "name": "-r",
+   "description": "Repeat every t seconds",
+   "args": {
+    "name": "t"
+   }
+  },
+  {
+   "name": "+r",
+   "description": "Repeat until no files are open",
+   "args": {
+    "name": "t"
+   }
+  },
+  {
+   "name": "-S",
+   "description": "Stat timeout",
+   "args": {
+    "name": "t"
+   }
+  },
+  {
+   "name": "-s",
+   "description": "List file size, or select protocol states",
+   "args": {
+    "name": "p:s"
+   }
+  },
+  {
+   "name": "-T",
+   "description": "TCP/TPI info",
+   "args": {
+    "name": "fqs"
+   }
+  },
+  {
+   "name": "-t",
+   "description": "Terse output, PIDs only"
+  },
+  {
+   "name": "-U",
+   "description": "Select Unix sockets"
+  },
+  {
+   "name": "-u",
+   "description": "Select by user",
+   "args": {
+    "name": "s",
+    "template": "accounts:users"
+   }
+  },
+  {
+   "name": "-V",
+   "description": "Verbose search"
+  },
+  {
+   "name": "-v",
+   "description": "Print the version"
+  },
+  {
+   "name": "-w",
+   "description": "Suppress warnings"
+  },
+  {
+   "name": "+w",
+   "description": "Show warnings"
+  },
+  {
+   "name": "-X",
+   "description": "Skip TCP and UDP files"
+  },
+  {
+   "name": "-x",
+   "description": "Cross file systems or symbolic links",
+   "args": {
+    "name": "fl"
+   }
+  },
+  {
+   "name": "-Z",
+   "description": "SELinux context",
+   "args": {
+    "name": "Z"
+   }
+  }
+ ],
+ "args": {
+  "name": "names",
+  "template": "filepaths",
+  "isOptional": true,
+  "isVariadic": true
+ }
+}

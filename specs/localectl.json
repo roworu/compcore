@@ -1,0 +1,106 @@
+{
+  "name": "localectl",
+  "description": "Control the system locale and keyboard layout",
+  "subcommands": [
+    {
+      "name": "status",
+      "description": "Show current locale settings"
+    },
+    {
+      "name": "set-locale",
+      "description": "Set system locale"
+    },
+    {
+      "name": "list-locales",
+      "description": "Show known locales"
+    },
+    {
+      "name": "set-keymap",
+      "description": "Set console and X11 keyboard mappings"
+    },
+    {
+      "name": "list-keymaps",
+      "description": "Show known virtual console keyboard mappings"
+    },
+    {
+      "name": "set-x11-keymap",
+      "description": "Set X11 and console keyboard mappings"
+    },
+    {
+      "name": "list-x11-keymap-models",
+      "description": "Show known X11 keyboard mapping models"
+    },
+    {
+      "name": "list-x11-keymap-layouts",
+      "description": "Show known X11 keyboard mapping layouts"
+    },
+    {
+      "name": "list-x11-keymap-variants",
+      "description": "Show known X11 keyboard mapping variants"
+    },
+    {
+      "name": "list-x11-keymap-options",
+      "description": "Show known X11 keyboard mapping options"
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help",
+      "isPersistent": true
+    },
+    {
+      "name": "--version",
+      "description": "Show package version",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-l",
+        "--full"
+      ],
+      "description": "Do not ellipsize output",
+      "isPersistent": true
+    },
+    {
+      "name": "--no-pager",
+      "description": "Do not pipe output into a pager",
+      "isPersistent": true
+    },
+    {
+      "name": "--no-ask-password",
+      "description": "Do not prompt for password",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-H",
+        "--host"
+      ],
+      "description": "Operate on remote host",
+      "args": {
+        "name": "user"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-M",
+        "--machine"
+      ],
+      "description": "Operate on local container",
+      "args": {
+        "name": "container"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--no-convert",
+      "description": "Don't convert keyboard mappings",
+      "isPersistent": true
+    }
+  ]
+}

@@ -1,0 +1,812 @@
+{
+  "name": "go",
+  "description": "Build and manage Go code",
+  "subcommands": [
+    {
+      "name": "bug",
+      "description": "Start a bug report",
+      "args": [
+        {
+          "name": "bug"
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "description": "Compile packages and dependencies",
+      "options": [
+        {
+          "name": "-C",
+          "description": "Change to dir before running the command",
+          "args": {
+            "name": "dir",
+            "template": "folders"
+          }
+        },
+        {
+          "name": "-a",
+          "description": "Force rebuilding of packages that are already up-to-date"
+        },
+        {
+          "name": "-n",
+          "description": "Print the commands but do not run them"
+        },
+        {
+          "name": "-p",
+          "description": "The number of programs, such as build commands or test binaries, that can be run in parallel",
+          "args": {
+            "name": "n"
+          }
+        },
+        {
+          "name": "-race",
+          "description": "Enable data race detection"
+        },
+        {
+          "name": "-msan",
+          "description": "Enable interoperation with memory sanitizer"
+        },
+        {
+          "name": "-asan",
+          "description": "Enable interoperation with address sanitizer"
+        },
+        {
+          "name": "-cover",
+          "description": "Enable code coverage instrumentation"
+        },
+        {
+          "name": "-covermode",
+          "description": "Set the mode for coverage analysis",
+          "args": {
+            "name": "set"
+          }
+        },
+        {
+          "name": "-coverpkg",
+          "description": "For a build that targets package 'main' (e.g. building a Go executable), apply coverage analysis to each package whose import path matches the patterns",
+          "args": {
+            "name": "pattern1"
+          }
+        },
+        {
+          "name": "-v",
+          "description": "Print the names of packages as they are compiled"
+        },
+        {
+          "name": "-work",
+          "description": "Print the name of the temporary work directory and do not delete it when exiting"
+        },
+        {
+          "name": "-x",
+          "description": "Print the commands"
+        },
+        {
+          "name": "-asmflags",
+          "description": "Arguments to pass on each go tool asm invocation",
+          "args": {
+            "name": "pattern"
+          }
+        },
+        {
+          "name": "-buildmode",
+          "description": "Build mode to use",
+          "args": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "-buildvcs",
+          "description": "Whether to stamp binaries with version control information (\"true\", \"false\", or \"auto\")"
+        },
+        {
+          "name": "-compiler",
+          "description": "Name of compiler to use, as in runtime.Compiler (gccgo or gc)",
+          "args": {
+            "name": "name"
+          }
+        },
+        {
+          "name": "-gccgoflags",
+          "description": "Arguments to pass on each gccgo compiler/linker invocation",
+          "args": {
+            "name": "pattern"
+          }
+        },
+        {
+          "name": "-gcflags",
+          "description": "Arguments to pass on each go tool compile invocation",
+          "args": {
+            "name": "pattern"
+          }
+        },
+        {
+          "name": "-installsuffix",
+          "description": "A suffix to use in the name of the package installation directory, in order to keep output separate from default builds",
+          "args": {
+            "name": "suffix"
+          }
+        },
+        {
+          "name": "-json",
+          "description": "Emit build output in JSON suitable for automated processing"
+        },
+        {
+          "name": "-ldflags",
+          "description": "Arguments to pass on each go tool link invocation",
+          "args": {
+            "name": "pattern"
+          }
+        },
+        {
+          "name": "-linkshared",
+          "description": "Build code that will be linked against shared libraries previously created with -buildmode=shared"
+        },
+        {
+          "name": "-mod",
+          "description": "Module download mode to use: readonly, vendor, or mod",
+          "args": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "-modcacherw",
+          "description": "Leave newly-created directories in the module cache read-write instead of making them read-only"
+        },
+        {
+          "name": "-modfile",
+          "description": "In module aware mode, read (and possibly write) an alternate go.mod file instead of the one in the module root directory",
+          "args": {
+            "name": "file",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-overlay",
+          "description": "Read a JSON config file that provides an overlay for build operations",
+          "args": {
+            "name": "file",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-pgo",
+          "description": "Specify the file path of a profile for profile-guided optimization (PGO)",
+          "args": {
+            "name": "file",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-pkgdir",
+          "description": "Install and load all packages from dir instead of the usual locations",
+          "args": {
+            "name": "dir",
+            "template": "folders"
+          }
+        },
+        {
+          "name": "-tags",
+          "description": "A comma-separated list of additional build tags to consider satisfied during the build",
+          "args": {
+            "name": "tag"
+          }
+        },
+        {
+          "name": "-trimpath",
+          "description": "Remove all file system paths from the resulting executable"
+        },
+        {
+          "name": "-toolexec",
+          "description": "A program to use to invoke toolchain programs like vet and asm",
+          "args": {
+            "name": "cmd"
+          }
+        }
+      ],
+      "args": {
+        "name": "package",
+        "template": "filepaths",
+        "isOptional": true,
+        "isVariadic": true
+      },
+      "priority": 76
+    },
+    {
+      "name": "clean",
+      "description": "Remove object files and cached files",
+      "args": [
+        {
+          "name": "clean"
+        },
+        {
+          "name": "build",
+          "isOptional": true
+        },
+        {
+          "name": "packages",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "doc",
+      "description": "Show documentation for package or symbol",
+      "options": [
+        {
+          "name": "-all",
+          "description": "Show all the documentation for the package"
+        },
+        {
+          "name": "-c",
+          "description": "Respect case when matching symbols"
+        },
+        {
+          "name": "-cmd",
+          "description": "Treat a command (package main) like a regular package"
+        },
+        {
+          "name": "-http",
+          "description": "Serve HTML docs over HTTP"
+        },
+        {
+          "name": "-short",
+          "description": "One-line representation for each symbol"
+        },
+        {
+          "name": "-src",
+          "description": "Show the full source code for the symbol"
+        },
+        {
+          "name": "-u",
+          "description": "Show documentation for unexported as well as exported symbols, methods, and fields"
+        }
+      ],
+      "args": [
+        {
+          "name": "doc"
+        },
+        {
+          "name": "doc",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "env",
+      "description": "Print Go environment information",
+      "args": [
+        {
+          "name": "env"
+        },
+        {
+          "name": "var",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "fix",
+      "description": "Apply fixes suggested by static checkers",
+      "options": [
+        {
+          "name": "-diff",
+          "description": "Instead of applying each fix, print the patch as a unified diff"
+        },
+        {
+          "name": "-vettool",
+          "args": {
+            "name": "flag"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "fix"
+        },
+        {
+          "name": "build",
+          "isOptional": true
+        },
+        {
+          "name": "prog"
+        },
+        {
+          "name": "fix",
+          "isOptional": true
+        },
+        {
+          "name": "packages",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "fmt",
+      "description": "Gofmt (reformat) package sources",
+      "args": {
+        "name": "package",
+        "template": "filepaths",
+        "isOptional": true,
+        "isVariadic": true
+      },
+      "priority": 75
+    },
+    {
+      "name": "generate",
+      "description": "Generate Go files by processing source",
+      "options": [
+        {
+          "name": "-run",
+          "description": "If non-empty, specifies a regular expression to select directives whose full original source text (excluding any trailing spaces and final newline) matches the expression",
+          "args": {
+            "name": "value"
+          }
+        },
+        {
+          "name": "-skip",
+          "description": "If non-empty, specifies a regular expression to suppress directives whose full original source text (excluding any trailing spaces and final newline) matches the expression",
+          "args": {
+            "name": "value"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "generate"
+        },
+        {
+          "name": "regexp"
+        },
+        {
+          "name": "build",
+          "isOptional": true
+        },
+        {
+          "name": "file",
+          "template": "filepaths",
+          "isOptional": true,
+          "isVariadic": true
+        },
+        {
+          "name": "packages"
+        }
+      ]
+    },
+    {
+      "name": "get",
+      "description": "Add dependencies to current module and install them",
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      },
+      "priority": 75
+    },
+    {
+      "name": "install",
+      "description": "Compile and install packages and dependencies",
+      "args": {
+        "name": "package",
+        "isOptional": true,
+        "isVariadic": true
+      },
+      "priority": 75
+    },
+    {
+      "name": "list",
+      "description": "List packages or modules",
+      "args": [
+        {
+          "name": "list"
+        },
+        {
+          "name": "format"
+        },
+        {
+          "name": "list",
+          "isOptional": true
+        },
+        {
+          "name": "build",
+          "isOptional": true
+        },
+        {
+          "name": "packages",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "mod",
+      "description": "Module maintenance",
+      "subcommands": [
+        {
+          "name": "download",
+          "description": "Download modules to local cache",
+          "args": [
+            {
+              "name": "mod"
+            },
+            {
+              "name": "download"
+            },
+            {
+              "name": "modules",
+              "isOptional": true
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "description": "Edit go.mod from tools or scripts",
+          "options": [
+            {
+              "name": [
+                "-retract",
+                "-op"
+              ],
+              "args": {
+                "name": "version"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "mod"
+            },
+            {
+              "name": "edit"
+            },
+            {
+              "name": "editing",
+              "isOptional": true
+            },
+            {
+              "name": "go",
+              "isOptional": true
+            }
+          ]
+        },
+        {
+          "name": "graph",
+          "description": "Print module requirement graph",
+          "args": [
+            {
+              "name": "mod"
+            },
+            {
+              "name": "graph"
+            }
+          ]
+        },
+        {
+          "name": "init",
+          "description": "Initialize new module in current directory",
+          "args": [
+            {
+              "name": "mod"
+            },
+            {
+              "name": "init"
+            },
+            {
+              "name": "module-path",
+              "isOptional": true
+            }
+          ]
+        },
+        {
+          "name": "tidy",
+          "description": "Add missing and remove unused modules",
+          "args": [
+            {
+              "name": "mod"
+            },
+            {
+              "name": "tidy"
+            }
+          ]
+        },
+        {
+          "name": "vendor",
+          "description": "Make vendored copy of dependencies",
+          "args": [
+            {
+              "name": "mod"
+            },
+            {
+              "name": "vendor"
+            },
+            {
+              "name": "outdir",
+              "template": "folders"
+            }
+          ]
+        },
+        {
+          "name": "verify",
+          "description": "Verify dependencies have expected content",
+          "args": [
+            {
+              "name": "mod"
+            },
+            {
+              "name": "verify"
+            }
+          ]
+        },
+        {
+          "name": "why",
+          "description": "Explain why packages or modules are needed",
+          "args": [
+            {
+              "name": "mod"
+            },
+            {
+              "name": "why"
+            },
+            {
+              "name": "packages",
+              "isVariadic": true
+            }
+          ]
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "work",
+      "description": "Workspace maintenance",
+      "subcommands": [
+        {
+          "name": "edit",
+          "description": "Edit go.work from tools or scripts",
+          "args": [
+            {
+              "name": "work"
+            },
+            {
+              "name": "edit"
+            },
+            {
+              "name": "editing",
+              "isOptional": true
+            },
+            {
+              "name": "go",
+              "isOptional": true
+            }
+          ]
+        },
+        {
+          "name": "init",
+          "description": "Initialize workspace file",
+          "args": [
+            {
+              "name": "work"
+            },
+            {
+              "name": "init"
+            },
+            {
+              "name": "moddirs",
+              "isOptional": true
+            }
+          ]
+        },
+        {
+          "name": "sync",
+          "description": "Sync workspace build list to modules",
+          "args": [
+            {
+              "name": "work"
+            },
+            {
+              "name": "sync"
+            }
+          ]
+        },
+        {
+          "name": "use",
+          "description": "Add modules to workspace file",
+          "args": [
+            {
+              "name": "work"
+            },
+            {
+              "name": "use"
+            },
+            {
+              "name": "moddirs",
+              "isOptional": true
+            }
+          ]
+        },
+        {
+          "name": "vendor",
+          "description": "Make vendored copy of dependencies",
+          "args": [
+            {
+              "name": "work"
+            },
+            {
+              "name": "vendor"
+            },
+            {
+              "name": "outdir",
+              "template": "folders"
+            }
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "go"
+        },
+        {
+          "name": "use"
+        },
+        {
+          "name": "use"
+        },
+        {
+          "name": "replace"
+        },
+        {
+          "name": "use"
+        },
+        {
+          "name": "foo"
+        },
+        {
+          "name": "baz"
+        },
+        {
+          "name": "value"
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "Compile and run Go program",
+      "args": {
+        "name": "package",
+        "template": "filepaths",
+        "isVariadic": true
+      },
+      "priority": 76
+    },
+    {
+      "name": "telemetry",
+      "description": "Manage telemetry data and settings",
+      "args": [
+        {
+          "name": "telemetry"
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "Test packages",
+      "options": [
+        {
+          "name": [
+            "-coverprofile",
+            "-cpu",
+            "-failfast",
+            "-fullpath",
+            "-list",
+            "-outputdir",
+            "-parallel"
+          ]
+        },
+        {
+          "name": [
+            "-run",
+            "-short",
+            "-skip",
+            "-timeout",
+            "-v"
+          ],
+          "args": {
+            "name": "and"
+          }
+        },
+        {
+          "name": "-args",
+          "description": "Pass the remainder of the command line (everything after -args) to the test binary, uninterpreted and unchanged"
+        },
+        {
+          "name": "-c",
+          "description": "Compile the test binary to pkg.test in the current directory but do not run it (where pkg is the last element of the package's import path)"
+        },
+        {
+          "name": "-exec",
+          "description": "Run the test binary using xprog",
+          "args": {
+            "name": "xprog"
+          }
+        },
+        {
+          "name": "-json",
+          "description": "Convert test output to JSON suitable for automated processing"
+        },
+        {
+          "name": "-o",
+          "description": "Save a copy of the test binary to the named file",
+          "args": {
+            "name": "file",
+            "template": "filepaths"
+          }
+        }
+      ],
+      "args": {
+        "name": "package",
+        "template": "filepaths",
+        "isOptional": true,
+        "isVariadic": true
+      },
+      "priority": 76
+    },
+    {
+      "name": "tool",
+      "description": "Run specified go tool",
+      "args": [
+        {
+          "name": "tool"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Print Go version",
+      "args": [
+        {
+          "name": "version"
+        },
+        {
+          "name": "file",
+          "template": "filepaths",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "vet",
+      "description": "Report likely mistakes in packages",
+      "subcommands": [
+        {
+          "name": "go",
+          "description": "Go help vet go: unknown help topic"
+        }
+      ],
+      "options": [
+        {
+          "name": "-c",
+          "description": "Display offending line with this many lines of context (default -1)",
+          "args": {
+            "name": "int"
+          }
+        },
+        {
+          "name": "-json",
+          "description": "Emit JSON output"
+        },
+        {
+          "name": "-fix",
+          "description": "Instead of printing each diagnostic, apply its first fix (if any)"
+        },
+        {
+          "name": "-diff",
+          "description": "Instead of applying each fix, print the patch as a unified diff"
+        }
+      ],
+      "args": {
+        "name": "package",
+        "template": "filepaths",
+        "isOptional": true,
+        "isVariadic": true
+      },
+      "priority": 75
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "seq",
+  "description": "Print a sequence of numbers",
+  "options": [
+    {
+      "name": [
+        "-s",
+        "--separator"
+      ],
+      "description": "Separator character (defaults to \\n)",
+      "args": {
+        "name": "separator"
+      }
+    },
+    {
+      "name": [
+        "-t",
+        "--terminator"
+      ],
+      "description": "Terminator character (defaults to \\n)",
+      "args": {
+        "name": "terminator"
+      }
+    },
+    {
+      "name": [
+        "-w",
+        "--equal-width"
+      ],
+      "description": "Equalize widths of all numbers by padding with zeros"
+    },
+    {
+      "name": [
+        "-f",
+        "--format"
+      ],
+      "description": "Use printf style floating-point FORMAT",
+      "args": {
+        "name": "format"
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print version"
+    }
+  ],
+  "args": {
+    "name": "number",
+    "isVariadic": true
+  }
+}

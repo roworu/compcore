@@ -1,0 +1,682 @@
+{
+  "name": "rg",
+  "description": "Search files for a regex pattern, recursively",
+  "options": [
+    {
+      "name": [
+        "-e",
+        "--regexp"
+      ],
+      "description": "A pattern to search for",
+      "args": {
+        "name": "pattern"
+      }
+    },
+    {
+      "name": [
+        "-f",
+        "--file"
+      ],
+      "description": "Search for patterns from the given file, with one pattern per line",
+      "args": {
+        "name": "patternfile",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--pre",
+      "description": "For each input PATH, this flag causes ripgrep to search the standard output of COMMAND PATH instead of the contents of PATH",
+      "args": {
+        "name": "command"
+      }
+    },
+    {
+      "name": "--pre-glob",
+      "description": "This flag works in conjunction with the --pre flag",
+      "args": {
+        "name": "glob"
+      }
+    },
+    {
+      "name": [
+        "-z",
+        "--search-zip"
+      ],
+      "description": "This flag instructs ripgrep to search in compressed files"
+    },
+    {
+      "name": [
+        "-s",
+        "--case-sensitive"
+      ],
+      "description": "Execute the search case sensitively"
+    },
+    {
+      "name": "--crlf",
+      "description": "When enabled, ripgrep will treat CRLF (\\r\\n) as a line terminator instead of just \\n"
+    },
+    {
+      "name": "--dfa-size-limit",
+      "description": "The upper size limit of the regex DFA",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": [
+        "-E",
+        "--encoding"
+      ],
+      "description": "Specify the text encoding that ripgrep will use on all files searched",
+      "args": {
+        "name": "encoding"
+      }
+    },
+    {
+      "name": "--engine",
+      "description": "Specify which regular expression engine to use",
+      "args": {
+        "name": "engine"
+      }
+    },
+    {
+      "name": [
+        "-F",
+        "--fixed-strings"
+      ],
+      "description": "Treat all patterns as literals instead of as regular expressions"
+    },
+    {
+      "name": [
+        "-i",
+        "--ignore-case"
+      ],
+      "description": "When this flag is provided, all patterns will be searched case insensitively"
+    },
+    {
+      "name": [
+        "-v",
+        "--invert-match"
+      ],
+      "description": "This flag inverts matching"
+    },
+    {
+      "name": [
+        "-x",
+        "--line-regexp"
+      ],
+      "description": "When enabled, ripgrep will only show matches surrounded by line boundaries"
+    },
+    {
+      "name": [
+        "-m",
+        "--max-count"
+      ],
+      "description": "Limit the number of matching lines per file searched to NUM",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": "--mmap",
+      "description": "When enabled, ripgrep will search using memory maps when possible"
+    },
+    {
+      "name": [
+        "-U",
+        "--multiline"
+      ],
+      "description": "This flag enable searching across multiple lines"
+    },
+    {
+      "name": "--multiline-dotall",
+      "args": {
+        "name": "flag"
+      }
+    },
+    {
+      "name": "--no-unicode",
+      "description": "This flag disables Unicode mode for all patterns given to ripgrep"
+    },
+    {
+      "name": "--null-data",
+      "description": "Enabling this flag causes ripgrep to use NUL as a line terminator instead of the default of \\n"
+    },
+    {
+      "name": [
+        "-P",
+        "--pcre2"
+      ],
+      "description": "When this flag is present, ripgrep will use the PCRE2 regex engine instead of its default regex engine"
+    },
+    {
+      "name": "--regex-size-limit",
+      "description": "The size limit of the compiled regex, where the compiled regex generally corresponds to a single object in memory that can match all of the patterns provided to ripgrep",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": [
+        "-S",
+        "--smart-case"
+      ],
+      "description": "This flag instructs ripgrep to searches case insensitively if the pattern is all lowercase"
+    },
+    {
+      "name": "--stop-on-nonmatch",
+      "description": "Enabling this option will cause ripgrep to stop reading a file once it encounters a non-matching line after it has encountered a matching line"
+    },
+    {
+      "name": [
+        "-a",
+        "--text"
+      ],
+      "description": "This flag instructs ripgrep to search binary files as if they were text"
+    },
+    {
+      "name": [
+        "-j",
+        "--threads"
+      ],
+      "description": "This flag sets the approximate number of threads to use",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": [
+        "-w",
+        "--word-regexp"
+      ],
+      "description": "When enabled, ripgrep will only show matches surrounded by word boundaries"
+    },
+    {
+      "name": "--auto-hybrid-regex",
+      "description": "DEPRECATED"
+    },
+    {
+      "name": "--no-pcre2-unicode",
+      "description": "DEPRECATED"
+    },
+    {
+      "name": "--binary",
+      "description": "Enabling this flag will cause ripgrep to search binary files"
+    },
+    {
+      "name": [
+        "-L",
+        "--follow"
+      ],
+      "description": "This flag instructs ripgrep to follow symbolic links while traversing directories"
+    },
+    {
+      "name": [
+        "-g",
+        "--glob"
+      ],
+      "description": "Include or exclude files and directories for searching that match the given glob",
+      "args": {
+        "name": "glob"
+      }
+    },
+    {
+      "name": "--glob-case-insensitive",
+      "description": "Process all glob patterns given with the -g/--glob flag case insensitively"
+    },
+    {
+      "name": "--hidden",
+      "description": "Search hidden files and directories"
+    },
+    {
+      "name": "--iglob",
+      "description": "Include or exclude files and directories for searching that match the given glob",
+      "args": {
+        "name": "glob"
+      }
+    },
+    {
+      "name": "--ignore-file",
+      "description": "Specifies a path to one or more gitignore formatted rules files",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--ignore-file-case-insensitive",
+      "description": "Process ignore files (.gitignore, .ignore, etc.) case insensitively"
+    },
+    {
+      "name": [
+        "-d",
+        "--max-depth"
+      ],
+      "description": "This flag limits the depth of directory traversal to NUM levels beyond the paths given",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": "--max-filesize",
+      "description": "Ignore files larger than NUM in size",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": "--no-ignore",
+      "description": "When set, ignore files such as .gitignore, .ignore and .rgignore will not be respected"
+    },
+    {
+      "name": [
+        "--no-ignore-global",
+        "--no-ignore-parent",
+        "--no-ignore-vcs"
+      ],
+      "args": {
+        "name": "and"
+      }
+    },
+    {
+      "name": "--no-ignore-dot",
+      "description": "Don't respect filter rules from .ignore or .rgignore files"
+    },
+    {
+      "name": "--no-ignore-exclude",
+      "description": "Don't respect filter rules from files that are manually configured for the repository"
+    },
+    {
+      "name": "--no-ignore-files",
+      "description": "When set, any --ignore-file flags, even ones that come after this flag, are ignored"
+    },
+    {
+      "name": "--no-require-git",
+      "description": "When this flag is given, source control ignore files such as .gitignore are respected even if no git repository is present"
+    },
+    {
+      "name": "--one-file-system",
+      "description": "When enabled, ripgrep will not cross file system boundaries relative to where the search started from"
+    },
+    {
+      "name": [
+        "-t",
+        "--type"
+      ],
+      "description": "This flag limits ripgrep to searching files matching TYPE",
+      "args": {
+        "name": "type"
+      }
+    },
+    {
+      "name": [
+        "-T",
+        "--type-not"
+      ],
+      "description": "Do not search files matching TYPE",
+      "args": {
+        "name": "type"
+      }
+    },
+    {
+      "name": "--type-add",
+      "description": "This flag adds a new glob for a particular file type",
+      "args": {
+        "name": "typespec"
+      }
+    },
+    {
+      "name": "--type-clear",
+      "args": {
+        "name": "is"
+      }
+    },
+    {
+      "name": [
+        "-u",
+        "--unrestricted"
+      ],
+      "description": "This flag reduces the level of \"smart\" filtering"
+    },
+    {
+      "name": [
+        "-A",
+        "--after-context"
+      ],
+      "description": "Show NUM lines after each match",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": [
+        "-C",
+        "--context"
+      ],
+      "args": {
+        "name": "flag"
+      }
+    },
+    {
+      "name": [
+        "-B",
+        "--before-context"
+      ],
+      "description": "Show NUM lines before each match",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": "--block-buffered",
+      "description": "When enabled, ripgrep will use block buffering"
+    },
+    {
+      "name": [
+        "-b",
+        "--byte-offset"
+      ],
+      "description": "Print the 0-based byte offset within the input file before each line of output"
+    },
+    {
+      "name": "--color",
+      "description": "This flag controls when to use colors",
+      "args": {
+        "name": "when"
+      }
+    },
+    {
+      "name": [
+        "--vimgrep",
+        "--json"
+      ],
+      "args": {
+        "name": "and"
+      }
+    },
+    {
+      "name": "--colors",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-B",
+        "--before-context",
+        "-A",
+        "--after-context",
+        "-C",
+        "--context",
+        "--passthru"
+      ],
+      "args": {
+        "name": "or"
+      }
+    },
+    {
+      "name": "--column",
+      "description": "Show column numbers (1-based)"
+    },
+    {
+      "name": "--context-separator",
+      "description": "The string used to separate non-contiguous context lines in the output",
+      "args": {
+        "name": "separator"
+      }
+    },
+    {
+      "name": "--no-context-separator",
+      "args": {
+        "name": "flag"
+      }
+    },
+    {
+      "name": "--field-context-separator",
+      "description": "Set the field context separator",
+      "args": {
+        "name": "separator"
+      }
+    },
+    {
+      "name": "--field-match-separator",
+      "description": "Set the field match separator",
+      "args": {
+        "name": "separator"
+      }
+    },
+    {
+      "name": "--heading",
+      "description": "This flag prints the file path above clusters of matches from each file instead of printing the file path as a prefix for each matched line"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "This flag prints the help output for ripgrep"
+    },
+    {
+      "name": "--hostname-bin",
+      "description": "This flag controls how ripgrep determines this system's hostname",
+      "args": {
+        "name": "command"
+      }
+    },
+    {
+      "name": "--hyperlink-format",
+      "description": "Set the format of hyperlinks to use when printing results",
+      "args": {
+        "name": "format"
+      }
+    },
+    {
+      "name": "--no-line-number",
+      "args": {
+        "name": "was"
+      }
+    },
+    {
+      "name": "--include-zero",
+      "description": "When used with -c/--count or --count-matches, this causes ripgrep to print the number of matches for each file even if there were zero matches"
+    },
+    {
+      "name": "--line-buffered",
+      "description": "When enabled, ripgrep will always use line buffering"
+    },
+    {
+      "name": [
+        "-n",
+        "--line-number"
+      ],
+      "description": "Show line numbers (1-based)"
+    },
+    {
+      "name": [
+        "-N",
+        "--no-line-number"
+      ],
+      "description": "Suppress line numbers"
+    },
+    {
+      "name": [
+        "-M",
+        "--max-columns"
+      ],
+      "description": "When given, ripgrep will omit lines longer than this limit in bytes",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": "--max-columns-preview",
+      "description": "Prints a preview for lines exceeding the configured max column limit"
+    },
+    {
+      "name": [
+        "-0",
+        "--null"
+      ],
+      "description": "Whenever a file path is printed, follow it with a NUL byte"
+    },
+    {
+      "name": "--files"
+    },
+    {
+      "name": [
+        "-o",
+        "--only-matching"
+      ],
+      "description": "Print only the matched (non-empty) parts of a matching line, with each such part on a separate output line"
+    },
+    {
+      "name": "--path-separator",
+      "description": "Set the path separator to use when printing file paths",
+      "args": {
+        "name": "separator"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--pretty"
+      ],
+      "description": "This is a convenience alias for --color=always --heading --line-number"
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Do not print anything to stdout"
+    },
+    {
+      "name": [
+        "-r",
+        "--replace"
+      ],
+      "description": "Replaces every match with the text given when printing results",
+      "args": {
+        "name": "replacement"
+      }
+    },
+    {
+      "name": "--sort",
+      "description": "This flag enables sorting of results in ascending order",
+      "args": {
+        "name": "sortby"
+      }
+    },
+    {
+      "name": "--sortr",
+      "description": "This flag enables sorting of results in descending order",
+      "args": {
+        "name": "sortby"
+      }
+    },
+    {
+      "name": "--trim",
+      "description": "When set, all ASCII whitespace at the beginning of each line printed will be removed"
+    },
+    {
+      "name": [
+        "-H",
+        "--with-filename"
+      ],
+      "description": "This flag instructs ripgrep to print the file path for each matching line"
+    },
+    {
+      "name": [
+        "-I",
+        "--no-filename"
+      ],
+      "description": "This flag instructs ripgrep to never print the file path with each matching line"
+    },
+    {
+      "name": "--sort-files",
+      "description": "DEPRECATED"
+    },
+    {
+      "name": [
+        "-c",
+        "--count"
+      ],
+      "description": "This flag suppresses normal output and shows the number of lines that match the given patterns for each file searched"
+    },
+    {
+      "name": "--count-matches",
+      "args": {
+        "name": "was"
+      }
+    },
+    {
+      "name": [
+        "-l",
+        "--files-with-matches"
+      ],
+      "description": "Print only the paths with at least one match and suppress match contents"
+    },
+    {
+      "name": "--files-without-match",
+      "description": "Print the paths that contain zero matches and suppress match contents"
+    },
+    {
+      "name": "--debug",
+      "description": "Show debug messages"
+    },
+    {
+      "name": "--no-ignore-messages",
+      "description": "When this flag is enabled, all error messages related to parsing ignore files are suppressed"
+    },
+    {
+      "name": "--no-messages",
+      "description": "This flag suppresses some error messages"
+    },
+    {
+      "name": "--stats",
+      "description": "When enabled, ripgrep will print aggregate statistics about the search"
+    },
+    {
+      "name": "--trace",
+      "description": "Show trace messages"
+    },
+    {
+      "name": "--generate",
+      "description": "This flag instructs ripgrep to generate some special kind of output identified by KIND and then quit without searching",
+      "args": {
+        "name": "kind"
+      }
+    },
+    {
+      "name": "--no-config",
+      "description": "When set, ripgrep will never read configuration files"
+    },
+    {
+      "name": "--pcre2-version",
+      "description": "When this flag is present, ripgrep will print the version of PCRE2 in use, along with other information, and then exit"
+    },
+    {
+      "name": "--type-list",
+      "description": "Show all supported file types and their corresponding globs"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "This flag prints ripgrep's version"
+    }
+  ],
+  "args": [
+    {
+      "name": "pattern"
+    },
+    {
+      "name": "path",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    }
+  ]
+}

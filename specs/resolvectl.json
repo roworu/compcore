@@ -1,0 +1,301 @@
+{
+  "name": "resolvectl",
+  "description": "Resolve names and control systemd-resolved",
+  "subcommands": [
+    {
+      "name": "query",
+      "description": "Resolve domain names, IPv4 and IPv6 addresses"
+    },
+    {
+      "name": "service"
+    },
+    {
+      "name": "openpgp",
+      "description": "Query OpenPGP public key"
+    },
+    {
+      "name": "tlsa",
+      "description": "Query TLS public key"
+    },
+    {
+      "name": "status",
+      "description": "Show link and server status"
+    },
+    {
+      "name": "statistics",
+      "description": "Show resolver statistics"
+    },
+    {
+      "name": "reset-statistics",
+      "description": "Reset resolver statistics"
+    },
+    {
+      "name": "flush-caches",
+      "description": "Flush all local DNS caches"
+    },
+    {
+      "name": "reset-server-features",
+      "description": "Forget learnt DNS server feature levels"
+    },
+    {
+      "name": "monitor",
+      "description": "Monitor DNS queries"
+    },
+    {
+      "name": "show-cache",
+      "description": "Show cache contents"
+    },
+    {
+      "name": "show-server-state",
+      "description": "Show servers state"
+    },
+    {
+      "name": "dns",
+      "description": "Get/set per-interface DNS server address"
+    },
+    {
+      "name": "domain",
+      "description": "Get/set per-interface search domain"
+    },
+    {
+      "name": "default-route",
+      "description": "Get/set per-interface default route flag"
+    },
+    {
+      "name": "llmnr",
+      "description": "Get/set per-interface LLMNR mode"
+    },
+    {
+      "name": "mdns",
+      "description": "Get/set per-interface MulticastDNS mode"
+    },
+    {
+      "name": "dnsovertls",
+      "description": "Get/set per-interface DNS-over-TLS mode"
+    },
+    {
+      "name": "dnssec",
+      "description": "Get/set per-interface DNSSEC mode"
+    },
+    {
+      "name": "nta",
+      "description": "Get/set per-interface DNSSEC NTA"
+    },
+    {
+      "name": "revert",
+      "description": "Revert per-interface configuration"
+    },
+    {
+      "name": "log-level",
+      "description": "Get/set logging threshold for systemd-resolved"
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help",
+      "isPersistent": true
+    },
+    {
+      "name": "--version",
+      "description": "Show package version",
+      "isPersistent": true
+    },
+    {
+      "name": "--no-pager",
+      "description": "Do not pipe output into a pager",
+      "isPersistent": true
+    },
+    {
+      "name": "--no-ask-password",
+      "description": "Do not prompt for password",
+      "isPersistent": true
+    },
+    {
+      "name": "-4",
+      "description": "Resolve IPv4 addresses",
+      "isPersistent": true
+    },
+    {
+      "name": "-6",
+      "description": "Resolve IPv6 addresses",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-i",
+        "--interface"
+      ],
+      "description": "Look on interface",
+      "args": {
+        "name": "interface"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-p",
+        "--protocol"
+      ],
+      "description": "Look via protocol",
+      "args": {
+        "name": "proto"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-t",
+        "--type"
+      ],
+      "description": "Query RR with DNS type",
+      "args": {
+        "name": "type"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-c",
+        "--class"
+      ],
+      "description": "Query RR with DNS class",
+      "args": {
+        "name": "class"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--service-address",
+      "description": "Resolve address for services",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--service-txt",
+      "description": "Resolve TXT records for services",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--cname",
+      "description": "Follow CNAME redirects",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--validate",
+      "description": "Allow DNSSEC validation",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--synthesize",
+      "description": "Allow synthetic response",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--cache",
+      "description": "Allow response from cache",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--stale-data",
+      "description": "Allow response from cache with stale data",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--relax-single-label",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--zone",
+      "description": "Allow response from locally registered mDNS/LLMNR records",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--trust-anchor",
+      "description": "Allow response from local trust anchor",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--network",
+      "description": "Allow response from network",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--search",
+      "description": "Use search domains for single-label names",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--raw",
+      "description": "Dump the answer as binary data",
+      "args": {
+        "name": "payload",
+        "suggestions": [
+          "=payload",
+          "packet"
+        ],
+        "isOptional": true
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--legend",
+      "description": "Print headers and additional info",
+      "args": {
+        "name": "bool"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--json",
+      "description": "Output as JSON",
+      "args": {
+        "name": "mode"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "-j",
+      "description": "Same as --json=pretty on tty, --json=short otherwise",
+      "isPersistent": true
+    }
+  ]
+}

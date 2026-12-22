@@ -1,0 +1,1514 @@
+{
+  "name": "terraform",
+  "description": "Build, change and destroy infrastructure as code",
+  "subcommands": [
+    {
+      "name": "init",
+      "description": "Prepare your working directory for other commands",
+      "options": [
+        {
+          "name": "-backend",
+          "description": "Disable backend or HCP Terraform initialization for this configuration and use what was previously initialized instead"
+        },
+        {
+          "name": "-backend-config",
+          "description": "Configuration to be merged with what is in the configuration file's 'backend' block",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-force-copy",
+          "description": "Suppress prompts about copying state data when initializing a new state backend"
+        },
+        {
+          "name": "-from-module",
+          "description": "Copy the contents of the given module into the target directory before initialization",
+          "args": {
+            "name": "source",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-get",
+          "description": "Disable downloading modules for this configuration"
+        },
+        {
+          "name": "-input",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "-lock",
+          "description": "Don't hold a state lock during backend migration"
+        },
+        {
+          "name": "-lock-timeout",
+          "description": "Duration to retry a state lock",
+          "args": {
+            "name": "value"
+          }
+        },
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        },
+        {
+          "name": "-json",
+          "description": "If specified, machine readable output will be printed in JSON format"
+        },
+        {
+          "name": "-plugin-dir",
+          "description": "Directory containing plugin binaries"
+        },
+        {
+          "name": "-reconfigure",
+          "description": "Reconfigure a backend, ignoring any saved configuration"
+        },
+        {
+          "name": "-migrate-state",
+          "description": "Reconfigure a backend, and attempt to migrate any existing state"
+        },
+        {
+          "name": "-upgrade",
+          "description": "Install the latest module and provider versions allowed within configured constraints, overriding the default behavior of selecting exactly the version recorded in the dependency lockfile"
+        },
+        {
+          "name": "-lockfile",
+          "description": "Set a dependency lockfile mode",
+          "args": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "-ignore-remote-version",
+          "description": "A rare option used for HCP Terraform and the remote backend only"
+        },
+        {
+          "name": "-test-directory",
+          "description": "Set the Terraform test directory, defaults to \"tests\"",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-enable-pluggable-state-storage-experiment",
+          "description": "A flag to enable an alternative init command that allows use of pluggable state storage",
+          "args": {
+            "name": "experimental",
+            "isOptional": true
+          }
+        },
+        {
+          "name": "-state-provider-lock-file",
+          "description": "Specifies a lock file Terraform should use to establish trust in a provider before initializing a state store for the first time",
+          "args": {
+            "name": "experimental",
+            "isOptional": true
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "init"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "validate",
+      "description": "Check whether the configuration is valid",
+      "options": [
+        {
+          "name": "-json",
+          "description": "Produce output in a machine-readable JSON format, suitable for use in text editor integrations and other automated systems"
+        },
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        },
+        {
+          "name": "-no-tests",
+          "description": "If specified, Terraform will not validate test files"
+        },
+        {
+          "name": "-test-directory",
+          "description": "Set the Terraform test directory, defaults to \"tests\"",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-query",
+          "description": "If specified, the command will also validate .tfquery.hcl files"
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "validate"
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "plan",
+      "description": "Show changes required by the current configuration",
+      "options": [
+        {
+          "name": "-destroy",
+          "description": "Select the \"destroy\" planning mode, which creates a plan to destroy all objects currently managed by this Terraform configuration instead of the usual behavior"
+        },
+        {
+          "name": "-refresh-only",
+          "description": "Select the \"refresh only\" planning mode, which checks whether remote objects still match the outcome of the most recent Terraform apply but does not propose any actions to undo any changes made outside of Terraform"
+        },
+        {
+          "name": "-minimal-refresh",
+          "description": "Skips checking for external changes to objects managed by this configuration when an initial plan indicates that the object has not changed since the most recent Terraform apply"
+        },
+        {
+          "name": "-refresh",
+          "description": "Skip checking for external changes to remote objects while creating the plan"
+        },
+        {
+          "name": "-replace",
+          "description": "Force replacement of a particular resource instance using its resource address",
+          "args": {
+            "name": "resource"
+          }
+        },
+        {
+          "name": "-target",
+          "description": "Limit the planning operation to only the given module, resource, or resource instance and all of its dependencies",
+          "args": {
+            "name": "resource"
+          }
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-compact-warnings",
+          "description": "If Terraform produces any warnings that are not accompanied by errors, shows them in a more compact form that includes only the summary messages"
+        },
+        {
+          "name": "-detailed-exitcode",
+          "description": "Return detailed exit codes when the command exits"
+        },
+        {
+          "name": "-generate-config-out",
+          "description": "(Experimental) If import blocks are present in configuration, instructs Terraform to generate HCL for any imported resources not already present",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-input",
+          "description": "Ask for input for variables if not directly set"
+        },
+        {
+          "name": "-lock",
+          "description": "Don't hold a state lock during the operation"
+        },
+        {
+          "name": "-lock-timeout",
+          "description": "Duration to retry a state lock",
+          "args": {
+            "name": "value"
+          }
+        },
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        },
+        {
+          "name": "-out",
+          "description": "Write a plan file to the given path",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-parallelism",
+          "description": "Limit the number of concurrent operations",
+          "args": {
+            "name": "n"
+          }
+        },
+        {
+          "name": "-state",
+          "description": "A legacy option used for the local backend only",
+          "args": {
+            "name": "statefile",
+            "template": "filepaths"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "plan"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "apply",
+      "description": "Create or update infrastructure",
+      "options": [
+        {
+          "name": "-auto-approve",
+          "description": "Skip interactive approval of plan before applying"
+        },
+        {
+          "name": "-backup",
+          "description": "Path to backup the existing state file before modifying",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-compact-warnings",
+          "description": "If Terraform produces any warnings that are not accompanied by errors, show them in a more compact form that includes only the summary messages"
+        },
+        {
+          "name": "-destroy",
+          "description": "Destroy Terraform-managed infrastructure"
+        },
+        {
+          "name": "-lock",
+          "description": "Don't hold a state lock during the operation"
+        },
+        {
+          "name": "-lock-timeout",
+          "description": "Duration to retry a state lock",
+          "args": {
+            "name": "value"
+          }
+        },
+        {
+          "name": "-input",
+          "description": "Ask for input for variables if not directly set"
+        },
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        },
+        {
+          "name": "-parallelism",
+          "description": "Limit the number of parallel resource operations",
+          "args": {
+            "name": "n"
+          }
+        },
+        {
+          "name": "-replace",
+          "description": "Terraform will plan to replace this resource instance instead of doing an update or no-op action",
+          "args": {
+            "name": "resource"
+          }
+        },
+        {
+          "name": "-state",
+          "description": "Path to read and save state (unless state-out is specified)",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-state-out",
+          "description": "Path to write state to that is different than \"-state\"",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "apply"
+        },
+        {
+          "name": "plan",
+          "isOptional": true
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "destroy",
+      "description": "Destroy previously-created infrastructure",
+      "subcommands": [
+        {
+          "name": "terraform"
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "destroy"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "console",
+      "description": "Try Terraform expressions at an interactive command prompt",
+      "options": [
+        {
+          "name": "-state",
+          "description": "Legacy option for the local backend only",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-plan",
+          "description": "Create a new plan (as if running \"terraform plan\") and then evaluate expressions against its planned state, instead of evaluating against the current state"
+        },
+        {
+          "name": "-scope",
+          "description": "Provide a module instance address which declares the scope to use when evaluating expressions against the planned or current state",
+          "args": {
+            "name": "module"
+          }
+        },
+        {
+          "name": "-var",
+          "description": "Set a variable in the Terraform configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Set variables in the Terraform configuration from a file",
+          "args": {
+            "name": "foo"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "console"
+        }
+      ]
+    },
+    {
+      "name": "fmt",
+      "description": "Reformat your configuration in the standard style",
+      "options": [
+        {
+          "name": "-list",
+          "description": "Don't list files whose formatting differs (always disabled if using STDIN)"
+        },
+        {
+          "name": "-write",
+          "description": "Don't write to source files (always disabled if using STDIN or -check)"
+        },
+        {
+          "name": "-diff",
+          "description": "Display diffs of formatting changes"
+        },
+        {
+          "name": "-check",
+          "description": "Check if the input is formatted"
+        },
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        },
+        {
+          "name": "-recursive",
+          "description": "Also process files in subdirectories"
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "fmt"
+        },
+        {
+          "name": "target",
+          "template": "filepaths",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "force-unlock",
+      "description": "Release a stuck lock on the current workspace",
+      "options": [
+        {
+          "name": "-force",
+          "description": "Don't ask for input for unlock confirmation"
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "force-unlock"
+        },
+        {
+          "name": "lock_id"
+        }
+      ]
+    },
+    {
+      "name": "get",
+      "description": "Install or upgrade remote Terraform modules",
+      "options": [
+        {
+          "name": "-update",
+          "description": "Check already-downloaded modules for available updates and install the newest versions available"
+        },
+        {
+          "name": "-no-color",
+          "description": "Disable text coloring in the output"
+        },
+        {
+          "name": "-test-directory",
+          "description": "Set the Terraform test directory, defaults to \"tests\"",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "get"
+        }
+      ]
+    },
+    {
+      "name": "graph",
+      "description": "Generate a Graphviz graph of the steps in an operation",
+      "options": [
+        {
+          "name": "-plan",
+          "description": "Render graph using the specified plan file instead of the configuration in the current directory",
+          "args": {
+            "name": "tfplan"
+          }
+        },
+        {
+          "name": "-draw-cycles",
+          "description": "Highlight any cycles in the graph with colored edges"
+        },
+        {
+          "name": "-type",
+          "description": "Type of operation graph to output",
+          "args": {
+            "name": "type"
+          }
+        },
+        {
+          "name": "-module-depth",
+          "description": "(deprecated) In prior versions of Terraform, specified the depth of modules to show in the output",
+          "args": {
+            "name": "n"
+          }
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-format",
+          "description": "Output format for the graph",
+          "args": {
+            "name": "format"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "graph"
+        }
+      ]
+    },
+    {
+      "name": "import",
+      "description": "Associate existing infrastructure with a Terraform resource",
+      "options": [
+        {
+          "name": "-config",
+          "description": "Path to a directory of Terraform configuration files to use to configure the provider",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-input",
+          "description": "Disable interactive input prompts"
+        },
+        {
+          "name": "-lock",
+          "description": "Don't hold a state lock during the operation"
+        },
+        {
+          "name": "-lock-timeout",
+          "description": "Duration to retry a state lock",
+          "args": {
+            "name": "value"
+          }
+        },
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        },
+        {
+          "name": "-var",
+          "description": "Set a variable in the Terraform configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Set variables in the Terraform configuration from a file",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-ignore-remote-version",
+          "description": "A rare option used for the remote backend only"
+        },
+        {
+          "name": [
+            "-state",
+            "-out",
+            "-backup"
+          ],
+          "args": {
+            "name": "are"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "import"
+        },
+        {
+          "name": "addr"
+        },
+        {
+          "name": "id"
+        }
+      ]
+    },
+    {
+      "name": "login",
+      "description": "Obtain and save credentials for a remote host",
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "login"
+        },
+        {
+          "name": "hostname",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "Remove locally-stored credentials for a remote host",
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "logout"
+        },
+        {
+          "name": "hostname",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "metadata",
+      "description": "Metadata related commands",
+      "subcommands": [
+        {
+          "name": "functions",
+          "description": "Show signatures and descriptions for the available functions"
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "metadata"
+        },
+        {
+          "name": "subcommand"
+        }
+      ]
+    },
+    {
+      "name": "modules",
+      "description": "Show all declared modules in a working directory",
+      "options": [
+        {
+          "name": "-json",
+          "description": "If specified, output declared Terraform modules and their resolved versions in a machine-readable format"
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "modules"
+        }
+      ]
+    },
+    {
+      "name": "output",
+      "description": "Show output values from your root module",
+      "options": [
+        {
+          "name": "-state",
+          "description": "Path to the state file to read",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        },
+        {
+          "name": "-json",
+          "description": "If specified, machine readable output will be printed in JSON format"
+        },
+        {
+          "name": "-raw",
+          "description": "For value types that can be automatically converted to a string, will print the raw string directly, rather than a human-oriented representation of the value"
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "output"
+        },
+        {
+          "name": "name",
+          "isOptional": true
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "providers",
+      "description": "Show the providers required for this configuration",
+      "subcommands": [
+        {
+          "name": "lock",
+          "description": "Write out dependency locks for the configured providers"
+        },
+        {
+          "name": "mirror",
+          "description": "Save local copies of all required provider plugins"
+        },
+        {
+          "name": "schema",
+          "description": "Show schemas for the providers used in the configuration"
+        }
+      ],
+      "options": [
+        {
+          "name": "-test-directory",
+          "description": "Set the Terraform test directory, defaults to \"tests\"",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "providers"
+        },
+        {
+          "name": "dir",
+          "template": "folders",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "query",
+      "description": "Search and list remote infrastructure with Terraform",
+      "options": [
+        {
+          "name": "-policies",
+          "description": "Evaluate policies from a policy set directory against resources discovered by the query",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the query file of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-generate-config-out",
+          "description": "Instructs Terraform to generate import and resource blocks for any found results",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-json",
+          "description": "If specified, machine readable output will be printed in JSON format"
+        },
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "query"
+        }
+      ]
+    },
+    {
+      "name": "refresh",
+      "description": "Update the state to match remote systems",
+      "options": [
+        {
+          "name": "-compact-warnings",
+          "description": "If Terraform produces any warnings that are not accompanied by errors, show them in a more compact form that includes only the summary messages"
+        },
+        {
+          "name": "-input",
+          "description": "Ask for input for variables if not directly set"
+        },
+        {
+          "name": "-lock",
+          "description": "Don't hold a state lock during the operation"
+        },
+        {
+          "name": "-lock-timeout",
+          "description": "Duration to retry a state lock",
+          "args": {
+            "name": "value"
+          }
+        },
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        },
+        {
+          "name": "-parallelism",
+          "description": "Limit the number of concurrent operations",
+          "args": {
+            "name": "n"
+          }
+        },
+        {
+          "name": "-target",
+          "description": "Resource to target",
+          "args": {
+            "name": "resource"
+          }
+        },
+        {
+          "name": "-var",
+          "description": "Set a variable in the Terraform configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Set variables in the Terraform configuration from a file",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": [
+            "-state",
+            "-out",
+            "-backup"
+          ],
+          "args": {
+            "name": "are"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "refresh"
+        }
+      ]
+    },
+    {
+      "name": "show",
+      "description": "Show the current state or a saved plan",
+      "options": [
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        },
+        {
+          "name": "-json",
+          "description": "If specified, output the Terraform plan or state in a machine-readable form"
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "show"
+        },
+        {
+          "name": "path",
+          "template": "filepaths",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "stacks",
+      "description": "Manage HCP Terraform stack operations",
+      "subcommands": [
+        {
+          "name": "init",
+          "description": "Prepare the configuration directory for further commands"
+        },
+        {
+          "name": "providers-lock",
+          "description": "Write out dependency locks for the configured providers"
+        },
+        {
+          "name": "validate",
+          "description": "Check whether the configuration is valid"
+        },
+        {
+          "name": "create",
+          "description": "Create a stack"
+        },
+        {
+          "name": "list",
+          "description": "List stacks for a given organization and/or project"
+        },
+        {
+          "name": "version",
+          "description": "Show the current Stacks Plugin version"
+        },
+        {
+          "name": "fmt",
+          "description": "Reformat your Terraform Stacks configuration to a canonical format"
+        },
+        {
+          "name": "configuration",
+          "description": "Manage stack configuration"
+        },
+        {
+          "name": "deployment-group",
+          "description": "Manage deployment groups"
+        },
+        {
+          "name": "deployment-run",
+          "description": "Manage deployment runs"
+        },
+        {
+          "name": "deployment-step",
+          "description": "Manage deployment steps"
+        },
+        {
+          "name": "diagnostics",
+          "description": "Show diagnostics for a stack configuration or deployment step"
+        }
+      ],
+      "options": [
+        {
+          "name": "-chdir",
+          "description": "Switch to a different working directory before executing the given subcommand",
+          "args": {
+            "name": "dir",
+            "template": "folders"
+          }
+        },
+        {
+          "name": "-plugin-cache-dir",
+          "description": "Override the default directory where the stack plugin binary is cached",
+          "args": {
+            "name": "dir",
+            "template": "folders"
+          }
+        },
+        {
+          "name": "-stacks-version",
+          "description": "An alias for the \"version\" subcommand"
+        },
+        {
+          "name": "-no-color",
+          "description": "Disable color output",
+          "args": {
+            "name": "bool"
+          }
+        },
+        {
+          "name": "-usage",
+          "description": "Show this usage output or the usage for a specified subcommand"
+        }
+      ],
+      "args": [
+        {
+          "name": "stacks"
+        },
+        {
+          "name": "global",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "state",
+      "description": "Advanced state management",
+      "subcommands": [
+        {
+          "name": "identities",
+          "description": "List the identities of resources in the state"
+        },
+        {
+          "name": "list",
+          "description": "List resources in the state"
+        },
+        {
+          "name": "mv",
+          "description": "Move an item in the state"
+        },
+        {
+          "name": "pull",
+          "description": "Pull current state and output to stdout"
+        },
+        {
+          "name": "push",
+          "description": "Update remote state from a local state file"
+        },
+        {
+          "name": "replace-provider",
+          "description": "Replace provider in the state"
+        },
+        {
+          "name": "rm",
+          "description": "Remove instances from the state"
+        },
+        {
+          "name": "show",
+          "description": "Show a resource in the state"
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "state"
+        },
+        {
+          "name": "subcommand"
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "taint",
+      "description": "Mark a resource instance as not fully functional",
+      "options": [
+        {
+          "name": "-allow-missing",
+          "description": "If specified, the command will succeed (exit code 0) even if the resource is missing"
+        },
+        {
+          "name": "-lock",
+          "description": "Don't hold a state lock during the operation"
+        },
+        {
+          "name": "-lock-timeout",
+          "description": "Duration to retry a state lock",
+          "args": {
+            "name": "value"
+          }
+        },
+        {
+          "name": "-ignore-remote-version",
+          "description": "A rare option used for the remote backend only"
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": [
+            "-state",
+            "-out",
+            "-backup"
+          ],
+          "args": {
+            "name": "are"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "taint"
+        },
+        {
+          "name": "address"
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "Execute integration tests for Terraform modules",
+      "options": [
+        {
+          "name": "-cloud-run",
+          "description": "If specified, Terraform will execute this test run remotely using HCP Terraform or Terraform Enterprise",
+          "args": {
+            "name": "source",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-filter",
+          "description": "If specified, Terraform will only execute the test files specified by this flag",
+          "args": {
+            "name": "testfile",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-json",
+          "description": "If specified, machine readable output will be printed in JSON format"
+        },
+        {
+          "name": "-junit-xml",
+          "description": "Saves a test report in JUnit XML format to the specified file",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-no-color",
+          "description": "If specified, output won't contain any color"
+        },
+        {
+          "name": "-parallelism",
+          "description": "Limit the number of concurrent operations within the plan/apply operation of a test run",
+          "args": {
+            "name": "n"
+          }
+        },
+        {
+          "name": "-test-directory",
+          "description": "Set the Terraform test directory, defaults to \"tests\"",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-var",
+          "description": "Set a value for one of the input variables in the root module of the configuration",
+          "args": {
+            "name": "foo"
+          }
+        },
+        {
+          "name": "-var-file",
+          "description": "Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars",
+          "args": {
+            "name": "filename",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "-verbose",
+          "description": "Print the plan or state for each test run block as it executes"
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "test"
+        }
+      ]
+    },
+    {
+      "name": "untaint",
+      "description": "Remove the 'tainted' state from a resource instance",
+      "options": [
+        {
+          "name": "-allow-missing",
+          "description": "If specified, the command will succeed (exit code 0) even if the resource is missing"
+        },
+        {
+          "name": "-lock",
+          "description": "Don't hold a state lock during the operation"
+        },
+        {
+          "name": "-lock-timeout",
+          "description": "Duration to retry a state lock",
+          "args": {
+            "name": "value"
+          }
+        },
+        {
+          "name": "-ignore-remote-version",
+          "description": "A rare option used for the remote backend only"
+        },
+        {
+          "name": [
+            "-state",
+            "-out",
+            "-backup"
+          ],
+          "args": {
+            "name": "are"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "untaint"
+        },
+        {
+          "name": "name"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Show the current Terraform version",
+      "options": [
+        {
+          "name": "-json",
+          "description": "Output the version information as a JSON object"
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "version"
+        }
+      ]
+    },
+    {
+      "name": "workspace",
+      "description": "Workspace management",
+      "subcommands": [
+        {
+          "name": "delete",
+          "description": "Delete a workspace"
+        },
+        {
+          "name": "list",
+          "description": "List Workspaces"
+        },
+        {
+          "name": "new",
+          "description": "Create a new workspace"
+        },
+        {
+          "name": "select",
+          "description": "Select a workspace"
+        },
+        {
+          "name": "show",
+          "description": "Show the name of the current workspace"
+        }
+      ],
+      "args": [
+        {
+          "name": "global",
+          "isOptional": true
+        },
+        {
+          "name": "workspace"
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "name": "-chdir",
+      "description": "Switch to a different working directory before executing the given subcommand",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-help",
+      "description": "Show this help output or the help for a specified subcommand"
+    },
+    {
+      "name": "-version",
+      "description": "An alias for the \"version\" subcommand"
+    }
+  ],
+  "args": [
+    {
+      "name": "global",
+      "isOptional": true
+    },
+    {
+      "name": "subcommand"
+    }
+  ]
+}

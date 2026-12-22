@@ -1,0 +1,785 @@
+{
+ "name": "dig",
+ "description": "DNS lookup utility",
+ "options": [
+  {
+   "name": "-4",
+   "description": "Use IPv4 query transport only"
+  },
+  {
+   "name": "-6",
+   "description": "Use IPv6 query transport only"
+  },
+  {
+   "name": "-b",
+   "description": "Bind to a source address and port",
+   "args": {
+    "name": "address"
+   }
+  },
+  {
+   "name": "-c",
+   "description": "Query class",
+   "args": {
+    "name": "class",
+    "suggestions": [
+     "IN",
+     "CH",
+     "HS"
+    ]
+   }
+  },
+  {
+   "name": "-f",
+   "description": "Batch mode, read queries from a file",
+   "args": {
+    "name": "filename",
+    "template": "filepaths"
+   }
+  },
+  {
+   "name": "-k",
+   "description": "TSIG key file",
+   "args": {
+    "name": "keyfile",
+    "template": "filepaths"
+   }
+  },
+  {
+   "name": "-m",
+   "description": "Debug memory usage"
+  },
+  {
+   "name": "-p",
+   "description": "Port number",
+   "args": {
+    "name": "port"
+   }
+  },
+  {
+   "name": "-q",
+   "description": "Query name",
+   "args": {
+    "name": "name"
+   }
+  },
+  {
+   "name": "-r",
+   "description": "Don't read ~/.digrc"
+  },
+  {
+   "name": "-t",
+   "description": "Query type",
+   "args": {
+    "name": "type",
+    "suggestions": [
+     "A",
+     "AAAA",
+     "ANY",
+     "CAA",
+     "CNAME",
+     "DNSKEY",
+     "DS",
+     "MX",
+     "NS",
+     "PTR",
+     "SOA",
+     "SRV",
+     "TXT",
+     "AXFR",
+     "HTTPS",
+     "SVCB"
+    ]
+   }
+  },
+  {
+   "name": "-u",
+   "description": "Print times in microseconds"
+  },
+  {
+   "name": "-x",
+   "description": "Reverse lookup of an address",
+   "args": {
+    "name": "address"
+   }
+  },
+  {
+   "name": "-y",
+   "description": "Named base64 TSIG key",
+   "args": {
+    "name": "[hmac:]name:key"
+   }
+  },
+  {
+   "name": "-h",
+   "description": "Print help"
+  },
+  {
+   "name": "-v",
+   "description": "Print the version"
+  }
+ ],
+ "args": {
+  "name": "query",
+  "isOptional": true,
+  "isVariadic": true,
+  "suggestions": [
+   {
+    "name": "A",
+    "description": "Query type"
+   },
+   {
+    "name": "AAAA",
+    "description": "Query type"
+   },
+   {
+    "name": "ANY",
+    "description": "Query type"
+   },
+   {
+    "name": "CAA",
+    "description": "Query type"
+   },
+   {
+    "name": "CNAME",
+    "description": "Query type"
+   },
+   {
+    "name": "DNSKEY",
+    "description": "Query type"
+   },
+   {
+    "name": "DS",
+    "description": "Query type"
+   },
+   {
+    "name": "MX",
+    "description": "Query type"
+   },
+   {
+    "name": "NS",
+    "description": "Query type"
+   },
+   {
+    "name": "PTR",
+    "description": "Query type"
+   },
+   {
+    "name": "SOA",
+    "description": "Query type"
+   },
+   {
+    "name": "SRV",
+    "description": "Query type"
+   },
+   {
+    "name": "TXT",
+    "description": "Query type"
+   },
+   {
+    "name": "AXFR",
+    "description": "Query type"
+   },
+   {
+    "name": "HTTPS",
+    "description": "Query type"
+   },
+   {
+    "name": "SVCB",
+    "description": "Query type"
+   },
+   {
+    "name": "+aaflag",
+    "description": "Set AA flag in query"
+   },
+   {
+    "name": "+noaaflag",
+    "description": "Set AA flag in query"
+   },
+   {
+    "name": "+aaonly",
+    "description": "Set AA flag in query"
+   },
+   {
+    "name": "+noaaonly",
+    "description": "Set AA flag in query"
+   },
+   {
+    "name": "+additional",
+    "description": "Control display of additional section"
+   },
+   {
+    "name": "+noadditional",
+    "description": "Control display of additional section"
+   },
+   {
+    "name": "+adflag",
+    "description": "Set AD flag in query default on"
+   },
+   {
+    "name": "+noadflag",
+    "description": "Set AD flag in query default on"
+   },
+   {
+    "name": "+all",
+    "description": "Set or clear all display flags"
+   },
+   {
+    "name": "+noall",
+    "description": "Set or clear all display flags"
+   },
+   {
+    "name": "+answer",
+    "description": "Control display of answer section"
+   },
+   {
+    "name": "+noanswer",
+    "description": "Control display of answer section"
+   },
+   {
+    "name": "+authority",
+    "description": "Control display of authority section"
+   },
+   {
+    "name": "+noauthority",
+    "description": "Control display of authority section"
+   },
+   {
+    "name": "+badcookie",
+    "description": "Retry BADCOOKIE responses"
+   },
+   {
+    "name": "+nobadcookie",
+    "description": "Retry BADCOOKIE responses"
+   },
+   {
+    "name": "+besteffort",
+    "description": "Try to parse even illegal messages"
+   },
+   {
+    "name": "+nobesteffort",
+    "description": "Try to parse even illegal messages"
+   },
+   {
+    "name": "+bufsize",
+    "description": "Set EDNS0 Max UDP packet size"
+   },
+   {
+    "name": "+cdflag",
+    "description": "Set checking disabled flag in query"
+   },
+   {
+    "name": "+nocdflag",
+    "description": "Set checking disabled flag in query"
+   },
+   {
+    "name": "+class",
+    "description": "Control display of class in records"
+   },
+   {
+    "name": "+noclass",
+    "description": "Control display of class in records"
+   },
+   {
+    "name": "+cmd",
+    "description": "Control display of command line"
+   },
+   {
+    "name": "+nocmd",
+    "description": "Control display of command line"
+   },
+   {
+    "name": "+coflag",
+    "description": "Set compact denial of existence ok flag in query"
+   },
+   {
+    "name": "+nocoflag",
+    "description": "Set compact denial of existence ok flag in query"
+   },
+   {
+    "name": "+comments",
+    "description": "Control display of packet header and section name comments"
+   },
+   {
+    "name": "+nocomments",
+    "description": "Control display of packet header and section name comments"
+   },
+   {
+    "name": "+cookie",
+    "description": "Add a COOKIE option to the request"
+   },
+   {
+    "name": "+nocookie",
+    "description": "Add a COOKIE option to the request"
+   },
+   {
+    "name": "+crypto",
+    "description": "Control display of cryptographic fields in records"
+   },
+   {
+    "name": "+nocrypto",
+    "description": "Control display of cryptographic fields in records"
+   },
+   {
+    "name": "+defname",
+    "description": "Use search list"
+   },
+   {
+    "name": "+nodefname",
+    "description": "Use search list"
+   },
+   {
+    "name": "+dns64prefix",
+    "description": "Get the DNS64 prefixes from ipv4only.arpa"
+   },
+   {
+    "name": "+nodns64prefix",
+    "description": "Get the DNS64 prefixes from ipv4only.arpa"
+   },
+   {
+    "name": "+dnssec",
+    "description": "Request DNSSEC records"
+   },
+   {
+    "name": "+nodnssec",
+    "description": "Request DNSSEC records"
+   },
+   {
+    "name": "+domain",
+    "description": "Set default domainname"
+   },
+   {
+    "name": "+edns",
+    "description": "Set EDNS version"
+   },
+   {
+    "name": "+noedns",
+    "description": "Set EDNS version"
+   },
+   {
+    "name": "+ednsflags",
+    "description": "Set undefined EDNS flag bits"
+   },
+   {
+    "name": "+ednsnegotiation",
+    "description": "Set EDNS version negotiation"
+   },
+   {
+    "name": "+noednsnegotiation",
+    "description": "Set EDNS version negotiation"
+   },
+   {
+    "name": "+ednsopt",
+    "description": "Send specified EDNS option"
+   },
+   {
+    "name": "+noednsopt",
+    "description": "Clear list of +ednsopt options"
+   },
+   {
+    "name": "+expandaaaa",
+    "description": "Expand AAAA records"
+   },
+   {
+    "name": "+noexpandaaaa",
+    "description": "Expand AAAA records"
+   },
+   {
+    "name": "+expire",
+    "description": "Request time to expire"
+   },
+   {
+    "name": "+noexpire",
+    "description": "Request time to expire"
+   },
+   {
+    "name": "+fail",
+    "description": "Don't try next server on SERVFAIL"
+   },
+   {
+    "name": "+nofail",
+    "description": "Don't try next server on SERVFAIL"
+   },
+   {
+    "name": "+header-only",
+    "description": "Send query without a question section"
+   },
+   {
+    "name": "+noheader-only",
+    "description": "Send query without a question section"
+   },
+   {
+    "name": "+https",
+    "description": "DNS-over-HTTPS mode"
+   },
+   {
+    "name": "+nohttps",
+    "description": "DNS-over-HTTPS mode"
+   },
+   {
+    "name": "+https-get",
+    "description": "Use GET instead of default POST method while using HTTPS"
+   },
+   {
+    "name": "+nohttps-get",
+    "description": "Use GET instead of default POST method while using HTTPS"
+   },
+   {
+    "name": "+http-plain",
+    "description": "DNS over plain HTTP mode"
+   },
+   {
+    "name": "+nohttp-plain",
+    "description": "DNS over plain HTTP mode"
+   },
+   {
+    "name": "+http-plain-get",
+    "description": "Use GET instead of default POST method while using plain HTTP"
+   },
+   {
+    "name": "+nohttp-plain-get",
+    "description": "Use GET instead of default POST method while using plain HTTP"
+   },
+   {
+    "name": "+identify",
+    "description": "ID responders in short answers"
+   },
+   {
+    "name": "+noidentify",
+    "description": "ID responders in short answers"
+   },
+   {
+    "name": "+idn",
+    "description": "Convert international domain names"
+   },
+   {
+    "name": "+noidn",
+    "description": "Convert international domain names"
+   },
+   {
+    "name": "+ignore",
+    "description": "Don't revert to TCP for TC responses"
+   },
+   {
+    "name": "+noignore",
+    "description": "Don't revert to TCP for TC responses"
+   },
+   {
+    "name": "+keepalive",
+    "description": "Request EDNS TCP keepalive"
+   },
+   {
+    "name": "+nokeepalive",
+    "description": "Request EDNS TCP keepalive"
+   },
+   {
+    "name": "+keepopen",
+    "description": "Keep the TCP socket open between queries"
+   },
+   {
+    "name": "+nokeepopen",
+    "description": "Keep the TCP socket open between queries"
+   },
+   {
+    "name": "+multiline",
+    "description": "Print records in an expanded format"
+   },
+   {
+    "name": "+nomultiline",
+    "description": "Print records in an expanded format"
+   },
+   {
+    "name": "+ndots",
+    "description": "Set search NDOTS value"
+   },
+   {
+    "name": "+nsid",
+    "description": "Request Name Server ID"
+   },
+   {
+    "name": "+nonsid",
+    "description": "Request Name Server ID"
+   },
+   {
+    "name": "+nssearch",
+    "description": "Search all authoritative nameservers"
+   },
+   {
+    "name": "+nonssearch",
+    "description": "Search all authoritative nameservers"
+   },
+   {
+    "name": "+onesoa",
+    "description": "AXFR prints only one soa record"
+   },
+   {
+    "name": "+noonesoa",
+    "description": "AXFR prints only one soa record"
+   },
+   {
+    "name": "+opcode",
+    "description": "Set the opcode of the request"
+   },
+   {
+    "name": "+noopcode",
+    "description": "Set the opcode of the request"
+   },
+   {
+    "name": "+padding",
+    "description": "Set padding block size [0]"
+   },
+   {
+    "name": "+proxy",
+    "description": "Add PROXYv2 headers to the queries. If addresses are omitted, LOCAL PROXYv2 headers are added"
+   },
+   {
+    "name": "+noproxy",
+    "description": "Add PROXYv2 headers to the queries. If addresses are omitted, LOCAL PROXYv2 headers are added"
+   },
+   {
+    "name": "+proxy-plain",
+    "description": "The same as'+[no]proxy', but send PROXYv2 headers ahead of any encryption if an encrypted transport is used"
+   },
+   {
+    "name": "+noproxy-plain",
+    "description": "The same as'+[no]proxy', but send PROXYv2 headers ahead of any encryption if an encrypted transport is used"
+   },
+   {
+    "name": "+qid",
+    "description": "Specify the query ID to use when sending queries"
+   },
+   {
+    "name": "+qr",
+    "description": "Print question before sending"
+   },
+   {
+    "name": "+noqr",
+    "description": "Print question before sending"
+   },
+   {
+    "name": "+question",
+    "description": "Control display of question section"
+   },
+   {
+    "name": "+noquestion",
+    "description": "Control display of question section"
+   },
+   {
+    "name": "+raflag",
+    "description": "Set RA flag in query"
+   },
+   {
+    "name": "+noraflag",
+    "description": "Set RA flag in query"
+   },
+   {
+    "name": "+rdflag",
+    "description": "Recursive mode"
+   },
+   {
+    "name": "+nordflag",
+    "description": "Recursive mode"
+   },
+   {
+    "name": "+recurse",
+    "description": "Recursive mode"
+   },
+   {
+    "name": "+norecurse",
+    "description": "Recursive mode"
+   },
+   {
+    "name": "+retry",
+    "description": "Set number of UDP retries"
+   },
+   {
+    "name": "+rrcomments",
+    "description": "Control display of per-record comments"
+   },
+   {
+    "name": "+norrcomments",
+    "description": "Control display of per-record comments"
+   },
+   {
+    "name": "+search",
+    "description": "Set whether to use searchlist"
+   },
+   {
+    "name": "+nosearch",
+    "description": "Set whether to use searchlist"
+   },
+   {
+    "name": "+short",
+    "description": "Display nothing except short form of answers"
+   },
+   {
+    "name": "+noshort",
+    "description": "Display nothing except short form of answers"
+   },
+   {
+    "name": "+showbadcookie",
+    "description": "Show BADCOOKIE message"
+   },
+   {
+    "name": "+noshowbadcookie",
+    "description": "Show BADCOOKIE message"
+   },
+   {
+    "name": "+showbadvers",
+    "description": "Show BADVERS message"
+   },
+   {
+    "name": "+noshowbadvers",
+    "description": "Show BADVERS message"
+   },
+   {
+    "name": "+showsearch",
+    "description": "Search with intermediate results"
+   },
+   {
+    "name": "+noshowsearch",
+    "description": "Search with intermediate results"
+   },
+   {
+    "name": "+split",
+    "description": "Split hex/base64 fields into chunks"
+   },
+   {
+    "name": "+nosplit",
+    "description": "Split hex/base64 fields into chunks"
+   },
+   {
+    "name": "+stats",
+    "description": "Control display of statistics"
+   },
+   {
+    "name": "+nostats",
+    "description": "Control display of statistics"
+   },
+   {
+    "name": "+subnet",
+    "description": "Set edns-client-subnet option"
+   },
+   {
+    "name": "+tcflag",
+    "description": "Set TC flag in query"
+   },
+   {
+    "name": "+notcflag",
+    "description": "Set TC flag in query"
+   },
+   {
+    "name": "+tcp",
+    "description": "TCP mode"
+   },
+   {
+    "name": "+notcp",
+    "description": "TCP mode"
+   },
+   {
+    "name": "+timeout",
+    "description": "Set query timeout"
+   },
+   {
+    "name": "+tls",
+    "description": "DNS-over-TLS mode"
+   },
+   {
+    "name": "+notls",
+    "description": "DNS-over-TLS mode"
+   },
+   {
+    "name": "+tls-ca",
+    "description": "Enable remote server's TLS certificate validation"
+   },
+   {
+    "name": "+notls-ca",
+    "description": "Enable remote server's TLS certificate validation"
+   },
+   {
+    "name": "+tls-hostname",
+    "description": "Explicitly set the expected TLS hostname"
+   },
+   {
+    "name": "+notls-hostname",
+    "description": "Explicitly set the expected TLS hostname"
+   },
+   {
+    "name": "+tls-certfile",
+    "description": "Load client TLS certificate chain from file"
+   },
+   {
+    "name": "+notls-certfile",
+    "description": "Load client TLS certificate chain from file"
+   },
+   {
+    "name": "+tls-keyfile",
+    "description": "Load client TLS private key from file"
+   },
+   {
+    "name": "+notls-keyfile",
+    "description": "Load client TLS private key from file"
+   },
+   {
+    "name": "+trace",
+    "description": "Trace delegation down from root"
+   },
+   {
+    "name": "+notrace",
+    "description": "Trace delegation down from root"
+   },
+   {
+    "name": "+tries",
+    "description": "Set number of UDP attempts"
+   },
+   {
+    "name": "+ttlid",
+    "description": "Control display of ttls in records"
+   },
+   {
+    "name": "+nottlid",
+    "description": "Control display of ttls in records"
+   },
+   {
+    "name": "+ttlunits",
+    "description": "Display TTLs in human-readable units"
+   },
+   {
+    "name": "+nottlunits",
+    "description": "Display TTLs in human-readable units"
+   },
+   {
+    "name": "+unknownformat",
+    "description": "Print RDATA in RFC 3597 \"unknown\" format"
+   },
+   {
+    "name": "+nounknownformat",
+    "description": "Print RDATA in RFC 3597 \"unknown\" format"
+   },
+   {
+    "name": "+vc",
+    "description": "TCP mode"
+   },
+   {
+    "name": "+novc",
+    "description": "TCP mode"
+   },
+   {
+    "name": "+yaml",
+    "description": "Present the results as YAML"
+   },
+   {
+    "name": "+noyaml",
+    "description": "Present the results as YAML"
+   },
+   {
+    "name": "+zflag",
+    "description": "Set Z flag in query"
+   },
+   {
+    "name": "+nozflag",
+    "description": "Set Z flag in query"
+   }
+  ]
+ }
+}

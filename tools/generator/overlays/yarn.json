@@ -1,0 +1,156 @@
+{
+  "subcommands": [
+    {
+      "name": "access"
+    },
+    {
+      "name": "add",
+      "priority": 76,
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "audit"
+    },
+    {
+      "name": "autoclean"
+    },
+    {
+      "name": "bin"
+    },
+    {
+      "name": "cache"
+    },
+    {
+      "name": "check"
+    },
+    {
+      "name": "config"
+    },
+    {
+      "name": "create"
+    },
+    {
+      "name": "exec"
+    },
+    {
+      "name": "generate-lock-entry"
+    },
+    {
+      "name": "global"
+    },
+    {
+      "name": "help"
+    },
+    {
+      "name": "import"
+    },
+    {
+      "name": "info",
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "init",
+      "priority": 76
+    },
+    {
+      "name": "install",
+      "priority": 76
+    },
+    {
+      "name": "licenses"
+    },
+    {
+      "name": "link"
+    },
+    {
+      "name": "list"
+    },
+    {
+      "name": "login"
+    },
+    {
+      "name": "logout"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "outdated"
+    },
+    {
+      "name": "owner"
+    },
+    {
+      "name": "pack"
+    },
+    {
+      "name": "policies"
+    },
+    {
+      "name": "publish"
+    },
+    {
+      "name": "remove",
+      "priority": 76,
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "run",
+      "priority": 76,
+      "args": {
+        "name": "script"
+      }
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "team"
+    },
+    {
+      "name": "unlink"
+    },
+    {
+      "name": "unplug"
+    },
+    {
+      "name": "upgrade",
+      "priority": 76,
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "upgrade-interactive"
+    },
+    {
+      "name": "version"
+    },
+    {
+      "name": "versions"
+    },
+    {
+      "name": "why",
+      "args": {
+        "name": "package",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "workspace"
+    },
+    {
+      "name": "workspaces"
+    }
+  ]
+}

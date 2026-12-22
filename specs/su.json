@@ -112,6 +112,7 @@
   ],
   "args": {
     "name": "user",
+    "template": "accounts:users",
     "isOptional": true
   }
 }

@@ -30,7 +30,8 @@
    "name": "-J",
    "description": "Connect through these jump hosts",
    "args": {
-    "name": "destination"
+    "name": "destination",
+    "template": "ssh:hosts"
    }
   },
   {
@@ -206,7 +207,8 @@
  "args": [
   {
    "name": "destination",
-   "description": "[user@]host or ssh://[user@]host[:port]"
+   "description": "[user@]host or ssh://[user@]host[:port]",
+   "template": "ssh:hosts"
   },
   {
    "name": "command",

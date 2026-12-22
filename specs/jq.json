@@ -1,0 +1,197 @@
+{
+  "name": "jq",
+  "description": "Command-line JSON processor",
+  "options": [
+    {
+      "name": [
+        "-n",
+        "--null-input"
+      ],
+      "description": "Use `null` as the single input value"
+    },
+    {
+      "name": [
+        "-R",
+        "--raw-input"
+      ],
+      "description": "Read each line as string instead of JSON"
+    },
+    {
+      "name": [
+        "-s",
+        "--slurp"
+      ],
+      "description": "Read all inputs into an array and use it as the single input value"
+    },
+    {
+      "name": [
+        "-c",
+        "--compact-output"
+      ],
+      "description": "Compact instead of pretty-printed output"
+    },
+    {
+      "name": [
+        "-r",
+        "--raw-output"
+      ],
+      "description": "Output strings without escapes and quotes"
+    },
+    {
+      "name": "--raw-output0",
+      "description": "Implies -r and output NUL after each output"
+    },
+    {
+      "name": [
+        "-j",
+        "--join-output"
+      ],
+      "description": "Implies -r and output without newline after each output"
+    },
+    {
+      "name": [
+        "-a",
+        "--ascii-output"
+      ],
+      "description": "Output strings by only ASCII characters using escape sequences"
+    },
+    {
+      "name": [
+        "-S",
+        "--sort-keys"
+      ],
+      "description": "Sort keys of each object on output"
+    },
+    {
+      "name": [
+        "-C",
+        "--color-output"
+      ],
+      "description": "Colorize JSON output"
+    },
+    {
+      "name": [
+        "-M",
+        "--monochrome-output"
+      ],
+      "description": "Disable colored output"
+    },
+    {
+      "name": "--tab",
+      "description": "Use tabs for indentation"
+    },
+    {
+      "name": "--indent",
+      "description": "Use n spaces for indentation (max 7 spaces)",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "--unbuffered",
+      "description": "Flush output stream after each output"
+    },
+    {
+      "name": "--stream",
+      "description": "Parse the input value in streaming fashion"
+    },
+    {
+      "name": "--stream-errors",
+      "description": "Implies --stream and report parse error as an array"
+    },
+    {
+      "name": "--seq",
+      "description": "Parse input/output as application/json-seq"
+    },
+    {
+      "name": [
+        "-f",
+        "--from-file"
+      ],
+      "description": "Load the filter from a file"
+    },
+    {
+      "name": [
+        "-L",
+        "--library-path"
+      ],
+      "description": "Search modules from the directory",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--arg",
+      "description": "Set $name to the string value",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--argjson",
+      "description": "Set $name to the JSON value",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--slurpfile",
+      "description": "From the file",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--rawfile",
+      "description": "Set $name to string contents of file",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--args",
+      "description": "Consume remaining arguments as positional string values"
+    },
+    {
+      "name": "--jsonargs",
+      "description": "Consume remaining arguments as positional JSON values"
+    },
+    {
+      "name": [
+        "-e",
+        "--exit-status"
+      ],
+      "description": "Set exit status code based on the output"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Show the version"
+    },
+    {
+      "name": "--build-configuration",
+      "description": "Show jq's build configuration"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show the help"
+    }
+  ],
+  "args": [
+    {
+      "name": "filter"
+    },
+    {
+      "name": "file",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    }
+  ]
+}

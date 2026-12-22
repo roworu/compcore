@@ -1,0 +1,171 @@
+{
+  "name": "install",
+  "description": "Copy files and set attributes",
+  "options": [
+    {
+      "name": "--backup",
+      "description": "Make a backup of each existing destination file",
+      "args": {
+        "name": "control",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "-b",
+      "description": "Like --backup but does not accept an argument"
+    },
+    {
+      "name": "-c",
+      "description": "Ignored"
+    },
+    {
+      "name": [
+        "-C",
+        "--compare"
+      ],
+      "description": "Compare each pair of source and destination files, and in some cases, do not modify the destination at all"
+    },
+    {
+      "name": [
+        "-d",
+        "--directory"
+      ],
+      "description": "Treat all arguments as directory names. create all components of the specified directories"
+    },
+    {
+      "name": "-D",
+      "description": "Create all leading components of DEST except the last, then copy SOURCE to DEST"
+    },
+    {
+      "name": [
+        "-g",
+        "--group"
+      ],
+      "description": "Set group ownership, instead of process's current group",
+      "args": {
+        "name": "group"
+      }
+    },
+    {
+      "name": [
+        "-m",
+        "--mode"
+      ],
+      "description": "Set permission mode (as in chmod), instead of rwxr-xr-x",
+      "args": {
+        "name": "mode"
+      }
+    },
+    {
+      "name": [
+        "-o",
+        "--owner"
+      ],
+      "description": "Set ownership (super-user only)",
+      "args": {
+        "name": "owner"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--preserve-timestamps"
+      ],
+      "description": "Apply access/modification times of SOURCE files to corresponding destination files"
+    },
+    {
+      "name": [
+        "-s",
+        "--strip"
+      ],
+      "description": "Strip symbol tables"
+    },
+    {
+      "name": "--strip-program",
+      "description": "Program used to strip binaries",
+      "args": {
+        "name": "program"
+      }
+    },
+    {
+      "name": [
+        "-S",
+        "--suffix"
+      ],
+      "description": "Override the usual backup suffix",
+      "args": {
+        "name": "suffix"
+      }
+    },
+    {
+      "name": [
+        "-t",
+        "--target-directory"
+      ],
+      "description": "Move all SOURCE arguments into DIRECTORY",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": [
+        "-T",
+        "--no-target-directory"
+      ],
+      "description": "Treat DEST as a normal file"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Explain what is being done"
+    },
+    {
+      "name": [
+        "-P",
+        "--preserve-context"
+      ],
+      "description": "Preserve security context"
+    },
+    {
+      "name": "-Z",
+      "description": "Set SELinux security context of destination file and each created directory to default type"
+    },
+    {
+      "name": "--context",
+      "description": "Set security context of files and directories",
+      "args": {
+        "name": "context",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
+        "-U",
+        "--unprivileged"
+      ],
+      "description": "Do not require elevated privileges to change the owner, the group, or the file flags of the destination"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print version"
+    }
+  ],
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

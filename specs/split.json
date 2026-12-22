@@ -1,0 +1,140 @@
+{
+  "name": "split",
+  "description": "Split a file into pieces",
+  "options": [
+    {
+      "name": [
+        "-b",
+        "--bytes"
+      ],
+      "description": "Put SIZE bytes per output file",
+      "args": {
+        "name": "size"
+      }
+    },
+    {
+      "name": [
+        "-C",
+        "--line-bytes"
+      ],
+      "description": "Put at most SIZE bytes of lines per output file",
+      "args": {
+        "name": "size"
+      }
+    },
+    {
+      "name": [
+        "-l",
+        "--lines"
+      ],
+      "description": "Put NUMBER lines/records per output file",
+      "args": {
+        "name": "number"
+      }
+    },
+    {
+      "name": [
+        "-n",
+        "--number"
+      ],
+      "description": "Generate CHUNKS output files",
+      "args": {
+        "name": "chunks"
+      }
+    },
+    {
+      "name": "--additional-suffix",
+      "description": "Additional SUFFIX to append to output file names",
+      "args": {
+        "name": "suffix"
+      }
+    },
+    {
+      "name": "--filter",
+      "description": "Write to shell COMMAND",
+      "args": {
+        "name": "command"
+      }
+    },
+    {
+      "name": [
+        "-e",
+        "--elide-empty-files"
+      ],
+      "description": "Do not generate empty output files with '-n'"
+    },
+    {
+      "name": "-d",
+      "description": "Use numeric suffixes starting at 0, not alphabetic"
+    },
+    {
+      "name": "--numeric-suffixes",
+      "description": "Same as -d, but allow setting the start value",
+      "args": {
+        "name": "from",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "-x",
+      "description": "Use hex suffixes starting at 0, not alphabetic"
+    },
+    {
+      "name": "--hex-suffixes",
+      "description": "Same as -x, but allow setting the start value",
+      "args": {
+        "name": "from",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
+        "-a",
+        "--suffix-length"
+      ],
+      "description": "Generate suffixes of length N (default 2)",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "--verbose",
+      "description": "Print a diagnostic just before each output file is opened"
+    },
+    {
+      "name": [
+        "-t",
+        "--separator"
+      ],
+      "description": "Use SEP instead of newline as the record separator",
+      "args": {
+        "name": "sep"
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print version"
+    }
+  ],
+  "args": [
+    {
+      "name": "file",
+      "template": "filepaths",
+      "isOptional": true
+    },
+    {
+      "name": "prefix",
+      "isOptional": true
+    }
+  ]
+}

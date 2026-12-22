@@ -1,7 +1,7 @@
 # compcore
 
 shell completion engine: given a command line and a cursor, the candidates for the word at the
-cursor, from fig-style json specs of ~135 commands, programs on PATH, the filesystem, package
+cursor, from fig-style json specs of ~200 commands, programs on PATH, the filesystem, package
 manager caches and, for commands without a spec, their own `--help`.
 
 it knows nothing about how candidates are shown, so any frontend can draw them: a rust

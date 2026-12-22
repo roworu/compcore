@@ -1,0 +1,6 @@
+{
+  "options": [
+    { "name": ["-u", "--unit"], "args": { "name": "unit", "template": "systemd:units" } },
+    { "name": "--user-unit", "args": { "name": "unit", "template": "systemd:units" } }
+  ]
+}

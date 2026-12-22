@@ -1,0 +1,8 @@
+{
+  "name": "npx",
+  "description": "Run a command from an npm package",
+  "args": {
+    "name": "command",
+    "isVariadic": true
+  }
+}

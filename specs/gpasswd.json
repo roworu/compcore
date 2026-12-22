@@ -1,0 +1,86 @@
+{
+  "name": "gpasswd",
+  "description": "Administer a group",
+  "options": [
+    {
+      "name": [
+        "-a",
+        "--add"
+      ],
+      "description": "Add USER to GROUP",
+      "args": {
+        "name": "user"
+      }
+    },
+    {
+      "name": [
+        "-d",
+        "--delete"
+      ],
+      "description": "Remove USER from GROUP",
+      "args": {
+        "name": "user"
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Display this help message and exit"
+    },
+    {
+      "name": [
+        "-Q",
+        "--root"
+      ],
+      "description": "Directory to chroot into",
+      "args": {
+        "name": "chroot_dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": [
+        "-r",
+        "--remove-password"
+      ],
+      "description": "Remove the GROUP's password"
+    },
+    {
+      "name": [
+        "-R",
+        "--restrict"
+      ],
+      "description": "Restrict access to GROUP to its members"
+    },
+    {
+      "name": [
+        "-M",
+        "--members"
+      ],
+      "description": "Set the list of members of GROUP",
+      "args": {
+        "name": "user"
+      }
+    },
+    {
+      "name": "--extrausers",
+      "description": "Use the extra users database"
+    },
+    {
+      "name": [
+        "-A",
+        "--administrators"
+      ],
+      "description": "Set the list of administrators for GROUP",
+      "args": {
+        "name": "admin"
+      }
+    }
+  ],
+  "args": {
+    "name": "group",
+    "template": "accounts:groups"
+  }
+}

@@ -2,7 +2,7 @@
   "groups": {
     "ubuntu": {
       "image": "docker.io/library/ubuntu:26.04",
-      "install": "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 python3-pip zip unzip xz-utils curl wget openssh-client rsync systemd procps psmisc iproute2 iputils-ping diffutils make cron passwd file snapd flatpak less mount util-linux && pip install --break-system-packages --quiet uv ruff && cp /usr/bin/ping /usr/local/bin/ping",
+      "install": "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 python3-pip zip unzip xz-utils curl wget openssh-client rsync systemd procps psmisc iproute2 iputils-ping diffutils make cron passwd file snapd flatpak less mount util-linux tmux jq ripgrep fd-find gawk golang-go rustup gnupg openssl lsof bind9-dnsutils netcat-openbsd ufw nftables firewalld network-manager kmod e2fsprogs bzip2 gh systemd-resolved systemd-boot-tools buildah skopeo podman-compose && ln -sf /usr/bin/fdfind /usr/local/bin/fd && pip install --break-system-packages --quiet uv ruff && cp /usr/bin/ping /usr/local/bin/ping",
       "commands": [
         {
           "name": "uv",
@@ -181,33 +181,45 @@
           "name": "systemctl",
           "description": "Control the systemd system and service manager",
           "sections": ["commands"],
-          "depth": 1,
+          "depth": 0,
           "top": ["status", "start", "stop", "restart", "enable", "disable", "reload", "daemon-reload", "list-units"],
           "persistent": true,
           "subArgs": {
-            "start": { "name": "unit", "isVariadic": true },
-            "stop": { "name": "unit", "isVariadic": true },
-            "restart": { "name": "unit", "isVariadic": true },
-            "reload": { "name": "unit", "isVariadic": true },
-            "status": { "name": "unit", "isVariadic": true },
-            "enable": { "name": "unit", "isVariadic": true },
-            "disable": { "name": "unit", "isVariadic": true },
-            "is-active": { "name": "unit", "isVariadic": true },
-            "is-enabled": { "name": "unit", "isVariadic": true },
-            "mask": { "name": "unit", "isVariadic": true },
-            "unmask": { "name": "unit", "isVariadic": true },
-            "cat": { "name": "unit", "isVariadic": true },
-            "edit": { "name": "unit", "isVariadic": true },
-            "kill": { "name": "unit", "isVariadic": true },
-            "try-restart": { "name": "unit", "isVariadic": true },
-            "reload-or-restart": { "name": "unit", "isVariadic": true },
-            "show": { "name": "unit", "isVariadic": true }
+            "start": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "stop": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "restart": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "reload": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "status": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "enable": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "disable": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "is-active": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "is-enabled": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "mask": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "unmask": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "cat": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "edit": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "kill": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "try-restart": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "reload-or-restart": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "show": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "try-reload-or-restart": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "reenable": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "reset-failed": { "name": "unit", "isVariadic": true, "isOptional": true, "template": "systemd:units" },
+            "list-dependencies": { "name": "unit", "isOptional": true, "template": "systemd:units" },
+            "isolate": { "name": "unit", "template": "systemd:units" },
+            "freeze": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "thaw": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "clean": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "preset": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "revert": { "name": "unit", "isVariadic": true, "template": "systemd:units" },
+            "set-default": { "name": "target", "template": "systemd:units" }
           }
         },
         {
           "name": "journalctl",
           "description": "Print log entries from the systemd journal",
-          "args": { "name": "match", "isOptional": true, "isVariadic": true }
+          "args": { "name": "match", "isOptional": true, "isVariadic": true },
+          "overlay": "journalctl.json"
         },
         {
           "name": "hostnamectl",
@@ -236,7 +248,7 @@
           "name": "chown",
           "description": "Change file owner and group",
           "args": [
-            { "name": "owner[:group]" },
+            { "name": "owner[:group]", "template": "accounts:users" },
             { "name": "file", "template": "filepaths", "isVariadic": true }
           ]
         },
@@ -244,7 +256,7 @@
           "name": "chgrp",
           "description": "Change group ownership",
           "args": [
-            { "name": "group" },
+            { "name": "group", "template": "accounts:groups" },
             { "name": "file", "template": "filepaths", "isVariadic": true }
           ]
         },
@@ -287,14 +299,22 @@
           "description": "Build targets of a makefile",
           "args": { "name": "target", "isVariadic": true, "isOptional": true, "template": "make:targets" }
         },
-        { "name": "rsync", "description": "Fast, versatile file copying tool" },
+        {
+          "name": "rsync",
+          "description": "Fast, versatile file copying tool",
+          "args": [
+            { "name": "src", "template": ["filepaths", "ssh:remotes"] },
+            { "name": "src", "template": ["filepaths", "ssh:remotes"], "isOptional": true, "isVariadic": true },
+            { "name": "dest", "template": ["filepaths", "ssh:remotes"] }
+          ]
+        },
         {
           "name": "kill",
           "description": "Send a signal to processes",
-          "args": { "name": "pid", "isVariadic": true },
+          "args": { "name": "pid", "isVariadic": true, "template": "processes:pids" },
           "overlay": "kill.json"
         },
-        { "name": "killall", "description": "Kill processes by name", "args": { "name": "name", "isVariadic": true } },
+        { "name": "killall", "description": "Kill processes by name", "args": { "name": "name", "isVariadic": true, "template": "processes:names" } },
         { "name": "ps", "description": "Report a snapshot of the current processes", "help": ["--help", "all"] },
         { "name": "free", "description": "Display the amount of free and used memory" },
         { "name": "df", "description": "Report file system space usage" },
@@ -336,11 +356,164 @@
           "args": { "name": "mountpoint", "template": "folders", "isVariadic": true }
         },
         { "name": "useradd", "description": "Create a new user", "args": { "name": "login" } },
-        { "name": "usermod", "description": "Modify a user account", "args": { "name": "login" } },
-        { "name": "userdel", "description": "Delete a user account", "args": { "name": "login" } },
-        { "name": "passwd", "description": "Change a user password", "args": { "name": "login", "isOptional": true } },
-        { "name": "su", "description": "Run a shell as another user", "args": { "name": "user", "isOptional": true } },
+        { "name": "usermod", "description": "Modify a user account", "args": { "name": "login", "template": "accounts:users" } },
+        { "name": "userdel", "description": "Delete a user account", "args": { "name": "login", "template": "accounts:users" } },
+        { "name": "passwd", "description": "Change a user password", "args": { "name": "login", "isOptional": true, "template": "accounts:users" } },
+        { "name": "su", "description": "Run a shell as another user", "args": { "name": "user", "isOptional": true, "template": "accounts:users" } },
         { "name": "crontab", "description": "Maintain crontab files", "args": { "name": "file", "template": "filepaths", "isOptional": true } },
+        {
+          "name": "gh",
+          "description": "GitHub on the command line",
+          "sections": ["commands"],
+          "depth": 2,
+          "top": ["pr", "issue", "repo", "run", "workflow", "auth", "release", "api"]
+        },
+        { "name": "jq", "description": "Command-line JSON processor", "args": [{ "name": "filter" }, { "name": "file", "template": "filepaths", "isOptional": true, "isVariadic": true }] },
+        { "name": "rg", "description": "Search files for a regex pattern, recursively", "args": [{ "name": "pattern" }, { "name": "path", "template": "filepaths", "isOptional": true, "isVariadic": true }] },
+        { "name": "fd", "description": "Find files by name, fast", "args": [{ "name": "pattern", "isOptional": true }, { "name": "path", "template": "folders", "isOptional": true, "isVariadic": true }] },
+        {
+          "name": "go",
+          "description": "Build and manage Go code",
+          "help": ["help"],
+          "subHelp": ["help", "{}"],
+          "depth": 2,
+          "top": ["build", "run", "test", "mod", "get", "install", "fmt", "vet"],
+          "subArgs": {
+            "build": { "name": "package", "template": "filepaths", "isOptional": true, "isVariadic": true },
+            "run": { "name": "package", "template": "filepaths", "isVariadic": true },
+            "test": { "name": "package", "template": "filepaths", "isOptional": true, "isVariadic": true },
+            "fmt": { "name": "package", "template": "filepaths", "isOptional": true, "isVariadic": true },
+            "vet": { "name": "package", "template": "filepaths", "isOptional": true, "isVariadic": true },
+            "install": { "name": "package", "isOptional": true, "isVariadic": true },
+            "get": { "name": "package", "isVariadic": true }
+          }
+        },
+        {
+          "name": "rustup",
+          "description": "Install and manage Rust toolchains",
+          "depth": 2,
+          "top": ["update", "toolchain", "default", "component", "target", "show", "run", "override"]
+        },
+        { "name": "gpg", "description": "OpenPGP encryption and signing tool", "args": { "name": "file", "template": "filepaths", "isOptional": true, "isVariadic": true } },
+        { "name": "lsblk", "description": "List block devices", "args": { "name": "device", "template": "filepaths", "isOptional": true, "isVariadic": true } },
+        { "name": "pgrep", "description": "Find processes by name and other attributes", "args": { "name": "pattern", "template": "processes:names" } },
+        { "name": "pkill", "description": "Signal processes by name and other attributes", "args": { "name": "pattern", "template": "processes:names" } },
+        { "name": "dmesg", "description": "Print or control the kernel ring buffer" },
+        { "name": "awk", "description": "Pattern scanning and processing language", "args": [{ "name": "program" }, { "name": "file", "template": "filepaths", "isOptional": true, "isVariadic": true }] },
+        { "name": "id", "description": "Print user and group IDs", "args": { "name": "user", "isOptional": true, "template": "accounts:users" } },
+        { "name": "seq", "description": "Print a sequence of numbers", "args": { "name": "number", "isVariadic": true } },
+        { "name": "install", "description": "Copy files and set attributes", "args": { "name": "file", "template": "filepaths", "isVariadic": true } },
+        { "name": "loginctl", "description": "Control the systemd login manager", "sections": ["commands"], "depth": 0, "persistent": true },
+        { "name": "resolvectl", "description": "Resolve names and control systemd-resolved", "sections": ["commands"], "depth": 0, "persistent": true },
+        { "name": "networkctl", "description": "Query or modify network links", "sections": ["commands"], "depth": 0, "persistent": true },
+        { "name": "bootctl", "description": "Control EFI firmware and boot loader settings", "sections": ["commands"], "depth": 0, "persistent": true },
+        { "name": "localectl", "description": "Control the system locale and keyboard layout", "sections": ["commands"], "depth": 0, "persistent": true },
+        { "name": "nmcli", "description": "Control NetworkManager", "overlay": "nmcli.json" },
+        { "name": "ufw", "description": "Uncomplicated firewall", "sections": ["commands"], "depth": 0 },
+        { "name": "firewall-cmd", "description": "Control firewalld" },
+        { "name": "nft", "description": "Administer nftables rules", "args": { "name": "command", "isOptional": true, "isVariadic": true } },
+        { "name": "modprobe", "description": "Add and remove kernel modules", "args": { "name": "module", "isVariadic": true } },
+        { "name": "sysctl", "description": "Read and set kernel parameters", "args": { "name": "variable", "isOptional": true, "isVariadic": true } },
+        { "name": "blkid", "description": "Locate and print block device attributes", "args": { "name": "device", "template": "filepaths", "isOptional": true, "isVariadic": true } },
+        { "name": "groupadd", "description": "Create a new group", "args": { "name": "group" } },
+        { "name": "gpasswd", "description": "Administer a group", "args": { "name": "group", "template": "accounts:groups" } },
+        { "name": "bunzip2", "description": "Expand bzip2 files", "args": { "name": "file", "template": "filepaths", "isVariadic": true } },
+        { "name": "unxz", "description": "Expand .xz and .lzma files", "args": { "name": "file", "template": "filepaths", "isVariadic": true } },
+        { "name": "zcat", "description": "Print expanded gzip files", "args": { "name": "file", "template": "filepaths", "isVariadic": true } },
+        { "name": "split", "description": "Split a file into pieces", "args": [{ "name": "file", "template": "filepaths", "isOptional": true }, { "name": "prefix", "isOptional": true }] },
+        { "name": "paste", "description": "Merge lines of files", "args": { "name": "file", "template": "filepaths", "isVariadic": true } },
+        { "name": "comm", "description": "Compare two sorted files line by line", "args": [{ "name": "file1", "template": "filepaths" }, { "name": "file2", "template": "filepaths" }] },
+        { "name": "nl", "description": "Number lines of files", "args": { "name": "file", "template": "filepaths", "isOptional": true, "isVariadic": true } },
+        {
+          "name": "buildah",
+          "description": "Build OCI container images",
+          "depth": 1,
+          "persistent": true,
+          "top": ["build", "from", "run", "commit", "push", "images", "containers", "rm", "rmi"],
+          "subArgs": {
+            "build": { "name": "context", "template": "folders", "isOptional": true },
+            "push": { "name": "image", "template": "podman:images" },
+            "rmi": { "name": "image", "template": "podman:images", "isVariadic": true },
+            "from": { "name": "image", "template": "podman:images" }
+          }
+        },
+        { "name": "skopeo", "description": "Work with remote images and registries", "depth": 1, "persistent": true, "top": ["copy", "inspect", "list-tags", "login", "delete", "sync"] },
+        {
+          "name": "podman-compose",
+          "description": "Run docker-compose.yml files with podman",
+          "depth": 1,
+          "top": ["up", "down", "ps", "logs", "build", "pull", "exec", "run", "restart"]
+        },
+        {
+          "name": "openssl",
+          "description": "OpenSSL cryptography toolkit",
+          "help": ["help"],
+          "subHelp": ["{}", "-help"],
+          "depth": 1,
+          "top": ["x509", "req", "genpkey", "s_client", "enc", "dgst", "rand", "pkcs12"],
+          "extraSubcommands": [
+            {"name": "asn1parse", "description": "Parse an ASN.1 sequence"},
+            {"name": "ca", "description": "Sign certificate requests as a minimal CA"},
+            {"name": "ciphers", "description": "List cipher suites"},
+            {"name": "cmp", "description": "Certificate Management Protocol client"},
+            {"name": "cms", "description": "Sign, verify, encrypt and decrypt CMS messages"},
+            {"name": "crl", "description": "Process certificate revocation lists"},
+            {"name": "crl2pkcs7", "description": "Make a PKCS#7 structure from CRLs and certificates"},
+            {"name": "dgst", "description": "Hash, sign and verify data"},
+            {"name": "dhparam", "description": "Make and read DH parameters"},
+            {"name": "dsa", "description": "Process DSA keys"},
+            {"name": "dsaparam", "description": "Make and read DSA parameters"},
+            {"name": "ec", "description": "Process EC keys"},
+            {"name": "ecparam", "description": "Make and read EC parameters"},
+            {"name": "enc", "description": "Encrypt and decrypt with symmetric ciphers"},
+            {"name": "engine", "description": "Load and query engines"},
+            {"name": "errstr", "description": "Print the text of error codes"},
+            {"name": "fipsinstall", "description": "Install the FIPS provider config"},
+            {"name": "gendsa", "description": "Make a DSA private key"},
+            {"name": "genpkey", "description": "Make a private key"},
+            {"name": "genrsa", "description": "Make an RSA private key"},
+            {"name": "help", "description": "List the commands"},
+            {"name": "info", "description": "Print built-in configuration"},
+            {"name": "kdf", "description": "Derive keys"},
+            {"name": "list", "description": "List algorithms and features"},
+            {"name": "mac", "description": "Compute message authentication codes"},
+            {"name": "nseq", "description": "Make or read a Netscape certificate sequence"},
+            {"name": "ocsp", "description": "Online Certificate Status Protocol client and server"},
+            {"name": "passwd", "description": "Hash passwords"},
+            {"name": "pkcs12", "description": "Make and read PKCS#12 files"},
+            {"name": "pkcs7", "description": "Process PKCS#7 files"},
+            {"name": "pkcs8", "description": "Convert private keys to and from PKCS#8"},
+            {"name": "pkey", "description": "Process public and private keys"},
+            {"name": "pkeyparam", "description": "Process key parameters"},
+            {"name": "pkeyutl", "description": "Sign, verify, encrypt and decrypt with keys"},
+            {"name": "prime", "description": "Test or make prime numbers"},
+            {"name": "rand", "description": "Make random bytes"},
+            {"name": "rehash", "description": "Make hashed links for certificate folders"},
+            {"name": "req", "description": "Make and process certificate requests"},
+            {"name": "rsa", "description": "Process RSA keys"},
+            {"name": "rsautl", "description": "Sign, verify, encrypt and decrypt with RSA"},
+            {"name": "s_client", "description": "TLS client for testing servers"},
+            {"name": "s_server", "description": "TLS server for testing clients"},
+            {"name": "s_time", "description": "Time TLS connections"},
+            {"name": "sess_id", "description": "Process TLS session data"},
+            {"name": "skeyutl", "description": "Work with opaque symmetric keys"},
+            {"name": "smime", "description": "Process S/MIME mail"},
+            {"name": "speed", "description": "Measure algorithm speed"},
+            {"name": "spkac", "description": "Process signed public key and challenge files"},
+            {"name": "srp", "description": "Maintain an SRP password file"},
+            {"name": "storeutl", "description": "Load objects from a URI"},
+            {"name": "ts", "description": "Time stamping authority tool"},
+            {"name": "verify", "description": "Verify certificate chains"},
+            {"name": "version", "description": "Print the version"},
+            {"name": "x509", "description": "Show, sign and convert certificates"}
+          ]
+        },
+        { "name": "tmux", "handwritten": true },
+        { "name": "ssh-keygen", "handwritten": true },
+        { "name": "lsof", "handwritten": true },
+        { "name": "dig", "handwritten": true },
+        { "name": "nc", "handwritten": true },
+        { "name": "chattr", "handwritten": true },
         { "name": "git", "handwritten": true },
         { "name": "ssh", "handwritten": true },
         { "name": "scp", "handwritten": true },
@@ -368,8 +541,43 @@
     },
     "node": {
       "image": "docker.io/library/ubuntu:26.04",
-      "install": "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends nodejs npm && npm install -g @anthropic-ai/claude-code opencode-ai",
+      "install": "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends nodejs npm && npm install -g @anthropic-ai/claude-code opencode-ai pnpm yarn bun deno",
       "commands": [
+        { "name": "node", "description": "Run JavaScript with Node.js", "args": [{ "name": "script", "template": "filepaths", "isOptional": true }, { "name": "args", "isOptional": true, "isVariadic": true }] },
+        { "name": "npx", "description": "Run a command from an npm package", "args": { "name": "command", "isVariadic": true } },
+        {
+          "name": "pnpm",
+          "description": "Fast, disk space efficient package manager",
+          "depth": 1,
+          "top": ["install", "add", "remove", "run", "exec", "dlx", "update", "test"]
+        },
+        {
+          "name": "yarn",
+          "description": "Fast, reliable and secure dependency management",
+          "depth": 1,
+          "top": ["add", "install", "remove", "run", "upgrade", "init"],
+          "overlay": "yarn.json"
+        },
+        {
+          "name": "bun",
+          "description": "Fast JavaScript runtime, bundler, test runner and package manager",
+          "depth": 1,
+          "top": ["run", "install", "add", "remove", "x", "test", "build"],
+          "args": { "name": "file", "template": "filepaths", "isOptional": true }
+        },
+        {
+          "name": "deno",
+          "description": "Secure runtime for JavaScript and TypeScript",
+          "depth": 1,
+          "top": ["run", "task", "test", "fmt", "lint", "add", "install", "compile"],
+          "subArgs": {
+            "run": { "name": "script", "template": "filepaths" },
+            "test": { "name": "file", "template": "filepaths", "isOptional": true, "isVariadic": true },
+            "fmt": { "name": "file", "template": "filepaths", "isOptional": true, "isVariadic": true },
+            "lint": { "name": "file", "template": "filepaths", "isOptional": true, "isVariadic": true },
+            "compile": { "name": "script", "template": "filepaths" }
+          }
+        },
         {
           "name": "claude",
           "description": "Anthropic's agentic coding tool",
@@ -386,6 +594,34 @@
           "persistent": true,
           "args": { "name": "project", "template": "folders", "isOptional": true },
           "overlay": "opencode.json"
+        }
+      ]
+    },
+    "cloud": {
+      "image": "docker.io/library/ubuntu:26.04",
+      "install": "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl unzip && a=$(dpkg --print-architecture) && v=$(curl -fsSL https://dl.k8s.io/release/stable.txt) && curl -fsSLo /usr/local/bin/kubectl https://dl.k8s.io/release/$v/bin/linux/$a/kubectl && chmod +x /usr/local/bin/kubectl && v=$(curl -fsSL https://get.helm.sh/helm-latest-version) && curl -fsSL https://get.helm.sh/helm-$v-linux-$a.tar.gz | tar -xz -C /tmp && mv /tmp/linux-$a/helm /usr/local/bin/ && v=$(curl -fsSL https://checkpoint-api.hashicorp.com/v1/check/terraform | sed 's/.*\"current_version\":\"\\([^\"]*\\)\".*/\\1/') && curl -fsSLo /tmp/tf.zip https://releases.hashicorp.com/terraform/$v/terraform_${v}_linux_$a.zip && unzip -q /tmp/tf.zip -d /usr/local/bin",
+      "commands": [
+        {
+          "name": "kubectl",
+          "description": "Control Kubernetes clusters",
+          "depth": 2,
+          "top": ["get", "describe", "apply", "logs", "exec", "delete", "create", "edit", "port-forward", "rollout", "config"],
+          "extraHelp": [["options"]],
+          "persistent": true,
+          "overlay": "kubectl.json"
+        },
+        {
+          "name": "helm",
+          "description": "Kubernetes package manager",
+          "depth": 2,
+          "persistent": true,
+          "top": ["install", "upgrade", "list", "uninstall", "repo", "search", "template", "status"]
+        },
+        {
+          "name": "terraform",
+          "description": "Build, change and destroy infrastructure as code",
+          "depth": 1,
+          "top": ["init", "plan", "apply", "destroy", "validate", "fmt", "output", "state"]
         }
       ]
     },

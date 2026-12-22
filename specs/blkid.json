@@ -1,0 +1,186 @@
+{
+  "name": "blkid",
+  "description": "Locate and print block device attributes",
+  "options": [
+    {
+      "name": [
+        "-c",
+        "--cache-file"
+      ],
+      "description": "Read from <file> instead of reading from the default cache file (-c /dev/null means no cache)",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-d",
+        "--no-encoding"
+      ],
+      "description": "Don't encode non-printing characters"
+    },
+    {
+      "name": [
+        "-g",
+        "--garbage-collect"
+      ],
+      "description": "Garbage collect the blkid cache"
+    },
+    {
+      "name": [
+        "-o",
+        "--output"
+      ],
+      "description": "Output format",
+      "args": {
+        "name": "format"
+      }
+    },
+    {
+      "name": [
+        "-k",
+        "--list-filesystems"
+      ],
+      "description": "List all known filesystems/RAIDs and exit"
+    },
+    {
+      "name": [
+        "-s",
+        "--match-tag"
+      ],
+      "description": "Show specified tag(s) (default show all tags)",
+      "args": {
+        "name": "tag"
+      }
+    },
+    {
+      "name": [
+        "-t",
+        "--match-token"
+      ],
+      "description": "Find device with a specific token (NAME=value pair)",
+      "args": {
+        "name": "token"
+      }
+    },
+    {
+      "name": [
+        "-l",
+        "--list-one"
+      ],
+      "description": "Look up only first device with token specified by -t"
+    },
+    {
+      "name": [
+        "-L",
+        "--label"
+      ],
+      "description": "Convert LABEL to device name",
+      "args": {
+        "name": "label"
+      }
+    },
+    {
+      "name": [
+        "-U",
+        "--uuid"
+      ],
+      "description": "Convert UUID to device name",
+      "args": {
+        "name": "uuid"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--probe"
+      ],
+      "description": "Low-level superblocks probing (bypass cache)"
+    },
+    {
+      "name": [
+        "-i",
+        "--info"
+      ],
+      "description": "Gather information about I/O limits"
+    },
+    {
+      "name": [
+        "-H",
+        "--hint"
+      ],
+      "description": "Set hint for probing function",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": [
+        "-S",
+        "--size"
+      ],
+      "description": "Override device size",
+      "args": {
+        "name": "size"
+      }
+    },
+    {
+      "name": [
+        "-O",
+        "--offset"
+      ],
+      "description": "Probe at the given offset",
+      "args": {
+        "name": "offset"
+      }
+    },
+    {
+      "name": [
+        "-u",
+        "--usages"
+      ],
+      "description": "Filter by \"usage\" (e.g. -u filesystem,raid)",
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": [
+        "-n",
+        "--match-types"
+      ],
+      "description": "Filter by filesystem type (e.g. -n vfat,ext3)",
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": [
+        "-D",
+        "--no-part-details"
+      ],
+      "description": "Don't print info from partition table"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Display this help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Display version"
+    }
+  ],
+  "args": {
+    "name": "device",
+    "template": "filepaths",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

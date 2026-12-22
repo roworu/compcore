@@ -1,0 +1,164 @@
+{
+  "name": "networkctl",
+  "description": "Query or modify network links",
+  "subcommands": [
+    {
+      "name": "list",
+      "description": "List links"
+    },
+    {
+      "name": "status",
+      "description": "Show link status"
+    },
+    {
+      "name": "lldp",
+      "description": "Show LLDP neighbors"
+    },
+    {
+      "name": "label",
+      "description": "Show current address label entries in the kernel"
+    },
+    {
+      "name": "delete",
+      "description": "Delete virtual netdevs"
+    },
+    {
+      "name": "up",
+      "description": "Bring devices up"
+    },
+    {
+      "name": "down",
+      "description": "Bring devices down"
+    },
+    {
+      "name": "renew",
+      "description": "Renew dynamic configurations"
+    },
+    {
+      "name": "forcerenew",
+      "description": "Trigger DHCP reconfiguration of all connected clients"
+    },
+    {
+      "name": "reconfigure"
+    },
+    {
+      "name": "reload",
+      "description": "Reload .network and .netdev files"
+    },
+    {
+      "name": "edit",
+      "description": "Edit network configuration files"
+    },
+    {
+      "name": "cat"
+    },
+    {
+      "name": "mask",
+      "description": "Mask network configuration files"
+    },
+    {
+      "name": "unmask",
+      "description": "Unmask network configuration files"
+    },
+    {
+      "name": "persistent-storage",
+      "description": "Notify systemd-networkd if persistent storage is ready"
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help",
+      "isPersistent": true
+    },
+    {
+      "name": "--version",
+      "description": "Show package version",
+      "isPersistent": true
+    },
+    {
+      "name": "--no-pager",
+      "description": "Do not pipe output into a pager",
+      "isPersistent": true
+    },
+    {
+      "name": "--no-legend",
+      "description": "Do not show the headers and footers",
+      "isPersistent": true
+    },
+    {
+      "name": "--no-ask-password",
+      "description": "Do not prompt for password",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-a",
+        "--all"
+      ],
+      "description": "Show status for all links",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-s",
+        "--stats"
+      ],
+      "description": "Show detailed link statistics",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-l",
+        "--full"
+      ],
+      "description": "Do not ellipsize output",
+      "isPersistent": true
+    },
+    {
+      "name": [
+        "-n",
+        "--lines"
+      ],
+      "description": "Number of journal entries to show",
+      "args": {
+        "name": "integer"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--json",
+      "description": "Generate JSON output",
+      "args": {
+        "name": "pretty"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--no-reload",
+      "description": "Do not reload systemd-networkd or systemd-udevd after editing network config",
+      "isPersistent": true
+    },
+    {
+      "name": "--drop-in",
+      "description": "Edit specified drop-in instead of main config file",
+      "args": {
+        "name": "name"
+      },
+      "isPersistent": true
+    },
+    {
+      "name": "--runtime",
+      "description": "Edit runtime config files",
+      "isPersistent": true
+    },
+    {
+      "name": "--stdin",
+      "description": "Read new contents of edited file from stdin",
+      "isPersistent": true
+    }
+  ]
+}

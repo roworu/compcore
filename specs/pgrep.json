@@ -1,0 +1,256 @@
+{
+  "name": "pgrep",
+  "description": "Find processes by name and other attributes",
+  "options": [
+    {
+      "name": [
+        "-d",
+        "--delimiter"
+      ],
+      "description": "Specify output delimiter",
+      "args": {
+        "name": "string"
+      }
+    },
+    {
+      "name": [
+        "-l",
+        "--list-name"
+      ],
+      "description": "List PID and process name"
+    },
+    {
+      "name": [
+        "-a",
+        "--list-full"
+      ],
+      "description": "List PID and full command line"
+    },
+    {
+      "name": [
+        "-v",
+        "--inverse"
+      ],
+      "description": "Negates the matching"
+    },
+    {
+      "name": [
+        "-w",
+        "--lightweight"
+      ],
+      "description": "List all TID"
+    },
+    {
+      "name": [
+        "-c",
+        "--count"
+      ],
+      "description": "Count of matching processes"
+    },
+    {
+      "name": [
+        "-f",
+        "--full"
+      ],
+      "description": "Use full process name to match"
+    },
+    {
+      "name": [
+        "-g",
+        "--pgroup"
+      ],
+      "description": "Match listed process group IDs",
+      "args": {
+        "name": "pgid",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": [
+        "-G",
+        "--group"
+      ],
+      "description": "Match real group IDs",
+      "args": {
+        "name": "gid",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": [
+        "-i",
+        "--ignore-case"
+      ],
+      "description": "Match case insensitively"
+    },
+    {
+      "name": [
+        "-n",
+        "--newest"
+      ],
+      "description": "Select most recently started"
+    },
+    {
+      "name": [
+        "-o",
+        "--oldest"
+      ],
+      "description": "Select least recently started"
+    },
+    {
+      "name": [
+        "-O",
+        "--older"
+      ],
+      "description": "Select where older than seconds",
+      "args": {
+        "name": "seconds"
+      }
+    },
+    {
+      "name": [
+        "-P",
+        "--parent"
+      ],
+      "description": "Match only child processes of the given parent",
+      "args": {
+        "name": "ppid",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": [
+        "-s",
+        "--session"
+      ],
+      "description": "Match session IDs",
+      "args": {
+        "name": "sid",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--signal",
+      "description": "Signal to send (either number or name)",
+      "args": {
+        "name": "sig"
+      }
+    },
+    {
+      "name": [
+        "-t",
+        "--terminal"
+      ],
+      "description": "Match by controlling terminal",
+      "args": {
+        "name": "tty",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": [
+        "-u",
+        "--euid"
+      ],
+      "description": "Match by effective IDs",
+      "args": {
+        "name": "id",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": [
+        "-U",
+        "--uid"
+      ],
+      "description": "Match by real IDs",
+      "args": {
+        "name": "id",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": [
+        "-x",
+        "--exact"
+      ],
+      "description": "Match exactly with the command name"
+    },
+    {
+      "name": [
+        "-F",
+        "--pidfile"
+      ],
+      "description": "Read PIDs from file",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-L",
+        "--logpidfile"
+      ],
+      "description": "Fail if PID file is not locked"
+    },
+    {
+      "name": [
+        "-r",
+        "--runstates"
+      ],
+      "description": "Match runstates [D,S,Z,...]",
+      "args": {
+        "name": "state"
+      }
+    },
+    {
+      "name": [
+        "-A",
+        "--ignore-ancestors"
+      ],
+      "description": "Exclude our ancestors from results"
+    },
+    {
+      "name": "--cgroup",
+      "description": "Match by cgroup v2 names",
+      "args": {
+        "name": "grp",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--ns",
+      "description": "Match the processes that belong to the same namespace as <pid>",
+      "args": {
+        "name": "pid"
+      }
+    },
+    {
+      "name": "--nslist",
+      "description": "List which namespaces will be considered for the --ns option",
+      "args": {
+        "name": "ns",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Display this help and exit"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Output version information and exit"
+    }
+  ],
+  "args": {
+    "name": "pattern",
+    "template": "processes:names"
+  }
+}

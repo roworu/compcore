@@ -1,0 +1,78 @@
+{
+  "name": "ufw",
+  "description": "Uncomplicated firewall",
+  "subcommands": [
+    {
+      "name": "enable",
+      "description": "Enables the firewall"
+    },
+    {
+      "name": "disable",
+      "description": "Disables the firewall"
+    },
+    {
+      "name": "default",
+      "description": "Set default policy"
+    },
+    {
+      "name": "logging",
+      "description": "Set logging to LEVEL"
+    },
+    {
+      "name": "allow",
+      "description": "Add allow rule"
+    },
+    {
+      "name": "deny",
+      "description": "Add deny rule"
+    },
+    {
+      "name": "reject",
+      "description": "Add reject rule"
+    },
+    {
+      "name": "limit",
+      "description": "Add limit rule"
+    },
+    {
+      "name": "delete",
+      "description": "Delete RULE"
+    },
+    {
+      "name": "insert",
+      "description": "Insert RULE at NUM"
+    },
+    {
+      "name": "prepend",
+      "description": "Prepend RULE"
+    },
+    {
+      "name": "route",
+      "description": "Add route RULE"
+    },
+    {
+      "name": "reload",
+      "description": "Reload firewall"
+    },
+    {
+      "name": "reset",
+      "description": "Reset firewall"
+    },
+    {
+      "name": "status",
+      "description": "Show firewall status"
+    },
+    {
+      "name": "show",
+      "description": "Show firewall report"
+    },
+    {
+      "name": "version",
+      "description": "Display version information"
+    },
+    {
+      "name": "app",
+      "description": "List application profiles"
+    }
+  ]
+}
