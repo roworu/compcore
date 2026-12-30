@@ -1,0 +1,34 @@
+# changelog
+
+## 0.1.5 - 2026-12-22
+
+- complete ssh hosts and remotes, systemd units, process ids and names, users and groups
+- add 60 specs: gh, jq, rg, kubectl, helm, terraform, node, systemd, network and disk tools
+- read more help formats: all-caps section titles, kubectl flags, `[aliases: x]`
+- sort process ids by number
+- regenerate the apk, opencode, rm and pip specs
+
+## 0.1.4 - 2026-11-20
+
+- complete git refs, make targets, and docker and podman objects
+- add specs for make and arch tools: makepkg, paru, yay, pacman-key, reflector
+- read paru's argument column and `--[no]flag` options in help
+- find the stashes of a git worktree
+- add end-to-end tests with latency and memory budgets
+
+## 0.1.3 - 2026-11-19
+
+- add `--help` and `--version`
+
+## 0.1.2 - 2026-11-19
+
+- name release archives by `uname` system and machine, so one install command fits all
+
+## 0.1.1 - 2026-11-19
+
+- simplify the help parser, the `--help` probe and the build script
+
+## 0.1.0 - 2026-11-18
+
+- first release: `compcore complete` and `compcore serve`, bundled specs, and completion of
+  programs, files, package names and the `--help` of unknown commands
