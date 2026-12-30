@@ -1,0 +1,40 @@
+modifyrepo (mr) <OPTIONS> <ALIAS|#|URI>
+modifyrepo (mr) <OPTIONS> <--all|--remote|--local|--medium-type>
+
+Modify properties of repositories specified by alias, number, or URI, or by the '--all, --remote,
+--local, --medium-type' aggregate options.
+
+  Command options:
+
+-n, --name <NAME>           Set a descriptive name for the repository.
+-e, --enable                Enable a disabled repository. Default: true
+-d, --disable               Disable the repository (but don't remove it).
+-f, --refresh               Enable auto-refresh of the repository. Default: false
+-F, --no-refresh            Disable auto-refresh of the repository.
+-p, --priority <PRIORITY>   Set priority of the repository. Default: 0
+-k, --keep-packages         Enable RPM files caching. Default: false
+-K, --no-keep-packages      Disable RPM files caching.
+-g, --gpgcheck              Enable GPG check for this repository.
+    --gpgcheck-strict       Enable strict GPG check for this repository.
+    --gpgcheck-allow-unsigned
+                            Short hand for '--gpgcheck-allow-unsigned-repo
+                            --gpgcheck-allow-unsigned-package'.
+    --gpgcheck-allow-unsigned-repo
+                            Enable GPG check but allow the repository metadata to be unsigned.
+    --gpgcheck-allow-unsigned-package
+                            Enable GPG check but allow installing unsigned packages from this
+                            repository.
+-G, --no-gpgcheck           Disable GPG check for this repository.
+    --default-gpgcheck      Use the global GPG check setting defined in /etc/zypp/zypp.conf. This is
+                            the default.
+-a, --all                   Apply changes to all repositories. Default: false
+-l, --local                 Apply changes to all local repositories. Default: false
+-t, --remote                Apply changes to all remote repositories. Default: false
+-m, --medium-type <TYPE>    Apply changes to repositories of specified type.
+
+  Legacy options:
+
+-r                          The same as -f.
+-R                          The same as -F.
+
+

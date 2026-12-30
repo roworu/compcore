@@ -156,9 +156,13 @@ gen. runtime probing covers any other program the user has, see part 2.
 
 #### refresh after an upgrade
 
-`sh tools/generator/generate.sh` regenerates every spec, with names only those. review `git diff
-specs`: removed options are fine when the program dropped them, a spec that
-shrank a lot means the help format changed and the parser or the gen needs a fix.
+`sh tools/generator/generate.sh` regenerates every spec, with names only those. it prints
+what each spec lost against the file it replaces: options, descriptions, arguments and values.
+that is fine when the program dropped them, otherwise the parser or the gen needs a fix.
+
+`crates/compcore-spec/tests/help` has the real help of some programs and the spec the parser
+reads from it. after a wanted parser change, write the specs again with `UPDATE_HELP=1 cargo
+test -p compcore-spec real_help` and review their diff.
 
 ### aws, gcloud and az
 

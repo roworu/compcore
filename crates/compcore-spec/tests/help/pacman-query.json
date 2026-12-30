@@ -1,0 +1,241 @@
+{
+  "name": "pacman-query",
+  "options": [
+    {
+      "name": [
+        "-b",
+        "--dbpath"
+      ],
+      "description": "Set an alternate database location",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-c",
+        "--changelog"
+      ],
+      "description": "View the changelog of a package"
+    },
+    {
+      "name": [
+        "-d",
+        "--deps"
+      ],
+      "description": "List packages installed as dependencies [filter]"
+    },
+    {
+      "name": [
+        "-e",
+        "--explicit"
+      ],
+      "description": "List packages explicitly installed [filter]"
+    },
+    {
+      "name": [
+        "-g",
+        "--groups"
+      ],
+      "description": "View all members of a package group"
+    },
+    {
+      "name": [
+        "-i",
+        "--info"
+      ],
+      "description": "View package information (-ii for backup files)"
+    },
+    {
+      "name": [
+        "-k",
+        "--check"
+      ],
+      "description": "Check that package files exist (-kk for file properties)"
+    },
+    {
+      "name": [
+        "-l",
+        "--list"
+      ],
+      "description": "List the files owned by the queried package"
+    },
+    {
+      "name": [
+        "-m",
+        "--foreign"
+      ],
+      "description": "List installed packages not found in sync db(s) [filter]"
+    },
+    {
+      "name": [
+        "-n",
+        "--native"
+      ],
+      "description": "List installed packages only found in sync db(s) [filter]"
+    },
+    {
+      "name": [
+        "-o",
+        "--owns"
+      ],
+      "description": "Query the package that owns <file>",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--file"
+      ],
+      "description": "Query a package file instead of the database",
+      "args": {
+        "name": "package"
+      }
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Show less information for query and search"
+    },
+    {
+      "name": [
+        "-r",
+        "--root"
+      ],
+      "description": "Set an alternate installation root",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-s",
+        "--search"
+      ],
+      "description": "Search locally-installed packages for matching strings",
+      "args": {
+        "name": "regex"
+      }
+    },
+    {
+      "name": [
+        "-t",
+        "--unrequired"
+      ],
+      "description": "List packages not (optionally) required by any package (-tt to ignore optdepends) [filter]"
+    },
+    {
+      "name": [
+        "-u",
+        "--upgrades"
+      ],
+      "description": "List outdated packages [filter]"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Be verbose"
+    },
+    {
+      "name": "--arch",
+      "description": "Set an alternate architecture",
+      "args": {
+        "name": "arch"
+      }
+    },
+    {
+      "name": "--cachedir",
+      "description": "Set an alternate package cache location",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--color",
+      "description": "Colorize the output",
+      "args": {
+        "name": "when"
+      }
+    },
+    {
+      "name": "--config",
+      "description": "Set an alternate configuration file",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--confirm",
+      "description": "Always ask for confirmation"
+    },
+    {
+      "name": "--debug",
+      "description": "Display debug messages"
+    },
+    {
+      "name": "--disable-download-timeout",
+      "description": "Use relaxed timeouts for download"
+    },
+    {
+      "name": "--disable-sandbox",
+      "description": "Disables all sandbox features used for the downloader process"
+    },
+    {
+      "name": "--disable-sandbox-filesystem",
+      "description": "Disables the filesystem part of the downloader process sandbox"
+    },
+    {
+      "name": "--disable-sandbox-syscalls",
+      "description": "Disables the syscalls part of the downloader process sandbox"
+    },
+    {
+      "name": "--gpgdir",
+      "description": "Set an alternate home directory for GnuPG",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--hookdir",
+      "description": "Set an alternate hook location",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--logfile",
+      "description": "Set an alternate log file",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--noconfirm",
+      "description": "Do not ask for any confirmation"
+    },
+    {
+      "name": "--sysroot",
+      "description": "Operate on a mounted guest system (root-only)"
+    }
+  ],
+  "args": [
+    {
+      "name": "package",
+      "isOptional": true
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "name": "claude",
+  "description": "Claude Code - starts an interactive session by default, use -p/--print for",
+  "subcommands": [
+    {
+      "name": "accept-program",
+      "description": "Let Claude Code run a moved or newly installed program, such as git or bwrap"
+    },
+    {
+      "name": "agents",
+      "description": "Manage background agents"
+    },
+    {
+      "name": "attach",
+      "description": "Open a background session in this terminal. <id> is the short id that `claude --bg` prints and `claude agents` lists"
+    },
+    {
+      "name": "auth",
+      "description": "Manage authentication"
+    },
+    {
+      "name": "auto-mode",
+      "description": "Inspect or reset auto mode configuration"
+    },
+    {
+      "name": "doctor",
+      "description": "Check the health of your Claude Code installation"
+    },
+    {
+      "name": "gateway",
+      "description": "Run the enterprise auth/telemetry gateway"
+    },
+    {
+      "name": "import",
+      "description": "Import config from another AI coding agent into Claude Code"
+    },
+    {
+      "name": "install",
+      "description": "Install the Claude Code native build"
+    },
+    {
+      "name": "logs",
+      "description": "Print a background session's recent terminal output"
+    },
+    {
+      "name": "mcp",
+      "description": "Configure and manage MCP servers"
+    },
+    {
+      "name": "plugin",
+      "description": "Manage Claude Code plugins"
+    },
+    {
+      "name": "purge",
+      "description": "Delete a project's Claude Code data (transcripts, tasks, file history, and its entry in ~/.claude.json) from this computer only"
+    },
+    {
+      "name": "respawn",
+      "description": "Restart a background session, or all of them with --all, so it runs the current Claude Code version"
+    },
+    {
+      "name": "rm",
+      "description": "If it's safe, remove a background session from the list and delete its worktree"
+    },
+    {
+      "name": "setup-token",
+      "description": "Set up a long-lived authentication token (requires Claude subscription)"
+    },
+    {
+      "name": "stop",
+      "description": "Stop a background session"
+    },
+    {
+      "name": "ultrareview",
+      "description": "Run a cloud-hosted multi-agent code review of the current branch (or a PR number / base branch) and print the findings"
+    },
+    {
+      "name": "update",
+      "description": "Check for updates and install if available"
+    }
+  ],
+  "options": [
+    {
+      "name": "--add-dir",
+      "description": "More directories Claude can access",
+      "args": {
+        "name": "directories",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--agent",
+      "description": "Agent for the current session",
+      "args": {
+        "name": "agent"
+      }
+    },
+    {
+      "name": "--agents",
+      "description": "JSON object defining custom agents, or with --print the path to a file that holds one (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer\"}}')",
+      "args": {
+        "name": "json-or-file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--allow-account-switch",
+      "description": "When resuming, let your current sign-in continue a session that was started with another account or an API key (only works with --print)"
+    },
+    {
+      "name": "--allow-dangerously-skip-permissions",
+      "description": "Enable bypassing all permission checks as an option, without it being enabled by default"
+    },
+    {
+      "name": [
+        "--allowedTools",
+        "--allowed-tools"
+      ],
+      "description": "Comma or space-separated list of tool names to allow (e.g. \"Bash(git *) Edit\")",
+      "args": {
+        "name": "tools",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--append-system-prompt",
+      "description": "Add text to the end of the default system prompt",
+      "args": {
+        "name": "prompt"
+      }
+    },
+    {
+      "name": "--autocompact",
+      "description": "Auto-compact window size (auto, or at least 100k tokens)",
+      "args": {
+        "name": "auto",
+        "suggestions": [
+          "auto",
+          "tokens"
+        ]
+      }
+    },
+    {
+      "name": "--ax-screen-reader",
+      "description": "Render screen-reader friendly output (flat text, no decorative borders or animations)"
+    },
+    {
+      "name": [
+        "--bg",
+        "--background"
+      ],
+      "description": "Start the session in the background and return immediately"
+    },
+    {
+      "name": "--bare",
+      "description": "Minimal mode: skip hooks (those defined in settings and by installed plugins"
+    },
+    {
+      "name": "--betas",
+      "description": "Beta headers to include in API requests (API key users only)",
+      "args": {
+        "name": "betas",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--brief",
+      "description": "Turn on the SendUserMessage tool, which Claude uses to message you"
+    },
+    {
+      "name": "--chrome",
+      "description": "Turn on Claude in Chrome"
+    },
+    {
+      "name": "--cloud",
+      "description": "Create a cloud session with the given description, or attach to an existing one by session ID or claude.ai/code URL",
+      "args": {
+        "name": "description",
+        "suggestions": [
+          "description",
+          "session_id",
+          "url"
+        ]
+      }
+    },
+    {
+      "name": [
+        "-c",
+        "--continue"
+      ],
+      "description": "Continue the most recent conversation in the current directory"
+    },
+    {
+      "name": "--dangerously-skip-permissions",
+      "description": "Bypass all permission checks"
+    },
+    {
+      "name": [
+        "-d",
+        "--debug"
+      ],
+      "description": "Enable debug mode with optional category filtering (e.g., --debug=hooks,mcp or --debug='!hooks,!mcp')",
+      "args": {
+        "name": "filter",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--debug-file",
+      "description": "Write debug logs to a specific file path (implicitly enables debug mode)",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--desktop",
+      "description": "Open in the Claude Desktop app instead of the terminal (with --continue or --resume <id> to pick the session)"
+    },
+    {
+      "name": "--disable-slash-commands",
+      "description": "Disable all skills and commands"
+    },
+    {
+      "name": [
+        "--disallowedTools",
+        "--disallowed-tools"
+      ],
+      "description": "Comma or space-separated list of tool names to deny (e.g. \"Bash(git *) Edit\")",
+      "args": {
+        "name": "tools",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--effort",
+      "description": "Effort level for the current session (low, medium, high, xhigh, max)",
+      "args": {
+        "name": "level"
+      }
+    },
+    {
+      "name": "--environment",
+      "description": "Create a new cloud session that runs on the given self-hosted environment (ccpool_...)",
+      "args": {
+        "name": "environment_id"
+      }
+    },
+    {
+      "name": "--exclude-dynamic-system-prompt-sections",
+      "description": "Move per-machine sections (cwd, env info, memory paths, git status) from the system prompt into the first user message"
+    },
+    {
+      "name": "--fallback-model",
+      "description": "Models to fall back to when the main model is busy or unavailable (comma-separated, in order)",
+      "args": {
+        "name": "model"
+      }
+    },
+    {
+      "name": "--file",
+      "description": "Files to download at startup",
+      "args": {
+        "name": "specs",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--fork-session",
+      "description": "When resuming, create a new session ID instead of reusing the original (use with --resume or --continue)"
+    },
+    {
+      "name": "--forward-subagent-text",
+      "description": "Forward subagent text and thinking blocks as assistant/user messages with parent_tool_use_id set (only works with --print and --output-format=stream-json)"
+    },
+    {
+      "name": "--from-pr",
+      "description": "Resume a session linked to a PR by number or URL, or pick from a list (optionally with a search term)",
+      "args": {
+        "name": "value",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Display help for command"
+    },
+    {
+      "name": "--ide",
+      "description": "Automatically connect to IDE on startup if exactly one valid IDE is available"
+    },
+    {
+      "name": "--include-hook-events",
+      "description": "Include all hook lifecycle events in the output stream (only works with --output-format=stream-json)"
+    },
+    {
+      "name": "--include-partial-messages",
+      "description": "Include partial message chunks as they arrive (only works with --print and --output-format=stream-json)"
+    },
+    {
+      "name": "--input-format",
+      "description": "Input format (only works with --print): \"text\" , or \"stream-json\" (realtime streaming input)",
+      "args": {
+        "name": "format",
+        "suggestions": [
+          "text",
+          "stream-json"
+        ]
+      }
+    },
+    {
+      "name": "--json-schema",
+      "description": "JSON Schema for structured output validation (only works with --print)",
+      "args": {
+        "name": "schema"
+      }
+    },
+    {
+      "name": "--max-budget-usd",
+      "description": "Maximum dollar amount to spend on API calls (only works with --print)",
+      "args": {
+        "name": "amount"
+      }
+    },
+    {
+      "name": "--mcp-config",
+      "description": "Load MCP servers from JSON files or strings (space-separated)",
+      "args": {
+        "name": "configs",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--model",
+      "description": "Model for the current session",
+      "args": {
+        "name": "model"
+      }
+    },
+    {
+      "name": [
+        "-n",
+        "--name"
+      ],
+      "description": "Set a display name for this session (shown in the prompt box, /resume picker, and terminal title)",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--no-chrome",
+      "description": "Turn off Claude in Chrome"
+    },
+    {
+      "name": "--no-session-persistence",
+      "description": "Don't save sessions to disk"
+    },
+    {
+      "name": "--output-format",
+      "description": "Output format (only works with --print): \"text\" , \"json\" (single result), or \"stream-json\" (realtime streaming)",
+      "args": {
+        "name": "format",
+        "suggestions": [
+          "text",
+          "json",
+          "stream-json"
+        ]
+      }
+    },
+    {
+      "name": "--permission-mode",
+      "description": "Permission mode to use for the session",
+      "args": {
+        "name": "mode",
+        "suggestions": [
+          "acceptEdits",
+          "auto",
+          "bypassPermissions",
+          "manual",
+          "dontAsk",
+          "plan"
+        ]
+      }
+    },
+    {
+      "name": "--permission-prompts",
+      "description": "Who answers permission prompts with --print: \"host\" (the SDK host or --permission-prompt-tool) or \"none\" (nobody: anything that would prompt is denied automatically",
+      "args": {
+        "name": "target",
+        "suggestions": [
+          "host",
+          "none"
+        ],
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--plugin-dir",
+      "description": "Load a plugin from a directory or .zip for this session only",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--plugin-url",
+      "description": "Fetch a plugin .zip from a URL for this session only (repeatable: --plugin-url A --plugin-url B)",
+      "args": {
+        "name": "url"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--print"
+      ],
+      "description": "Print response and exit (useful for pipes)"
+    },
+    {
+      "name": "--prompt-suggestions",
+      "description": "Turn on prompt suggestions",
+      "args": {
+        "name": "value",
+        "suggestions": [
+          "true",
+          "false",
+          "1",
+          "0",
+          "yes",
+          "no",
+          "on",
+          "off"
+        ],
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--remote-control",
+      "description": "Start an interactive session with Remote Control enabled (optionally named)",
+      "args": {
+        "name": "name",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--remote-control-session-name-prefix",
+      "description": "Prefix for auto-generated Remote Control session names",
+      "args": {
+        "name": "prefix"
+      }
+    },
+    {
+      "name": "--replay-user-messages",
+      "description": "Re-emit user messages from stdin back on stdout for acknowledgment (only works with --input-format=stream-json and --output-format=stream-json)"
+    },
+    {
+      "name": "--restricted",
+      "description": "Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply"
+    },
+    {
+      "name": [
+        "-r",
+        "--resume"
+      ],
+      "description": "Resume a conversation by session ID or name, or pick from a list (optionally with a search term)",
+      "args": {
+        "name": "value",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--safe-mode",
+      "description": "Start with all customizations (CLAUDE.md, skills, installed plugins, hooks, MCP servers, custom commands and agents, output styles, workflows, custom themes, keybindings, and more) disabled — useful for troubleshooting a broken configuration"
+    },
+    {
+      "name": "--session-id",
+      "description": "Use a specific session ID for the conversation (must be a valid UUID)",
+      "args": {
+        "name": "uuid"
+      }
+    },
+    {
+      "name": "--setting-sources",
+      "description": "Comma-separated list of setting sources to load (user, project, local)",
+      "args": {
+        "name": "sources"
+      }
+    },
+    {
+      "name": "--settings",
+      "description": "Settings file or JSON string to load more settings from",
+      "args": {
+        "name": "file-or-json"
+      }
+    },
+    {
+      "name": "--strict-mcp-config",
+      "description": "Only use built-in MCP servers and those from --mcp-config, ignoring all other MCP configurations"
+    },
+    {
+      "name": "--system-prompt",
+      "description": "System prompt to use for the session",
+      "args": {
+        "name": "prompt"
+      }
+    },
+    {
+      "name": "--system-prompt-snapshot",
+      "description": "Record the system prompt once per conversation and reuse it verbatim on every request and resume. on (the default, except under --bare outside cloud and background sessions): the prompt is rendered on the conversation's first request — a --system-prompt or --append-system-prompt included — sent, and recorded",
+      "args": {
+        "name": "on",
+        "suggestions": [
+          "on",
+          "off"
+        ]
+      }
+    },
+    {
+      "name": "--teleport",
+      "description": "Resume a teleport session, optionally specify session ID or link",
+      "args": {
+        "name": "session",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--tmux",
+      "description": "Create a tmux session for the worktree (requires --worktree)"
+    },
+    {
+      "name": "--tools",
+      "description": "Built-in tools to make available: \"\" for none, \"default\" for the default set, or tool names (e.g. \"Bash,Edit,Read\")",
+      "args": {
+        "name": "tools",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--verbose",
+      "description": "Override the verbose setting"
+    },
+    {
+      "name": [
+        "-v",
+        "--version"
+      ],
+      "description": "Output the version number"
+    },
+    {
+      "name": [
+        "-w",
+        "--worktree"
+      ],
+      "description": "Create a git worktree for this session (optionally named)",
+      "args": {
+        "name": "name",
+        "isOptional": true
+      }
+    }
+  ],
+  "args": [
+    {
+      "name": "prompt",
+      "description": "Your prompt"
+    }
+  ]
+}

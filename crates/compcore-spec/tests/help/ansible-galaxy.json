@@ -1,0 +1,34 @@
+{
+  "name": "ansible-galaxy",
+  "description": "Perform various Role and Collection related operations",
+  "subcommands": [
+    {
+      "name": "collection",
+      "description": "Manage an Ansible Galaxy collection"
+    },
+    {
+      "name": "role",
+      "description": "Manage an Ansible Galaxy role"
+    }
+  ],
+  "options": [
+    {
+      "name": "--version",
+      "description": "Show program's version number, config file location, configured module search path, module location, executable location and exit"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help message and exit"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Causes Ansible to print more debug messages"
+    }
+  ]
+}

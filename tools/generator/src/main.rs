@@ -13,7 +13,7 @@ use std::{
 };
 
 use compcore_spec::{
-    Args, Opt, Spec,
+    Arg, Args, Opt, Spec, Suggestion,
     help::{self, Hints},
     merge_child, pack,
     runner::{self, Limits},
@@ -235,7 +235,7 @@ fn generate(commands: &[&Command], out: &Path) -> Result<(), String> {
     for command in commands {
         if let Some(script) = &command.script {
             let path = out.join(format!("{}.json.gz", command.name));
-            match run_script(script, &path) {
+            match run_script(&command.name, script, &path) {
                 Ok(()) => println!("{}", path.display()),
                 Err(error) => {
                     eprintln!("{}: {error}", command.name);
@@ -247,6 +247,7 @@ fn generate(commands: &[&Command], out: &Path) -> Result<(), String> {
         match build(command) {
             Ok(spec) => {
                 let path = out.join(format!("{}.json", command.name));
+                report_losses(&command.name, old_spec(&path), &spec);
                 let json = serde_json_lenient::to_string_pretty(&spec)
                     .map_err(|error| format!("{}: {error}", command.name))?;
                 std::fs::write(&path, json + "\n")
@@ -270,8 +271,83 @@ fn generate(commands: &[&Command], out: &Path) -> Result<(), String> {
     }
 }
 
+/// the spec that is about to be replaced, if there is one
+fn old_spec(path: &Path) -> Option<Spec> {
+    let bytes = std::fs::read(path).ok()?;
+    if path.extension().is_some_and(|ext| ext == "gz") {
+        return pack::Packed::open(bytes.into()).ok()?.whole();
+    }
+    compcore_spec::parse(&String::from_utf8_lossy(&bytes)).ok()
+}
+
+/// prints what the new spec no longer has, the program dropped it or the parser broke
+fn report_losses(name: &str, old: Option<Spec>, new: &Spec) {
+    let lost = old.map(|old| losses(&old, new)).unwrap_or_default();
+    if !lost.is_empty() {
+        eprintln!("{name} lost {}:\n  {}", lost.len(), lost.join("\n  "));
+    }
+}
+
+fn losses(old: &Spec, new: &Spec) -> Vec<String> {
+    let (old, new) = (facts(old), facts(new));
+    let mut lost = Vec::new();
+    for (path, had) in &old {
+        match new.get(path) {
+            None => lost.push(format!("{path}: gone")),
+            Some(has) => lost.extend(had.difference(has).map(|what| format!("{path}: no {what}"))),
+        }
+    }
+    lost
+}
+
+/// what is known about every subcommand and option, by its path and each of its names
+fn facts(spec: &Spec) -> BTreeMap<String, BTreeSet<String>> {
+    fn about(description: &Option<String>, args: &[Arg]) -> BTreeSet<String> {
+        let mut facts = BTreeSet::new();
+        if description.is_some() {
+            facts.insert("description".to_string());
+        }
+        for arg in args {
+            facts.insert("argument".to_string());
+            facts.extend(
+                arg.template
+                    .all()
+                    .iter()
+                    .map(|one| format!("template {one}")),
+            );
+            for value in &arg.suggestions {
+                let names = match value {
+                    Suggestion::Plain(name) => std::slice::from_ref(name),
+                    Suggestion::Full { name, .. } => name.all(),
+                };
+                facts.extend(names.iter().map(|name| format!("value {name}")));
+            }
+        }
+        facts
+    }
+    fn walk(spec: &Spec, path: &str, out: &mut BTreeMap<String, BTreeSet<String>>) {
+        out.insert(path.to_string(), about(&spec.description, spec.args.all()));
+        for option in &spec.options {
+            for name in option.name.all() {
+                out.entry(format!("{path} {name}"))
+                    .or_default()
+                    .extend(about(&option.description, option.args.all()));
+            }
+        }
+        for sub in &spec.subcommands {
+            for name in sub.name.all() {
+                walk(sub, &format!("{path} {name}"), out);
+            }
+        }
+    }
+    let mut out = BTreeMap::new();
+    let name = spec.name.all().first().map_or("", String::as_str);
+    walk(spec, name, &mut out);
+    out
+}
+
 /// writes the spec `script` prints to `path`, packed
-fn run_script(script: &str, path: &Path) -> Result<(), String> {
+fn run_script(name: &str, script: &str, path: &Path) -> Result<(), String> {
     let output = std::process::Command::new("sh")
         .args(["-c", script])
         .stderr(std::process::Stdio::inherit())
@@ -287,6 +363,7 @@ fn run_script(script: &str, path: &Path) -> Result<(), String> {
     if whole.as_ref() != Some(&spec) {
         return Err("packing changed its spec".into());
     }
+    report_losses(name, old_spec(path), &spec);
     std::fs::write(path, packed).map_err(|error| format!("can't write {}: {error}", path.display()))
 }
 
@@ -641,5 +718,30 @@ mod tests {
         );
         assert_eq!(spec.options.len(), 2);
         assert_eq!(spec.options[1].name.all(), ["--cascade"]);
+    }
+
+    #[test]
+    fn losses_of_a_new_spec_are_found() {
+        let spec = |json: &str| -> Spec { serde_json_lenient::from_str(json).unwrap() };
+        let old = spec(
+            r#"{"name":"t","options":[{"name":["-a","--all"],"description":"a"}],
+                "subcommands":[{"name":"s","options":[
+                    {"name":"--when","args":{"suggestions":["now","later"],"template":"folders"}}]}]}"#,
+        );
+        let new = spec(
+            r#"{"name":"t","options":[{"name":"--all"},{"name":"--new"}],
+                "subcommands":[{"name":"s","options":[
+                    {"name":"--when","args":{"suggestions":["now"]}}]}]}"#,
+        );
+        assert_eq!(
+            losses(&old, &new),
+            [
+                "t --all: no description",
+                "t -a: gone",
+                "t s --when: no template folders",
+                "t s --when: no value later",
+            ]
+        );
+        assert!(losses(&old, &old).is_empty());
     }
 }

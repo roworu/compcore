@@ -1,0 +1,141 @@
+{
+  "name": "zypper-modifyrepo",
+  "description": "Modifyrepo (mr) <OPTIONS> <ALIAS|#|URI>",
+  "options": [
+    {
+      "name": [
+        "-n",
+        "--name"
+      ],
+      "description": "Set a descriptive name for the repository",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-e",
+        "--enable"
+      ],
+      "description": "Enable a disabled repository"
+    },
+    {
+      "name": [
+        "-d",
+        "--disable"
+      ],
+      "description": "Disable the repository (but don't remove it)"
+    },
+    {
+      "name": [
+        "-f",
+        "--refresh"
+      ],
+      "description": "Enable auto-refresh of the repository"
+    },
+    {
+      "name": [
+        "-F",
+        "--no-refresh"
+      ],
+      "description": "Disable auto-refresh of the repository"
+    },
+    {
+      "name": [
+        "-p",
+        "--priority"
+      ],
+      "description": "Set priority of the repository",
+      "args": {
+        "name": "priority"
+      }
+    },
+    {
+      "name": [
+        "-k",
+        "--keep-packages"
+      ],
+      "description": "Enable RPM files caching"
+    },
+    {
+      "name": [
+        "-K",
+        "--no-keep-packages"
+      ],
+      "description": "Disable RPM files caching"
+    },
+    {
+      "name": [
+        "-g",
+        "--gpgcheck"
+      ],
+      "description": "Enable GPG check for this repository"
+    },
+    {
+      "name": "--gpgcheck-strict",
+      "description": "Enable strict GPG check for this repository"
+    },
+    {
+      "name": "--gpgcheck-allow-unsigned",
+      "description": "Short hand for '--gpgcheck-allow-unsigned-repo"
+    },
+    {
+      "name": "--gpgcheck-allow-unsigned-repo",
+      "description": "Enable GPG check but allow the repository metadata to be unsigned"
+    },
+    {
+      "name": "--gpgcheck-allow-unsigned-package",
+      "description": "Enable GPG check but allow installing unsigned packages from this repository"
+    },
+    {
+      "name": [
+        "-G",
+        "--no-gpgcheck"
+      ],
+      "description": "Disable GPG check for this repository"
+    },
+    {
+      "name": "--default-gpgcheck",
+      "description": "Use the global GPG check setting defined in /etc/zypp/zypp.conf"
+    },
+    {
+      "name": [
+        "-a",
+        "--all"
+      ],
+      "description": "Apply changes to all repositories"
+    },
+    {
+      "name": [
+        "-l",
+        "--local"
+      ],
+      "description": "Apply changes to all local repositories"
+    },
+    {
+      "name": [
+        "-t",
+        "--remote"
+      ],
+      "description": "Apply changes to all remote repositories"
+    },
+    {
+      "name": [
+        "-m",
+        "--medium-type"
+      ],
+      "description": "Apply changes to repositories of specified type",
+      "args": {
+        "name": "type"
+      }
+    },
+    {
+      "name": "-r",
+      "description": "The same as -f"
+    },
+    {
+      "name": "-R",
+      "description": "The same as -F"
+    }
+  ]
+}

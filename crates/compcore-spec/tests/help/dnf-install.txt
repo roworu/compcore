@@ -1,0 +1,30 @@
+Usage:
+  dnf5 [GLOBAL OPTIONS] install [OPTIONS] [ARGUMENTS] 
+                                               
+Options:                                       
+  --allowerasing                               Allow removing of installed packages to resolve problems
+  --skip-broken                                Allow resolving of depsolve problems by skipping packages
+  --skip-unavailable                           Allow skipping unavailable packages
+  --allow-downgrade                            Allow downgrade of dependencies for resolve of requested operation
+  --no-allow-downgrade                         Disable downgrade of dependencies for resolve of requested operation
+  --from-repo=REPO_ID,...                      The following items can be selected only from the specified repositories. All enabled repositories will still be used to satisfy dependencies.
+  --from-vendor=VENDOR,...                     The following items can be selected only from the specified vendors. The vendor is ignored or vendor change policies (if allow_vendor_change=0) will still be used for items that satisfy dependencies.
+  --downloadonly                               Only download packages for a transaction
+  --offline                                    Store the transaction to be performed offline
+  --advisories=ADVISORY_NAME,...               Include content contained in advisories with specified name. List option.
+  --advisory-severities=ADVISORY_SEVERITY,...  Include content contained in advisories with specified severity. List option. Can be "critical", "important", "moderate", "low", "none".
+  --bzs=BUGZILLA_ID,...                        Include content contained in advisories that fix a Bugzilla ID, Eg. 123123. List option.
+  --cves=CVE_ID,...                            Include content contained in advisories that fix a CVE (Common Vulnerabilities and Exposures) ID, Eg. CVE-2201-0123. List option.
+  --security                                   Include content contained in security advisories.
+  --bugfix                                     Include content contained in bugfix advisories.
+  --enhancement                                Include content contained in enhancement advisories.
+  --newpackage                                 Include content contained in newpackage advisories.
+  --store=STORED_TRANSACTION_PATH              Store the current transaction in a directory at the specified path instead of running it.
+  --transient                                  Set up a transient overlay on /usr that will be discarded on reboot.
+  --advisory=ADVISORY_NAME,...                 Alias for '--advisories'
+  --bz=BUGZILLA_ID,...                         Alias for '--bzs'
+  --cve=CVE_ID,...                             Alias for '--cves'
+                                               
+Arguments:                                     
+  specs                                        List of <package-spec-NPFB>|@<group-spec>|@<environment-spec> to install
+

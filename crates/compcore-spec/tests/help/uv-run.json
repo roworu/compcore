@@ -1,0 +1,613 @@
+{
+  "name": "uv-run",
+  "description": "Run a command or script",
+  "options": [
+    {
+      "name": "--extra",
+      "description": "Include optional dependencies from the specified extra name",
+      "args": {
+        "name": "extra"
+      }
+    },
+    {
+      "name": "--all-extras",
+      "description": "Include all optional dependencies"
+    },
+    {
+      "name": "--no-extra",
+      "description": "Exclude the specified optional dependencies, if `--all-extras` is supplied",
+      "args": {
+        "name": "no_extra"
+      }
+    },
+    {
+      "name": "--no-dev",
+      "description": "Disable the development dependency group"
+    },
+    {
+      "name": "--only-dev",
+      "description": "Only include the development dependency group"
+    },
+    {
+      "name": "--group",
+      "description": "Include dependencies from the specified dependency group",
+      "args": {
+        "name": "group"
+      }
+    },
+    {
+      "name": "--no-group",
+      "description": "Disable the specified dependency group",
+      "args": {
+        "name": "no_group"
+      }
+    },
+    {
+      "name": "--no-default-groups",
+      "description": "Ignore the default dependency groups"
+    },
+    {
+      "name": "--only-group",
+      "description": "Only include dependencies from the specified dependency group",
+      "args": {
+        "name": "only_group"
+      }
+    },
+    {
+      "name": "--all-groups",
+      "description": "Include dependencies from all dependency groups"
+    },
+    {
+      "name": [
+        "-m",
+        "--module"
+      ],
+      "description": "Run a Python module"
+    },
+    {
+      "name": "--no-editable",
+      "description": "Install any editable dependencies, including the project and any workspace members, as non-editable"
+    },
+    {
+      "name": "--no-editable-package",
+      "description": "Install the specified editable packages as non-editable",
+      "args": {
+        "name": "no_editable_package"
+      }
+    },
+    {
+      "name": "--exact",
+      "description": "Perform an exact sync, removing extraneous packages"
+    },
+    {
+      "name": "--env-file",
+      "description": "Load environment variables from a `.env` file",
+      "args": {
+        "name": "env_file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--no-env-file",
+      "description": "Avoid reading environment variables from a `.env` file"
+    },
+    {
+      "name": [
+        "-w",
+        "--with"
+      ],
+      "description": "Run with the given packages installed",
+      "args": {
+        "name": "with"
+      }
+    },
+    {
+      "name": "--with-editable",
+      "description": "Run with the given packages installed in editable mode",
+      "args": {
+        "name": "with_editable"
+      }
+    },
+    {
+      "name": "--with-requirements",
+      "description": "Run with the packages listed in the given files",
+      "args": {
+        "name": "with_requirements"
+      }
+    },
+    {
+      "name": "--isolated",
+      "description": "Run the command in an isolated virtual environment"
+    },
+    {
+      "name": "--active",
+      "description": "Prefer the active virtual environment over the project's virtual environment"
+    },
+    {
+      "name": "--no-sync",
+      "description": "Avoid syncing the virtual environment"
+    },
+    {
+      "name": "--locked",
+      "description": "Assert that the `uv.lock` will remain unchanged"
+    },
+    {
+      "name": "--frozen",
+      "description": "Run without updating the `uv.lock` file"
+    },
+    {
+      "name": [
+        "-s",
+        "--script"
+      ],
+      "description": "Run the given path as a Python script"
+    },
+    {
+      "name": "--gui-script",
+      "description": "Run the given path as a Python GUI script"
+    },
+    {
+      "name": "--all-packages",
+      "description": "Run the command with all workspace members installed"
+    },
+    {
+      "name": "--package",
+      "description": "Run the command in a specific package in the workspace",
+      "args": {
+        "name": "package"
+      }
+    },
+    {
+      "name": "--no-project",
+      "description": "Avoid discovering the project or workspace"
+    },
+    {
+      "name": "--python-platform",
+      "description": "The platform for which requirements should be installed",
+      "args": {
+        "name": "python_platform",
+        "suggestions": [
+          "windows",
+          "linux",
+          "macos",
+          "x86_64-pc-windows-msvc",
+          "aarch64-pc-windows-msvc",
+          "i686-pc-windows-msvc",
+          "x86_64-unknown-linux-gnu",
+          "aarch64-apple-darwin",
+          "x86_64-apple-darwin",
+          "aarch64-unknown-linux-gnu",
+          "aarch64-unknown-linux-musl",
+          "x86_64-unknown-linux-musl",
+          "riscv64-unknown-linux",
+          "x86_64-manylinux2014",
+          "x86_64-manylinux_2_17",
+          "x86_64-manylinux_2_28",
+          "x86_64-manylinux_2_31",
+          "x86_64-manylinux_2_32",
+          "x86_64-manylinux_2_33",
+          "x86_64-manylinux_2_34",
+          "x86_64-manylinux_2_35",
+          "x86_64-manylinux_2_36",
+          "x86_64-manylinux_2_37",
+          "x86_64-manylinux_2_38",
+          "x86_64-manylinux_2_39",
+          "x86_64-manylinux_2_40",
+          "aarch64-manylinux2014",
+          "aarch64-manylinux_2_17",
+          "aarch64-manylinux_2_28",
+          "aarch64-manylinux_2_31",
+          "aarch64-manylinux_2_32",
+          "aarch64-manylinux_2_33",
+          "aarch64-manylinux_2_34",
+          "aarch64-manylinux_2_35",
+          "aarch64-manylinux_2_36",
+          "aarch64-manylinux_2_37",
+          "aarch64-manylinux_2_38",
+          "aarch64-manylinux_2_39",
+          "aarch64-manylinux_2_40",
+          "aarch64-linux-android",
+          "x86_64-linux-android",
+          "wasm32-pyodide2024",
+          "wasm32-pyodide2025",
+          "wasm32-pyemscripten_2026_0",
+          "arm64-apple-ios",
+          "arm64-apple-ios-simulator",
+          "x86_64-apple-ios-simulator"
+        ]
+      }
+    },
+    {
+      "name": "--index",
+      "description": "The indexes to use when resolving dependencies, in addition to the default index",
+      "args": {
+        "name": "index"
+      }
+    },
+    {
+      "name": "--default-index",
+      "description": "The default package index (by default: <https://pypi.org/simple>)",
+      "args": {
+        "name": "default_index"
+      }
+    },
+    {
+      "name": [
+        "-i",
+        "--index-url"
+      ],
+      "description": "Deprecated: use `--default-index` instead) The URL of the Python package index (by default: <https://pypi.org/simple>",
+      "args": {
+        "name": "index_url"
+      }
+    },
+    {
+      "name": "--extra-index-url",
+      "description": "(Deprecated: use `--index` instead) Extra URLs of package indexes to use, in addition to `--index-url`",
+      "args": {
+        "name": "extra_index_url"
+      }
+    },
+    {
+      "name": [
+        "-f",
+        "--find-links"
+      ],
+      "description": "Locations to search for candidate distributions, in addition to those found in the registry indexes",
+      "args": {
+        "name": "find_links"
+      }
+    },
+    {
+      "name": "--no-index",
+      "description": "Ignore the registry index (e.g., PyPI), instead relying on direct URL dependencies and those provided via `--find-links`"
+    },
+    {
+      "name": "--index-strategy",
+      "description": "The strategy to use when resolving against multiple index URLs",
+      "args": {
+        "name": "index_strategy",
+        "suggestions": [
+          "first-index",
+          "unsafe-first-match",
+          "unsafe-best-match"
+        ]
+      }
+    },
+    {
+      "name": "--keyring-provider",
+      "description": "Attempt to use `keyring` for authentication for index URLs",
+      "args": {
+        "name": "keyring_provider",
+        "suggestions": [
+          "disabled",
+          "subprocess"
+        ]
+      }
+    },
+    {
+      "name": [
+        "-U",
+        "--upgrade"
+      ],
+      "description": "Allow package upgrades, ignoring pinned versions in any existing output file"
+    },
+    {
+      "name": [
+        "-P",
+        "--upgrade-package"
+      ],
+      "description": "Allow upgrades for a specific package, ignoring pinned versions in any existing output file",
+      "args": {
+        "name": "upgrade_package"
+      }
+    },
+    {
+      "name": "--upgrade-group",
+      "description": "Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file",
+      "args": {
+        "name": "upgrade_group"
+      }
+    },
+    {
+      "name": "--resolution",
+      "description": "The strategy to use when selecting between the different compatible versions for a given package requirement",
+      "args": {
+        "name": "resolution",
+        "suggestions": [
+          "highest",
+          "lowest",
+          "lowest-direct"
+        ]
+      }
+    },
+    {
+      "name": "--prerelease",
+      "description": "The strategy to use when considering pre-release versions",
+      "args": {
+        "name": "prerelease",
+        "suggestions": [
+          "disallow",
+          "allow",
+          "if-necessary",
+          "explicit",
+          "if-necessary-or-explicit"
+        ]
+      }
+    },
+    {
+      "name": "--prerelease-package",
+      "description": "The strategy to use when considering pre-release versions for a specific package",
+      "args": {
+        "name": "prerelease_package"
+      }
+    },
+    {
+      "name": "--fork-strategy",
+      "description": "The strategy to use when selecting multiple versions of a given package across Python versions and platforms",
+      "args": {
+        "name": "fork_strategy",
+        "suggestions": [
+          "fewest",
+          "requires-python"
+        ]
+      }
+    },
+    {
+      "name": "--exclude-newer",
+      "description": "Limit candidate packages to those that were uploaded prior to the given date",
+      "args": {
+        "name": "exclude_newer"
+      }
+    },
+    {
+      "name": "--exclude-newer-package",
+      "description": "Limit candidate packages for specific packages to those that were uploaded prior to the given date",
+      "args": {
+        "name": "exclude_newer_package"
+      }
+    },
+    {
+      "name": "--no-sources",
+      "description": "Ignore the `tool.uv.sources` table when resolving dependencies"
+    },
+    {
+      "name": "--no-sources-package",
+      "description": "Don't use sources from the `tool.uv.sources` table for the specified packages",
+      "args": {
+        "name": "no_sources_package"
+      }
+    },
+    {
+      "name": "--reinstall",
+      "description": "Reinstall all packages, regardless of whether they're already installed"
+    },
+    {
+      "name": "--reinstall-package",
+      "description": "Reinstall a specific package, regardless of whether it's already installed",
+      "args": {
+        "name": "reinstall_package"
+      }
+    },
+    {
+      "name": "--link-mode",
+      "description": "The method to use when installing packages from the global cache",
+      "args": {
+        "name": "link_mode",
+        "suggestions": [
+          "clone",
+          "copy",
+          "hardlink",
+          "symlink"
+        ]
+      }
+    },
+    {
+      "name": "--compile-bytecode",
+      "description": "Compile Python files to bytecode after installation"
+    },
+    {
+      "name": [
+        "-C",
+        "--config-setting"
+      ],
+      "description": "Settings to pass to the PEP 517 build backend, specified as `KEY=VALUE` pairs",
+      "args": {
+        "name": "config_setting"
+      }
+    },
+    {
+      "name": "--config-settings-package",
+      "description": "Settings to pass to the PEP 517 build backend for a specific package, specified as `PACKAGE:KEY=VALUE` pairs",
+      "args": {
+        "name": "config_settings_package"
+      }
+    },
+    {
+      "name": "--no-build-isolation",
+      "description": "Disable isolation when building source distributions"
+    },
+    {
+      "name": "--no-build-isolation-package",
+      "description": "Disable isolation when building source distributions for a specific package",
+      "args": {
+        "name": "no_build_isolation_package"
+      }
+    },
+    {
+      "name": "--no-build",
+      "description": "Don't build source distributions"
+    },
+    {
+      "name": "--no-build-package",
+      "description": "Don't build source distributions for a specific package",
+      "args": {
+        "name": "no_build_package"
+      }
+    },
+    {
+      "name": "--no-binary",
+      "description": "Don't install pre-built wheels"
+    },
+    {
+      "name": "--no-binary-package",
+      "description": "Don't install pre-built wheels for a specific package",
+      "args": {
+        "name": "no_binary_package"
+      }
+    },
+    {
+      "name": "--require-build-hashes",
+      "description": "Require hashes for all build dependencies"
+    },
+    {
+      "name": "--no-require-build-hashes",
+      "description": "Do not require hashes for every build dependency"
+    },
+    {
+      "name": [
+        "-n",
+        "--no-cache"
+      ],
+      "description": "Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation"
+    },
+    {
+      "name": "--cache-dir",
+      "description": "Path to the cache directory",
+      "args": {
+        "name": "cache_dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--refresh",
+      "description": "Refresh all cached data"
+    },
+    {
+      "name": "--refresh-package",
+      "description": "Refresh cached data for a specific package",
+      "args": {
+        "name": "refresh_package"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--python"
+      ],
+      "description": "The Python interpreter to use for the run environment",
+      "args": {
+        "name": "python"
+      }
+    },
+    {
+      "name": "--managed-python",
+      "description": "Require use of uv-managed Python versions"
+    },
+    {
+      "name": "--no-managed-python",
+      "description": "Disable use of uv-managed Python versions"
+    },
+    {
+      "name": "--no-python-downloads",
+      "description": "Disable automatic downloads of Python"
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Use quiet output",
+      "isRepeatable": true
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Use verbose output",
+      "isRepeatable": true
+    },
+    {
+      "name": "--color",
+      "description": "Control the use of color in output",
+      "args": {
+        "name": "color_choice",
+        "suggestions": [
+          "auto",
+          "always",
+          "never"
+        ]
+      }
+    },
+    {
+      "name": "--system-certs",
+      "description": "Load TLS certificates from the system store"
+    },
+    {
+      "name": "--tls-ca-store",
+      "description": "Choose CA stores for TLS",
+      "args": {
+        "name": "store",
+        "suggestions": [
+          "system",
+          "bundled"
+        ]
+      }
+    },
+    {
+      "name": "--offline",
+      "description": "Disable network access"
+    },
+    {
+      "name": "--allow-insecure-host",
+      "description": "Allow insecure connections to a host",
+      "args": {
+        "name": "allow_insecure_host"
+      }
+    },
+    {
+      "name": "--no-progress",
+      "description": "Hide all progress outputs"
+    },
+    {
+      "name": "--directory",
+      "description": "Change to the given directory prior to running the command",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--project",
+      "description": "Discover a project in the given directory",
+      "args": {
+        "name": "project"
+      }
+    },
+    {
+      "name": "--config-file",
+      "description": "The path to a `uv.toml` file to use for configuration",
+      "args": {
+        "name": "config_file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--no-config",
+      "description": "Avoid discovering configuration files (`pyproject.toml`, `uv.toml`)"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Display the concise help for this command"
+    }
+  ],
+  "args": [
+    {
+      "name": "run"
+    }
+  ]
+}

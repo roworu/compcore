@@ -1,0 +1,87 @@
+{
+  "name": "gh-pr",
+  "description": "Work with GitHub pull requests",
+  "subcommands": [
+    {
+      "name": "create",
+      "description": "Create a pull request"
+    },
+    {
+      "name": "list",
+      "description": "List pull requests in a repository"
+    },
+    {
+      "name": "status",
+      "description": "Show status of relevant pull requests"
+    },
+    {
+      "name": "checkout",
+      "description": "Check out a pull request in git"
+    },
+    {
+      "name": "checks",
+      "description": "Show CI status for a single pull request"
+    },
+    {
+      "name": "close",
+      "description": "Close a pull request"
+    },
+    {
+      "name": "comment",
+      "description": "Add a comment to a pull request"
+    },
+    {
+      "name": "diff",
+      "description": "View changes in a pull request"
+    },
+    {
+      "name": "edit",
+      "description": "Edit a pull request"
+    },
+    {
+      "name": "lock",
+      "description": "Lock pull request conversation"
+    },
+    {
+      "name": "merge",
+      "description": "Merge a pull request"
+    },
+    {
+      "name": "ready",
+      "description": "Mark a pull request as ready for review"
+    },
+    {
+      "name": "reopen",
+      "description": "Reopen a pull request"
+    },
+    {
+      "name": "review",
+      "description": "Add a review to a pull request"
+    },
+    {
+      "name": "unlock",
+      "description": "Unlock pull request conversation"
+    },
+    {
+      "name": "view",
+      "description": "View a pull request"
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-R",
+        "--repo"
+      ],
+      "description": "Select another repository using the [HOST/]OWNER/REPO format",
+      "args": {
+        "name": "host",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help",
+      "description": "Show help for command"
+    }
+  ]
+}

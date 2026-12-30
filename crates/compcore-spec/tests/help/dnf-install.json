@@ -1,0 +1,129 @@
+{
+  "name": "dnf-install",
+  "options": [
+    {
+      "name": "--allowerasing",
+      "description": "Allow removing of installed packages to resolve problems"
+    },
+    {
+      "name": "--skip-broken",
+      "description": "Allow resolving of depsolve problems by skipping packages"
+    },
+    {
+      "name": "--skip-unavailable",
+      "description": "Allow skipping unavailable packages"
+    },
+    {
+      "name": "--allow-downgrade",
+      "description": "Allow downgrade of dependencies for resolve of requested operation"
+    },
+    {
+      "name": "--no-allow-downgrade",
+      "description": "Disable downgrade of dependencies for resolve of requested operation"
+    },
+    {
+      "name": "--from-repo",
+      "description": "The following items can be selected only from the specified repositories",
+      "args": {
+        "name": "repo_id"
+      }
+    },
+    {
+      "name": "--from-vendor",
+      "description": "The following items can be selected only from the specified vendors",
+      "args": {
+        "name": "vendor"
+      }
+    },
+    {
+      "name": "--downloadonly",
+      "description": "Only download packages for a transaction"
+    },
+    {
+      "name": "--offline",
+      "description": "Store the transaction to be performed offline"
+    },
+    {
+      "name": "--advisories",
+      "description": "Include content contained in advisories with specified name",
+      "args": {
+        "name": "advisory_name"
+      }
+    },
+    {
+      "name": "--advisory-severities",
+      "description": "Include content contained in advisories with specified severity",
+      "args": {
+        "name": "advisory_severity"
+      }
+    },
+    {
+      "name": "--bzs",
+      "description": "Include content contained in advisories that fix a Bugzilla ID, Eg. 123123",
+      "args": {
+        "name": "bugzilla_id"
+      }
+    },
+    {
+      "name": "--cves",
+      "description": "Include content contained in advisories that fix a CVE (Common Vulnerabilities and Exposures) ID, Eg",
+      "args": {
+        "name": "cve_id"
+      }
+    },
+    {
+      "name": "--security",
+      "description": "Include content contained in security advisories"
+    },
+    {
+      "name": "--bugfix",
+      "description": "Include content contained in bugfix advisories"
+    },
+    {
+      "name": "--enhancement",
+      "description": "Include content contained in enhancement advisories"
+    },
+    {
+      "name": "--newpackage",
+      "description": "Include content contained in newpackage advisories"
+    },
+    {
+      "name": "--store",
+      "description": "Store the current transaction in a directory at the specified path instead of running it",
+      "args": {
+        "name": "stored_transaction_path"
+      }
+    },
+    {
+      "name": "--transient",
+      "description": "Set up a transient overlay on /usr that will be discarded on reboot"
+    },
+    {
+      "name": "--advisory",
+      "description": "Alias for '--advisories'",
+      "args": {
+        "name": "advisory_name"
+      }
+    },
+    {
+      "name": "--bz",
+      "description": "Alias for '--bzs'",
+      "args": {
+        "name": "bugzilla_id"
+      }
+    },
+    {
+      "name": "--cve",
+      "description": "Alias for '--cves'",
+      "args": {
+        "name": "cve_id"
+      }
+    }
+  ],
+  "args": [
+    {
+      "name": "specs",
+      "description": "List of <package-spec-NPFB>|@<group-spec>|@<environment-spec> to install"
+    }
+  ]
+}

@@ -1467,4 +1467,39 @@ options:
         assert_eq!(spec.options.len(), 1);
         assert_eq!(spec.options[0].name, names(&["-l", "--local"]));
     }
+
+    // made-up help is tidier than what programs print, so theirs is kept in tests/help with the
+    // spec it gives. UPDATE_HELP=1 writes the specs again, review their diff
+    #[test]
+    fn real_help_is_read_as_before() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/help");
+        let update = std::env::var_os("UPDATE_HELP").is_some();
+        let mut changed = Vec::new();
+        let mut count = 0;
+        for entry in std::fs::read_dir(&dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.extension().is_none_or(|ext| ext != "txt") {
+                continue;
+            }
+            count += 1;
+            let name = path.file_stem().unwrap().to_str().unwrap();
+            let spec = parse_help(name, &std::fs::read_to_string(&path).unwrap());
+            let json = serde_json_lenient::to_string_pretty(&spec).unwrap() + "\n";
+            let expected = path.with_extension("json");
+            if update {
+                std::fs::write(&expected, json).unwrap();
+                continue;
+            }
+            let before = std::fs::read_to_string(&expected).unwrap_or_default();
+            if json != before {
+                let line = json.lines().zip(before.lines()).position(|(a, b)| a != b);
+                changed.push(format!("{name}.json, line {}", line.unwrap_or(0) + 1));
+            }
+        }
+        assert!(count > 0);
+        assert!(
+            changed.is_empty(),
+            "read differently: {changed:#?}\nif that is right, run with UPDATE_HELP=1"
+        );
+    }
 }
