@@ -20,6 +20,8 @@ use super::sources;
 pub struct Value {
     pub name: String,
     pub description: Option<String>,
+    /// values of a lower group are listed first
+    pub group: usize,
 }
 
 impl Value {
@@ -27,6 +29,7 @@ impl Value {
         Value {
             name: name.into(),
             description: description.map(str::to_string),
+            group: 0,
         }
     }
 }
@@ -395,7 +398,15 @@ fn make_targets(cwd: &Path) -> Vec<Value> {
         return Vec::new();
     };
     let mut targets: Vec<Value> = Vec::new();
+    // the `##@ Title` above the targets, as makefiles with a help target write it
+    let mut section = "";
+    let mut group = 0;
     for line in text.lines() {
+        if let Some(title) = line.strip_prefix("##@") {
+            section = title.trim();
+            group += 1;
+            continue;
+        }
         // recipes are indented by a tab
         if line.starts_with('\t') {
             continue;
@@ -412,11 +423,19 @@ fn make_targets(cwd: &Path) -> Vec<Value> {
             .strip_prefix('#')
             .map(str::trim)
             .filter(|text| !text.is_empty());
+        let description = match (section, description) {
+            ("", description) => description.map(str::to_string),
+            (section, None) => Some(section.to_string()),
+            (section, Some(text)) => Some(format!("{section}: {text}")),
+        };
         for name in names.split_whitespace() {
             // `.PHONY` and friends are special targets, `%.o` a pattern
             let special = name.starts_with('.') || name.contains(['%', '$', '(', ')']);
             if !special && !targets.iter().any(|target| target.name == name) {
-                targets.push(Value::new(name, description));
+                targets.push(Value {
+                    group,
+                    ..Value::new(name, description.as_deref())
+                });
             }
         }
     }
@@ -724,6 +743,31 @@ mod tests {
             values("npm:scripts", &dir.join("app"), "", None)
                 .unwrap()
                 .is_empty()
+        );
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn make_targets_keep_their_section() {
+        let dir = temp("make-sections");
+        std::fs::write(
+            dir.join("Makefile"),
+            "help: ## show help\n##@ Deploy\nup: ## start it\ndown:\n##@ Build\nall:\n",
+        )
+        .unwrap();
+        let targets = values("make:targets", &dir, "", None).unwrap();
+        let found: Vec<_> = targets
+            .iter()
+            .map(|t| (t.name.as_str(), t.description.as_deref().unwrap(), t.group))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("help", "show help", 0),
+                ("up", "Deploy: start it", 1),
+                ("down", "Deploy", 1),
+                ("all", "Build", 2)
+            ]
         );
         std::fs::remove_dir_all(&dir).ok();
     }

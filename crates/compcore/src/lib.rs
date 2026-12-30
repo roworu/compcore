@@ -70,6 +70,8 @@ pub struct Candidate {
     /// how much it was used here, see `Session::usage`
     usage: f64,
     priority: u8,
+    /// order of the section it belongs to, like in a makefile
+    group: usize,
 }
 
 /// a command line and where it is typed
@@ -178,8 +180,11 @@ fn completions(found: Found, context: &LineContext, chars: &[char], cursor: usiz
             .cmp(&b.score)
             .then_with(|| b.usage.total_cmp(&a.usage))
             .then_with(|| {
-                (std::cmp::Reverse(a.priority), a.kind)
-                    .cmp(&(std::cmp::Reverse(b.priority), b.kind))
+                (std::cmp::Reverse(a.priority), a.kind, a.group).cmp(&(
+                    std::cmp::Reverse(b.priority),
+                    b.kind,
+                    b.group,
+                ))
             })
             .then_with(|| label_order(&a.label, &b.label))
     });
@@ -366,6 +371,7 @@ impl Found<'_> {
             score,
             usage: 0.0,
             priority: priority.unwrap_or(DEFAULT_PRIORITY).min(100),
+            group: 0,
         });
         self.candidates.last_mut()
     }
@@ -571,7 +577,10 @@ fn add_arg(found: &mut Found, arg: &Arg, context: &LineContext, request: &Reques
             };
             let names = std::slice::from_ref(&value.name);
             let kind = Kind::Suggestion;
-            found.add(names, insert, value.description.as_ref(), kind, None, false);
+            let added = found.add(names, insert, value.description.as_ref(), kind, None, false);
+            if let Some(candidate) = added {
+                candidate.group = value.group;
+            }
         }
     }
 }
@@ -1234,6 +1243,21 @@ mod tests {
         assert!(labels(&complete_in(&dir, "git zco to")).contains(&"topic"));
         // aliases are subcommands, not arguments
         assert!(!labels(&complete_in(&dir, "git checkout zc")).contains(&"zco"));
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn make_targets_are_grouped_by_section() {
+        let dir = fixture("make-groups");
+        std::fs::write(
+            dir.join("Makefile"),
+            "##@ Run\nup:\ndown:\n##@ Build\nall:\n",
+        )
+        .unwrap();
+        assert_eq!(
+            labels(&complete_in(&dir, "make "))[..3],
+            ["down", "up", "all"]
+        );
         std::fs::remove_dir_all(&dir).ok();
     }
 }

@@ -200,7 +200,8 @@ flatpak) completes the names in that manager's local cache, read once per proces
 `git:` templates complete branches, tags, remotes, remote branches (`refs` has all three) and
 stashes of the repository around the cwd, read from its `.git` files (loose refs,
 packed-refs, config, the stash log), worktrees included. `make:targets` reads the makefile in
-the cwd; a `## text` after a rule becomes its description. `npm:scripts` lists the
+the cwd; a `## text` after a rule becomes its description, and targets below a
+`##@ Title` are listed together with the title before it. `npm:scripts` lists the
 scripts of the nearest `package.json`, with the command each one runs. `docker:` and `podman:`
 templates run the program's own listing, kept for five seconds.
 
