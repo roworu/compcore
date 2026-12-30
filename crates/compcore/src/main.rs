@@ -17,7 +17,8 @@ const USAGE: &str = "usage: compcore serve|complete [options] [LINE]
   serve        answer requests on stdin, see the serve module docs for the protocol
   complete     print the candidates for LINE, completed at its end, one per line
   --specs DIR  <command>.json specs that go over the bundled ones
-  --no-probe   never run `<command> --help` for commands without a spec";
+  --no-probe   never run `<command> --help` or man for commands without a spec, nor ssh
+               for remote paths";
 
 fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);

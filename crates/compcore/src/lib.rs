@@ -1,12 +1,14 @@
 //! shell completion: what could go at the cursor of a command line, from specs of known
 //! commands, programs in PATH and files on disk. a command with no spec is asked for its own
-//! help or man page once, see `probe`, and docker or podman list their objects, see `dynamic`; nothing
-//! else is run, and the engine knows nothing about the ui
+//! help or man page once, see `probe`, docker or podman list their objects, see `dynamic`, and
+//! ssh lists remote folders, see `remote`; nothing else is run, and the engine knows nothing
+//! about the ui
 
 mod dynamic;
 mod packages;
 mod parse;
 mod probe;
+mod remote;
 pub mod serve;
 mod session;
 mod sources;
@@ -84,7 +86,8 @@ pub struct Request {
     /// PATH of the shell
     pub path_var: String,
     pub home: Option<PathBuf>,
-    /// run `cmd --help` for commands no spec knows, see `probe`
+    /// run `cmd --help` or `man cmd` for commands no spec knows, see `probe`, and let ssh list
+    /// the folders of `host:path` arguments, see `remote`
     pub probe_help: bool,
 }
 
@@ -517,6 +520,36 @@ fn add_paths(found: &mut Found, context: &LineContext, request: &Request, files:
     found.candidates.append(&mut paths.candidates);
 }
 
+/// files on the host of a typed `host:path`
+fn add_remote_paths(
+    found: &mut Found,
+    target: &remote::Target,
+    context: &LineContext,
+    request: &Request,
+) {
+    let mut paths = Found {
+        query: target.name,
+        candidates: Vec::new(),
+    };
+    for name in remote::entries(target, &request.path_var).iter() {
+        if name.starts_with('.') && !target.name.starts_with('.') {
+            continue;
+        }
+        let path = format!("{}:{}{name}", target.host, target.folder);
+        // a folder stays open, like a local one
+        let (kind, insert) = match name.ends_with('/') {
+            true => (Kind::Folder, sources::escape(&path, context.quote, false)),
+            false => (
+                Kind::File,
+                format!("{} ", sources::escape(&path, context.quote, true)),
+            ),
+        };
+        let names = std::slice::from_ref(name);
+        paths.add(names, |_| insert, None, kind, None, false);
+    }
+    found.candidates.append(&mut paths.candidates);
+}
+
 /// names of the packages in the manager's local cache, for arguments that take one
 fn add_packages(
     found: &mut Found,
@@ -562,6 +595,12 @@ fn add_arg(found: &mut Found, arg: &Arg, context: &LineContext, request: &Reques
         .and_then(packages::Manager::from_template)
     {
         add_packages(found, manager, context, request);
+    }
+    if request.probe_help
+        && arg.template.all().iter().any(|one| one == "ssh:remotes")
+        && let Some(target) = remote::target(&context.prefix)
+    {
+        add_remote_paths(found, &target, context, request);
     }
     // git refs, make targets, docker objects, hosts, units, processes and accounts, known
     // only from the project or system
@@ -1258,6 +1297,34 @@ mod tests {
             labels(&complete_in(&dir, "make "))[..3],
             ["down", "up", "all"]
         );
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn remote_paths_complete_for_scp() {
+        let dir = fixture("remote-paths");
+        write_program(
+            &dir.join("bin/ssh"),
+            "#!/bin/sh\nprintf 'src/\\nmy notes\\n.hidden\\n'\n",
+        );
+        let at = |line: &str, probe_help: bool| {
+            let request = Request {
+                buffer: line.into(),
+                cursor: line.len(),
+                cwd: dir.clone(),
+                path_var: dir.join("bin").to_string_lossy().into_owned(),
+                home: None,
+                probe_help,
+            };
+            complete(&request, &Specs::load(None, None))
+        };
+        // without permission to run programs ssh isn't
+        assert!(at("scp scp-test:", false).candidates.is_empty());
+        let found = at("scp scp-test:", true);
+        assert_eq!(labels(&found), ["src/", "my notes"]);
+        assert_eq!(inserts(&found), ["scp-test:src/", r"scp-test:my\ notes "]);
+        assert_eq!(labels(&at("rsync -a x scp-test:.h", true)), [".hidden"]);
         std::fs::remove_dir_all(&dir).ok();
     }
 }

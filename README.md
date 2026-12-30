@@ -24,7 +24,7 @@ install -Dm755 target/podman/x86_64-unknown-linux-musl/release/compcore ~/.local
 ```sh
 compcore complete 'git ch'          # candidates of a line, one per line
 compcore serve [--specs DIR]        # answer frontends on stdin/stdout
-               [--no-probe]         # never run `<command> --help`
+               [--no-probe]         # never run `<command> --help`, man or ssh
 compcore --version                  # or --help
 ```
 

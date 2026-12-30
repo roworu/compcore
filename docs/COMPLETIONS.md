@@ -212,7 +212,8 @@ shell command.
 
 `ssh:hosts` completes the `Host` names of `~/.ssh/config` and `/etc/ssh/ssh_config` (with
 their `Include`s) and the unhashed names of `~/.ssh/known_hosts`; `ssh:remotes` gives the same
-as `host:`, left open for the remote path of scp and rsync. `systemd:units` lists the unit
+as `host:`, left open for the remote path of scp and rsync. once a host is typed, ssh lists its
+folder, see safety. `systemd:units` lists the unit
 files of the system and user unit folders. `processes:pids` and `processes:names` read
 `/proc`, without kernel threads. `accounts:users` and `accounts:groups` read `/etc/passwd` and
 `/etc/group`.
@@ -247,12 +248,18 @@ from `<docker|podman> image ls`, `ps --all`, `volume ls`, `network ls` and `pod 
 `--format`: they list, change nothing, and are bounded like a probe (one second, 1 MiB).
 commands come from listing PATH, files from listing folders, the rest from the specs.
 
+the files of a typed `host:path` come from `ssh <host> ls`, the only thing that uses the network.
+it runs in batch mode, so it only works where login asks nothing, accepts no new host key,
+forwards nothing and has two seconds. a listing is kept for 30 seconds, and a host that failed
+is left alone for five minutes. like any ssh to that host it follows the user's ssh config.
+`Request::probe_help` false and `compcore --no-probe` turn it off.
+
 runtime probing is the one place the engine starts a program to find completions: the command the
 user is already typing, with stdin closed, a fixed `C` locale, pagers disabled, a one second
 deadline and a 256 KiB output cap. it is on by default because it is the only way a random
 cli gets useful completions; `Request::probe_help` false and `compcore --no-probe` turn it
 off. when that help is unusable, `man` prints the command's page. it is still an implicit
-execution path for a program on PATH, so providers beyond the listings above remain
+execution path for a program on PATH, so providers beyond the ones above remain
 unsupported.
 
 ### frontends
