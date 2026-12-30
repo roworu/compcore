@@ -8,11 +8,13 @@ mod packages;
 mod parse;
 mod probe;
 pub mod serve;
+mod session;
 mod sources;
 pub mod spec;
 
 use std::path::{Path, PathBuf};
 
+pub use session::Session;
 pub use spec::Specs;
 
 use parse::LineContext;
@@ -95,9 +97,15 @@ pub struct Completions {
 
 /// candidates for the word the cursor is at the end of
 pub fn complete(request: &Request, specs: &Specs) -> Completions {
+    complete_with(request, &Session::default(), specs)
+}
+
+/// the same, with what the frontend told about its shell
+pub fn complete_with(request: &Request, session: &Session, specs: &Specs) -> Completions {
     let chars: Vec<char> = request.buffer.chars().collect();
     let cursor = request.cursor.min(chars.len());
-    let context = parse::parse(&chars[..cursor]);
+    let mut context = parse::parse(&chars[..cursor]);
+    context.words = session.expand(context.words);
     let mut found = Found {
         query: &context.prefix,
         candidates: Vec::new(),
@@ -140,7 +148,7 @@ pub fn complete(request: &Request, specs: &Specs) -> Completions {
         {
             add_paths(&mut found, &context, request, true)
         }
-        Some([]) => add_commands(&mut found, &context, request, specs),
+        Some([]) => add_commands(&mut found, &context, request, session, specs),
     }
     let mut candidates = found.candidates;
     candidates.sort_by(|a, b| {
@@ -200,22 +208,26 @@ fn wrapper_values(wrapper: &str) -> &'static [&'static str] {
     }
 }
 
+/// a variable set for the command after it, like `LANG=C`
+fn is_assignment(word: &str) -> bool {
+    word.split_once('=').is_some_and(|(name, _)| {
+        !name.is_empty() && name.chars().all(|c| c == '_' || c.is_ascii_alphanumeric())
+    })
+}
+
 /// the words from the command on, past variable assignments and wrappers like sudo with
 /// their options. none when the typed word is the value of such an option
 fn command_words(words: &[String]) -> Option<&[String]> {
     let mut ix = 0;
     let mut wrapper = None;
     while let Some(word) = words.get(ix) {
-        let assignment = word.split_once('=').is_some_and(|(name, _)| {
-            !name.is_empty() && name.chars().all(|c| c == '_' || c.is_ascii_alphanumeric())
-        });
         if WRAPPERS.contains(&word.as_str()) {
             wrapper = Some(word.as_str());
         } else if let Some(wrapper) = wrapper.filter(|_| word.starts_with('-')) {
             if wrapper_values(wrapper).contains(&word.as_str()) {
                 ix += 1;
             }
-        } else if !assignment {
+        } else if !is_assignment(word) {
             break;
         }
         ix += 1;
@@ -278,7 +290,25 @@ impl Found<'_> {
     }
 }
 
-fn add_commands(found: &mut Found, context: &LineContext, request: &Request, specs: &Specs) {
+fn add_commands(
+    found: &mut Found,
+    context: &LineContext,
+    request: &Request,
+    session: &Session,
+    specs: &Specs,
+) {
+    // before the programs: an alias hides the one it is named like
+    for (name, value) in session.aliases() {
+        let insert = |name: &str| format!("{} ", sources::escape(name, context.quote, true));
+        found.add(
+            std::slice::from_ref(name),
+            insert,
+            Some(value),
+            Kind::Command,
+            None,
+            false,
+        );
+    }
     for name in sources::programs(&request.path_var).iter() {
         // a spec is only parsed for its description once its command matches
         if score(name, found.query).is_none() {
@@ -931,5 +961,32 @@ mod tests {
         );
         assert_eq!(labels(&complete_in(&dir, "tool --nope run ")), ["first"]);
         std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn aliases_complete_like_what_they_stand_for() {
+        let dir = fixture("alias");
+        let mut specs = Specs::load(None, None);
+        specs.insert("tool", TOOL);
+        let mut session = Session::default();
+        session.set_aliases([("tr".to_string(), "tool run".to_string())]);
+        let at = |line: &str| {
+            let request = Request {
+                buffer: line.into(),
+                cursor: line.len(),
+                cwd: dir.clone(),
+                path_var: dir.join("bin").to_string_lossy().into_owned(),
+                home: None,
+                probe_help: false,
+            };
+            complete_with(&request, &session, &specs)
+        };
+        let found = at("tr fi");
+        assert_eq!(labels(&found), ["first"]);
+        // the range is in the typed line, not in the expanded one
+        assert_eq!((found.start, found.end), (3, 5));
+        let found = at("tr");
+        assert_eq!(labels(&found)[0], "tr");
+        assert_eq!(found.candidates[0].description.as_deref(), Some("tool run"));
     }
 }

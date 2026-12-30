@@ -251,6 +251,17 @@ request  seq \x1f cursor \x1f cwd \x1f PATH \x1f buffer
 reply    seq \x1f start \x1f end ( \x1e label \x1f insert \x1f description \x1f kind )*
 ```
 
+the shell's own state goes in records without a seq, sent at the start and when it changes. they
+get no reply, and versions that don't know one ignore it:
+
+```
+aliases ( \x1f name \x1f value )*    replaces the aliases sent before
+```
+
+a rust frontend keeps a `Session` and calls `compcore::complete_with` instead. aliases are
+expanded before the spec is looked up, so `gco ` completes like `git checkout `, and are
+listed with the commands.
+
 cursor, start and end count chars; the frontend replaces chars start..end with the picked
 insert, which is already quoted for the shell. requests queued while one is answered replace
 each other and only the newest gets a reply, so a frontend never needs a timeout: it waits

@@ -4,6 +4,11 @@
 //!   request  seq \x1f cursor \x1f cwd \x1f PATH \x1f buffer
 //!   reply    seq \x1f start \x1f end ( \x1e label \x1f insert \x1f description \x1f kind )*
 //!
+//! a frontend may also tell what it knows about its shell, at the start and when it changes.
+//! these records have no seq and get no reply, and versions that don't know one ignore it:
+//!
+//!   aliases ( \x1f name \x1f value )*    replaces the aliases sent before
+//!
 //! cursor, start and end count chars. requests that arrive while one is answered replace
 //! each other and only the newest is answered, so a frontend only ever waits for the reply
 //! to its last request. that reply always comes: a request that can't be completed (a bad
@@ -15,7 +20,7 @@ use std::{
     sync::mpsc,
 };
 
-use crate::{Completions, Request, Specs, complete};
+use crate::{Completions, Request, Session, Specs, complete_with};
 
 /// answer requests from `input` on `output` until `input` ends
 pub fn run(
@@ -34,16 +39,19 @@ pub fn run(
         }
     });
     let home = std::env::var_os("HOME").map(PathBuf::from);
-    while let Ok(mut record) = receiver.recv() {
-        while let Ok(newer) = receiver.try_recv() {
-            record = newer;
+    let mut session = Session::default();
+    while let Ok(record) = receiver.recv() {
+        // state counts wherever it is in the queue, of the requests only the newest does
+        let mut newest = None;
+        for record in std::iter::once(record).chain(receiver.try_iter()) {
+            let record = String::from_utf8_lossy(&record).into_owned();
+            if !update(&mut session, &record) {
+                newest = Some(record);
+            }
         }
-        let Some(reply) = answer(
-            &String::from_utf8_lossy(&record),
-            home.clone(),
-            specs,
-            probe_help,
-        ) else {
+        let reply = newest
+            .and_then(|record| answer_with(&record, home.clone(), &session, specs, probe_help));
+        let Some(reply) = reply else {
             continue;
         };
         output.write_all(reply.as_bytes())?;
@@ -60,10 +68,34 @@ pub fn answer(
     specs: &Specs,
     probe_help: bool,
 ) -> Option<String> {
+    answer_with(record, home, &Session::default(), specs, probe_help)
+}
+
+/// takes a record with state of the shell, false when it is something else
+fn update(session: &mut Session, record: &str) -> bool {
+    let mut fields = record.split('\x1f').map(str::to_string);
+    match fields.next().as_deref() {
+        Some("aliases") => {
+            session.set_aliases(std::iter::from_fn(|| {
+                Some((fields.next()?, fields.next()?))
+            }));
+        }
+        _ => return false,
+    }
+    true
+}
+
+fn answer_with(
+    record: &str,
+    home: Option<PathBuf>,
+    session: &Session,
+    specs: &Specs,
+    probe_help: bool,
+) -> Option<String> {
     let mut fields = record.splitn(5, '\x1f');
     let seq: u64 = fields.next()?.parse().ok()?;
     let found = match request(fields, home, probe_help) {
-        Some(request) => complete(&request, specs),
+        Some(request) => complete_with(&request, session, specs),
         None => Completions::default(),
     };
     let mut reply = format!("{seq}\x1f{}\x1f{}", found.start, found.end);
@@ -151,5 +183,23 @@ mod tests {
         run(input, &mut output, &specs(), false).unwrap();
         assert!(output.starts_with(b"1\x1f5\x1f6\x1erun\x1f"));
         assert!(output.ends_with(b"\0"));
+    }
+
+    #[test]
+    fn state_is_kept_for_later_requests_and_never_answered() {
+        let input =
+            b"aliases\x1ftr\x1ftool r\x1ft\x1ftool\0unknown\x1fx\x001\x1f3\x1f/\x1f\x1ft r\0";
+        let mut output = Vec::new();
+        run(
+            std::io::Cursor::new(input.to_vec()),
+            &mut output,
+            &specs(),
+            false,
+        )
+        .unwrap();
+        assert_eq!(
+            String::from_utf8(output).unwrap(),
+            "1\x1f2\x1f3\x1erun\x1frun \x1fgo now\x1fsubcommand\0"
+        );
     }
 }
