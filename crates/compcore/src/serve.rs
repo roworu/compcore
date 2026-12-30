@@ -8,6 +8,9 @@
 //! these records have no seq and get no reply, and versions that don't know one ignore it:
 //!
 //!   aliases ( \x1f name \x1f value )*    replaces the aliases sent before
+//!   history ( \x1f time \x1f cwd \x1f line )*    adds lines that were run, oldest first
+//!
+//! time is in unix seconds, 0 when it isn't known, and cwd is empty when it isn't
 //!
 //! cursor, start and end count chars. requests that arrive while one is answered replace
 //! each other and only the newest is answered, so a frontend only ever waits for the reply
@@ -79,6 +82,13 @@ fn update(session: &mut Session, record: &str) -> bool {
             session.set_aliases(std::iter::from_fn(|| {
                 Some((fields.next()?, fields.next()?))
             }));
+        }
+        Some("history") => {
+            while let (Some(time), Some(cwd), Some(line)) =
+                (fields.next(), fields.next(), fields.next())
+            {
+                session.add_history(time.parse().unwrap_or(0), cwd.into(), &line);
+            }
         }
         _ => return false,
     }
@@ -201,5 +211,18 @@ mod tests {
             String::from_utf8(output).unwrap(),
             "1\x1f2\x1f3\x1erun\x1frun \x1fgo now\x1fsubcommand\0"
         );
+    }
+
+    #[test]
+    fn history_records_add_up() {
+        let mut session = Session::default();
+        assert!(update(
+            &mut session,
+            "history\x1f5\x1f/\x1ftool a\x1f\x1f\x1ftool b"
+        ));
+        assert!(update(&mut session, "history\x1f5\x1f/\x1ftool c"));
+        let usage = session.usage(&["tool".to_string()], std::path::Path::new("/"), 10);
+        assert_eq!(usage.len(), 3);
+        assert_eq!((usage["a"], usage["b"]), (16.0, 0.5));
     }
 }

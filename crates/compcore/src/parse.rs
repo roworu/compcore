@@ -19,6 +19,21 @@ pub struct LineContext {
 
 /// split `line`, the buffer up to the cursor
 pub fn parse(line: &[char]) -> LineContext {
+    parse_into(line, &mut Vec::new())
+}
+
+/// the words of every command in `line`, a whole one like in the history
+pub fn commands(line: &str) -> Vec<Vec<String>> {
+    let mut commands = Vec::new();
+    // the newline ends the last command
+    let line: Vec<char> = line.chars().chain(['\n']).collect();
+    parse_into(&line, &mut commands);
+    commands.retain(|words| !words.is_empty());
+    commands
+}
+
+/// `parse` that keeps the commands before the last one in `done`
+fn parse_into(line: &[char], done: &mut Vec<Vec<String>>) -> LineContext {
     let mut context = LineContext::default();
     // word being read: start offset and unquoted text
     let mut word: Option<(usize, String)> = None;
@@ -95,9 +110,9 @@ pub fn parse(line: &[char]) -> LineContext {
                 }
                 // each of these starts a new command
                 '|' | '&' | ';' | '(' | ')' | '`' | '\n' | '{' | '}' => {
-                    word = None;
+                    finish(&mut word, &mut context, &mut redirect);
                     redirect = false;
-                    context.words.clear();
+                    done.push(std::mem::take(&mut context.words));
                 }
                 _ => word.get_or_insert_with(|| (ix, String::new())).1.push(c),
             },
@@ -173,6 +188,20 @@ mod tests {
         // inside quotes they are plain text
         let context = at_end("echo 'a|b' c");
         assert_eq!(context.words, ["echo", "a|b"]);
+    }
+
+    #[test]
+    fn every_command_of_a_line() {
+        assert_eq!(
+            commands("cd 'my dir' && make -j4 > log; ls|wc"),
+            [
+                vec!["cd", "my dir"],
+                vec!["make", "-j4"],
+                vec!["ls"],
+                vec!["wc"]
+            ]
+        );
+        assert!(commands(" ").is_empty());
     }
 
     #[test]

@@ -66,6 +66,8 @@ pub struct Candidate {
     pub kind: Kind,
     /// how well it matches, lower is better
     score: u8,
+    /// how much it was used here, see `Session::usage`
+    usage: f64,
     priority: u8,
 }
 
@@ -151,9 +153,15 @@ pub fn complete_with(request: &Request, session: &Session, specs: &Specs) -> Com
         Some([]) => add_commands(&mut found, &context, request, session, specs),
     }
     let mut candidates = found.candidates;
+    add_usage(&mut candidates, &context, request, session);
     candidates.sort_by(|a, b| {
-        (a.score, std::cmp::Reverse(a.priority), a.kind)
-            .cmp(&(b.score, std::cmp::Reverse(b.priority), b.kind))
+        a.score
+            .cmp(&b.score)
+            .then_with(|| b.usage.total_cmp(&a.usage))
+            .then_with(|| {
+                (std::cmp::Reverse(a.priority), a.kind)
+                    .cmp(&(std::cmp::Reverse(b.priority), b.kind))
+            })
             .then_with(|| label_order(&a.label, &b.label))
     });
     // two sources may offer the same text with different scores, the best one stays
@@ -165,6 +173,44 @@ pub fn complete_with(request: &Request, session: &Session, specs: &Specs) -> Com
         end: cursor,
         typed: chars[context.start..cursor].iter().collect(),
         candidates,
+    }
+}
+
+/// fill in how much each candidate was used after the words before it
+fn add_usage(
+    candidates: &mut [Candidate],
+    context: &LineContext,
+    request: &Request,
+    session: &Session,
+) {
+    let Some(words) = command_words(&context.words).filter(|_| !context.redirect) else {
+        return;
+    };
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |now| now.as_secs());
+    let usage = session.usage(words, &request.cwd, now);
+    if usage.is_empty() {
+        return;
+    }
+    for candidate in candidates {
+        let insert = candidate.insert.trim_end();
+        // the history has plain words, an insert is quoted for the shell
+        let plain = match insert.contains(['\\', '\'', '"']) || context.quote.is_some() {
+            true => {
+                let quoted: Vec<char> = insert.chars().collect();
+                parse::parse(&quoted).prefix
+            }
+            false => insert.to_string(),
+        };
+        let word = match &context.option {
+            Some(option) => format!("{option}={plain}"),
+            None => plain,
+        };
+        candidate.usage = usage
+            .get(session::usage_key(&word))
+            .copied()
+            .unwrap_or_default();
     }
 }
 
@@ -299,6 +345,7 @@ impl Found<'_> {
             description: description.cloned(),
             kind,
             score,
+            usage: 0.0,
             priority: priority.unwrap_or(DEFAULT_PRIORITY).min(100),
         });
         self.candidates.last_mut()
@@ -1013,5 +1060,38 @@ mod tests {
         let found = at("tr");
         assert_eq!(labels(&found)[0], "tr");
         assert_eq!(found.candidates[0].description.as_deref(), Some("tool run"));
+    }
+
+    #[test]
+    fn what_was_run_often_comes_first() {
+        let dir = fixture("usage");
+        let mut specs = Specs::load(None, None);
+        specs.insert("tool", TOOL);
+        let mut session = Session::default();
+        for line in [
+            "tool Rebuild",
+            "tool Rebuild",
+            "tool rm 'sub dir'",
+            "tool --color=never",
+        ] {
+            session.add_history(0, dir.clone(), line);
+        }
+        let at = |line: &str| {
+            let request = Request {
+                buffer: line.into(),
+                cursor: line.len(),
+                cwd: dir.clone(),
+                path_var: String::new(),
+                home: None,
+                probe_help: false,
+            };
+            complete_with(&request, &session, &specs)
+        };
+        // run has the higher priority, but was never used
+        assert_eq!(labels(&at("tool ")), ["Rebuild", "run", "remove"]);
+        // a better match still wins over a used one
+        assert_eq!(labels(&at("tool r")), ["run", "remove", "Rebuild"]);
+        assert_eq!(labels(&at("tool rm "))[0], "sub dir/");
+        assert_eq!(labels(&at("tool --color=")), ["never", "always"]);
     }
 }

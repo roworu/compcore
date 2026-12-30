@@ -219,7 +219,9 @@ each candidate has a kind: subcommand, suggestion, option, command, folder or fi
 also the order of candidates that match equally well; frontends color them by kind.
 
 names that start with the typed word come first, then those that contain it (from three
-letters on), then those with its letters in order, like `chk` for `checkout`.
+letters on), then those with its letters in order, like `chk` for `checkout`. of equally good
+matches, words that followed the same command in the history come first: each use counts
+more the more recent it is, and more in the same folder or repository.
 
 
 ### safety
@@ -259,7 +261,11 @@ get no reply, and versions that don't know one ignore it:
 
 ```
 aliases ( \x1f name \x1f value )*    replaces the aliases sent before
+history ( \x1f time \x1f cwd \x1f line )*    adds lines that were run, oldest first
 ```
+
+time is in unix seconds, 0 when it isn't known, and cwd is empty when it isn't. the history
+stays in memory, the newest 10,000 lines of it.
 
 a rust frontend keeps a `Session` and calls `compcore::complete_with` instead. aliases are
 expanded before the spec is looked up, so `gco ` completes like `git checkout `, and are
