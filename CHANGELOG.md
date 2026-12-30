@@ -4,6 +4,7 @@
 
 - describe how each spec is generated in one `gens/<command>.json`
 - complete shell aliases like what they stand for, the frontend sends them (`aliases` record)
+- match letters in order (`git chk` finds `checkout`), below prefix and substring matches
 
 ## 0.1.5 - 2026-12-22
 

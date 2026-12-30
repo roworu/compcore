@@ -218,6 +218,9 @@ was typed. bundled and user specs never probe.
 each candidate has a kind: subcommand, suggestion, option, command, folder or file. that is
 also the order of candidates that match equally well; frontends color them by kind.
 
+names that start with the typed word come first, then those that contain it (from three
+letters on), then those with its letters in order, like `chk` for `checkout`.
+
 
 ### safety
 

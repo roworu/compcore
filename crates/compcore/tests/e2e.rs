@@ -256,9 +256,9 @@ fn reply_labels(reply: &str) -> Vec<&str> {
 fn serve_answers_each_request_until_its_input_ends() {
     let dir = fixture("serve");
     let mut server = Server::start(&dir);
-    let reply = server.ask(1, "git sw");
+    let reply = server.ask(1, "git swi");
     let (head, candidates) = reply.split_once('\x1e').unwrap();
-    assert_eq!(head, "1\x1f4\x1f6");
+    assert_eq!(head, "1\x1f4\x1f7");
     let fields: Vec<&str> = candidates.split('\x1f').collect();
     assert_eq!(
         (fields[0], fields[1], fields[3]),

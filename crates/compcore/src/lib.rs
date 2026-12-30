@@ -245,9 +245,24 @@ fn score(name: &str, query: &str) -> Option<u8> {
         Some(1)
     } else if query.chars().count() >= 3 && name.contains(&query) {
         Some(2)
+    } else if letters_in_order(&name, &query) {
+        Some(3)
     } else {
         None
     }
+}
+
+/// `chk` in `checkout`. the first letter has to be the first one, or nearly everything would
+/// match, and dashes don't count as letters
+fn letters_in_order(name: &str, query: &str) -> bool {
+    let (name_letters, query_letters) =
+        (name.trim_start_matches('-'), query.trim_start_matches('-'));
+    let dashes_match = name.len() - name_letters.len() == query.len() - query_letters.len();
+    let mut rest = name_letters.chars();
+    dashes_match
+        && query_letters.chars().count() >= 2
+        && name_letters.chars().next() == query_letters.chars().next()
+        && query_letters.chars().all(|c| rest.any(|have| have == c))
 }
 
 struct Found<'a> {
@@ -919,6 +934,16 @@ mod tests {
         // short queries only match the start, or everything would match
         assert_eq!(score("ab", "b"), None);
         assert_eq!(score("x", ""), Some(0));
+        // letters in order, from the first one on
+        assert_eq!(score("checkout", "chk"), Some(3));
+        assert_eq!(score("Checkout", "ckt"), Some(3));
+        assert_eq!(score("checkout", "kt"), None);
+        assert_eq!(score("checkout", "cc"), Some(3));
+        assert_eq!(score("checkout", "ccc"), None);
+        assert_eq!(score("--color", "--clr"), Some(3));
+        // -c is no letter of a long option, nor is a cluster like -cl
+        assert_eq!(score("--color", "-c"), None);
+        assert_eq!(score("--color", "-cl"), None);
     }
 
     #[test]
