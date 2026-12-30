@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "bzip2"
+  ],
+  "description": "Expand bzip2 files",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

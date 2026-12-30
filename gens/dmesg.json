@@ -1,0 +1,7 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "util-linux"
+  ],
+  "description": "Print or control the kernel ring buffer"
+}

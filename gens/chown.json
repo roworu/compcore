@@ -1,0 +1,15 @@
+{
+  "base": "ubuntu",
+  "description": "Change file owner and group",
+  "args": [
+    {
+      "name": "owner[:group]",
+      "template": "accounts:users"
+    },
+    {
+      "name": "file",
+      "template": "filepaths",
+      "isVariadic": true
+    }
+  ]
+}

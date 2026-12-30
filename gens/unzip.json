@@ -1,0 +1,10 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "unzip"
+  ],
+  "description": "List, test and extract zip archives",
+  "help": [
+    "-h"
+  ]
+}

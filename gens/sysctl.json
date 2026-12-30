@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "procps"
+  ],
+  "description": "Read and set kernel parameters",
+  "args": {
+    "name": "variable",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

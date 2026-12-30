@@ -1,0 +1,19 @@
+{
+  "base": "arch",
+  "packages": [
+    "arch-install-scripts"
+  ],
+  "description": "Install packages into a new root",
+  "args": [
+    {
+      "name": "root",
+      "template": "folders"
+    },
+    {
+      "name": "package",
+      "isVariadic": true,
+      "isOptional": true,
+      "template": "packages:pacman"
+    }
+  ]
+}

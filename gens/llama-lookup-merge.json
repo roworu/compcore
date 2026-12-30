@@ -1,0 +1,12 @@
+{
+  "base": "arch",
+  "packages": [
+    "llama-cpp"
+  ],
+  "description": "Merge lookup cache files",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

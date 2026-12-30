@@ -1,0 +1,33 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "systemd"
+  ],
+  "description": "Print log entries from the systemd journal",
+  "args": {
+    "name": "match",
+    "isOptional": true,
+    "isVariadic": true
+  },
+  "overlay": {
+    "options": [
+      {
+        "name": [
+          "-u",
+          "--unit"
+        ],
+        "args": {
+          "name": "unit",
+          "template": "systemd:units"
+        }
+      },
+      {
+        "name": "--user-unit",
+        "args": {
+          "name": "unit",
+          "template": "systemd:units"
+        }
+      }
+    ]
+  }
+}

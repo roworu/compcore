@@ -1,0 +1,13 @@
+{
+  "base": "arch",
+  "packages": [
+    "pacman-contrib"
+  ],
+  "description": "Clean the pacman package cache",
+  "args": {
+    "name": "package",
+    "isVariadic": true,
+    "isOptional": true,
+    "template": "packages:pacman"
+  }
+}

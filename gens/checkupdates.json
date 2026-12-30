@@ -1,0 +1,7 @@
+{
+  "base": "arch",
+  "packages": [
+    "pacman-contrib"
+  ],
+  "description": "List pending pacman updates"
+}

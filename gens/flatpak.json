@@ -1,0 +1,50 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "flatpak"
+  ],
+  "description": "Build, install and run applications and runtimes",
+  "sections": [
+    "commands"
+  ],
+  "depth": 1,
+  "top": [
+    "install",
+    "run",
+    "list",
+    "update",
+    "uninstall",
+    "search",
+    "info"
+  ],
+  "subArgs": {
+    "install": {
+      "name": "ref",
+      "isVariadic": true,
+      "template": "packages:flatpak"
+    },
+    "uninstall": {
+      "name": "ref",
+      "isVariadic": true,
+      "template": "packages:flatpak"
+    },
+    "run": {
+      "name": "ref",
+      "isVariadic": true,
+      "template": "packages:flatpak"
+    },
+    "info": {
+      "name": "ref",
+      "isVariadic": true,
+      "template": "packages:flatpak"
+    },
+    "update": {
+      "name": "ref",
+      "isVariadic": true,
+      "template": "packages:flatpak"
+    },
+    "search": {
+      "name": "text"
+    }
+  }
+}

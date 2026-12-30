@@ -1,0 +1,17 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "skopeo"
+  ],
+  "description": "Work with remote images and registries",
+  "depth": 1,
+  "persistent": true,
+  "top": [
+    "copy",
+    "inspect",
+    "list-tags",
+    "login",
+    "delete",
+    "sync"
+  ]
+}

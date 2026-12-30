@@ -1,0 +1,7 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "xz-utils"
+  ],
+  "description": "Compress or expand .xz and .lzma files"
+}

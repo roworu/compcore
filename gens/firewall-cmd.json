@@ -1,0 +1,7 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "firewalld"
+  ],
+  "description": "Control firewalld"
+}

@@ -1,0 +1,11 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "passwd"
+  ],
+  "description": "Administer a group",
+  "args": {
+    "name": "group",
+    "template": "accounts:groups"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "base": "ubuntu",
+  "description": "Change group ownership",
+  "args": [
+    {
+      "name": "group",
+      "template": "accounts:groups"
+    },
+    {
+      "name": "file",
+      "template": "filepaths",
+      "isVariadic": true
+    }
+  ]
+}

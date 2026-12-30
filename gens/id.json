@@ -1,0 +1,9 @@
+{
+  "base": "ubuntu",
+  "description": "Print user and group IDs",
+  "args": {
+    "name": "user",
+    "isOptional": true,
+    "template": "accounts:users"
+  }
+}

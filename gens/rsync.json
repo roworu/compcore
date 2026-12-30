@@ -1,0 +1,32 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "rsync"
+  ],
+  "description": "Fast, versatile file copying tool",
+  "args": [
+    {
+      "name": "src",
+      "template": [
+        "filepaths",
+        "ssh:remotes"
+      ]
+    },
+    {
+      "name": "src",
+      "template": [
+        "filepaths",
+        "ssh:remotes"
+      ],
+      "isOptional": true,
+      "isVariadic": true
+    },
+    {
+      "name": "dest",
+      "template": [
+        "filepaths",
+        "ssh:remotes"
+      ]
+    }
+  ]
+}

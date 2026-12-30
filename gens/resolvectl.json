@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "systemd-resolved"
+  ],
+  "description": "Resolve names and control systemd-resolved",
+  "sections": [
+    "commands"
+  ],
+  "depth": 0,
+  "persistent": true
+}

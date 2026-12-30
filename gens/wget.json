@@ -1,0 +1,11 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "wget"
+  ],
+  "description": "Download files from the web",
+  "args": {
+    "name": "url",
+    "isVariadic": true
+  }
+}

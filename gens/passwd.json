@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "passwd"
+  ],
+  "description": "Change a user password",
+  "args": {
+    "name": "login",
+    "isOptional": true,
+    "template": "accounts:users"
+  }
+}

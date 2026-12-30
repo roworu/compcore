@@ -1,0 +1,21 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ca-certificates",
+    "curl"
+  ],
+  "install": "a=$(dpkg --print-architecture) && v=$(curl -fsSL https://get.helm.sh/helm-latest-version) && curl -fsSL https://get.helm.sh/helm-$v-linux-$a.tar.gz | tar -xz -C /tmp && mv /tmp/linux-$a/helm /usr/local/bin/",
+  "description": "Kubernetes package manager",
+  "depth": 2,
+  "persistent": true,
+  "top": [
+    "install",
+    "upgrade",
+    "list",
+    "uninstall",
+    "repo",
+    "search",
+    "template",
+    "status"
+  ]
+}

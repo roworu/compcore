@@ -1,0 +1,7 @@
+{
+  "base": "arch",
+  "packages": [
+    "llama-cpp"
+  ],
+  "description": "Run diffusion models from the command line"
+}

@@ -1,0 +1,15 @@
+{
+  "base": "ubuntu",
+  "description": "Split a file into pieces",
+  "args": [
+    {
+      "name": "file",
+      "template": "filepaths",
+      "isOptional": true
+    },
+    {
+      "name": "prefix",
+      "isOptional": true
+    }
+  ]
+}

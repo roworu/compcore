@@ -1,0 +1,7 @@
+{
+  "base": "arch",
+  "packages": [
+    "llama-cpp"
+  ],
+  "description": "Fine-tune a model"
+}

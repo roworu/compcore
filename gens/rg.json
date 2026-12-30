@@ -1,0 +1,18 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ripgrep"
+  ],
+  "description": "Search files for a regex pattern, recursively",
+  "args": [
+    {
+      "name": "pattern"
+    },
+    {
+      "name": "path",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "gh"
+  ],
+  "description": "GitHub on the command line",
+  "sections": [
+    "commands"
+  ],
+  "depth": 2,
+  "top": [
+    "pr",
+    "issue",
+    "repo",
+    "run",
+    "workflow",
+    "auth",
+    "release",
+    "api"
+  ]
+}

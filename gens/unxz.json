@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "xz-utils"
+  ],
+  "description": "Expand .xz and .lzma files",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

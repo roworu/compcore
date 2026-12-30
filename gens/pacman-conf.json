@@ -1,0 +1,9 @@
+{
+  "base": "arch",
+  "description": "Query pacman's configuration",
+  "args": {
+    "name": "directive",
+    "isVariadic": true,
+    "isOptional": true
+  }
+}

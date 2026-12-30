@@ -1,0 +1,13 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "util-linux"
+  ],
+  "description": "Locate and print block device attributes",
+  "args": {
+    "name": "device",
+    "template": "filepaths",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

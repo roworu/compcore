@@ -1,0 +1,25 @@
+{
+  "base": "arch",
+  "packages": [
+    "reflector"
+  ],
+  "description": "Fetch and rank Arch Linux mirrors",
+  "overlay": {
+    "args": [],
+    "options": [
+      {
+        "name": "--save",
+        "args": {
+          "name": "filepath",
+          "template": "filepaths"
+        }
+      },
+      {
+        "name": "--sort",
+        "args": {
+          "name": "field"
+        }
+      }
+    ]
+  }
+}

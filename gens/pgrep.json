@@ -1,0 +1,11 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "procps"
+  ],
+  "description": "Find processes by name and other attributes",
+  "args": {
+    "name": "pattern",
+    "template": "processes:names"
+  }
+}

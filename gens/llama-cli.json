@@ -1,0 +1,11 @@
+{
+  "base": "arch",
+  "packages": [
+    "llama-cpp"
+  ],
+  "description": "Run llama.cpp models from the command line",
+  "args": {
+    "name": "prompt",
+    "isOptional": true
+  }
+}

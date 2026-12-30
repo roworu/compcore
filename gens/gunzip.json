@@ -1,0 +1,7 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "gzip"
+  ],
+  "description": "Expand gzip files"
+}

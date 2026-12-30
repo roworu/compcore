@@ -1,0 +1,4 @@
+{
+  "base": "ubuntu",
+  "description": "Remove files or directories"
+}

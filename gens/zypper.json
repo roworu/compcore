@@ -1,0 +1,101 @@
+{
+  "base": "opensuse",
+  "description": "openSUSE package manager",
+  "help": [
+    "help"
+  ],
+  "sections": [
+    "*"
+  ],
+  "subHelp": [
+    "help",
+    "{}"
+  ],
+  "depth": 1,
+  "top": [
+    "install",
+    "remove",
+    "update",
+    "search",
+    "info",
+    "refresh",
+    "dist-upgrade"
+  ],
+  "persistent": true,
+  "subArgs": {
+    "install": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "remove": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "info": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "update": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "search": {
+      "name": "pattern",
+      "template": "packages:zypper"
+    },
+    "removeptf": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "verify": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "source-install": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "patch": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "dist-upgrade": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "what-provides": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "addlock": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "removelock": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "download": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    },
+    "source-download": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:zypper"
+    }
+  }
+}

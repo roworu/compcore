@@ -1,0 +1,7 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "tar"
+  ],
+  "description": "Archive files"
+}

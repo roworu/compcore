@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "systemd-boot-tools"
+  ],
+  "description": "Control EFI firmware and boot loader settings",
+  "sections": [
+    "commands"
+  ],
+  "depth": 0,
+  "persistent": true
+}

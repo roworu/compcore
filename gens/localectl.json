@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "systemd"
+  ],
+  "description": "Control the system locale and keyboard layout",
+  "sections": [
+    "commands"
+  ],
+  "depth": 0,
+  "persistent": true
+}

@@ -1,0 +1,19 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "podman-compose"
+  ],
+  "description": "Run docker-compose.yml files with podman",
+  "depth": 1,
+  "top": [
+    "up",
+    "down",
+    "ps",
+    "logs",
+    "build",
+    "pull",
+    "exec",
+    "run",
+    "restart"
+  ]
+}

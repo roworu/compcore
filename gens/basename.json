@@ -1,0 +1,4 @@
+{
+  "base": "ubuntu",
+  "description": "Strip directory and suffix from file names"
+}

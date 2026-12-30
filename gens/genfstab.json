@@ -1,0 +1,11 @@
+{
+  "base": "arch",
+  "packages": [
+    "arch-install-scripts"
+  ],
+  "description": "Generate fstab entries for a root",
+  "args": {
+    "name": "root",
+    "template": "folders"
+  }
+}

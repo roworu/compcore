@@ -1,0 +1,56 @@
+{
+  "base": "ubuntu",
+  "description": "Query the APT package cache",
+  "top": [
+    "install",
+    "remove",
+    "update",
+    "upgrade",
+    "search",
+    "show",
+    "list",
+    "purge",
+    "autoremove"
+  ],
+  "persistent": true,
+  "subArgs": {
+    "show": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apt"
+    },
+    "policy": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apt"
+    },
+    "showpkg": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "depends": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apt"
+    },
+    "rdepends": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apt"
+    },
+    "search": {
+      "name": "pattern",
+      "template": "packages:apt"
+    },
+    "showsrc": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apt"
+    },
+    "pkgnames": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apt"
+    }
+  }
+}

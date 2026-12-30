@@ -1,0 +1,13 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "util-linux"
+  ],
+  "description": "List block devices",
+  "args": {
+    "name": "device",
+    "template": "filepaths",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

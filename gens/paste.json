@@ -1,0 +1,9 @@
+{
+  "base": "ubuntu",
+  "description": "Merge lines of files",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

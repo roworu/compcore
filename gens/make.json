@@ -1,0 +1,13 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "make"
+  ],
+  "description": "Build targets of a makefile",
+  "args": {
+    "name": "target",
+    "isVariadic": true,
+    "isOptional": true,
+    "template": "make:targets"
+  }
+}

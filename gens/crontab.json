@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "cron"
+  ],
+  "description": "Maintain crontab files",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isOptional": true
+  }
+}

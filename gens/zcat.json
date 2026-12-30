@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "gzip"
+  ],
+  "description": "Print expanded gzip files",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

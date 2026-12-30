@@ -1,24 +1,12 @@
 #!/bin/sh
-# regenerate the bundled completion specs from the programs themselves, inside a throwaway
-# container, so nothing a recipe runs touches the host. writes into specs/.
-#   sh tools/generator/generate.sh <ubuntu|fedora|arch|opensuse|alpine|node|cloud|llama> [command...]
-#   sh tools/generator/generate.sh aws
-# the commands, their packages and their help quirks are data in manifest.json; the parser is
-# the same one the engine runs at runtime (crates/compcore-spec).
+# regenerate the bundled completion specs from the programs themselves, inside throwaway
+# containers, so nothing a gen runs touches the host. writes into specs/.
+#   sh tools/generator/generate.sh [command...]     all of them when none is given
+# how each spec is made is data in gens/<command>.json, the images are in bases.json; the
+# parser is the same one the engine runs at runtime (crates/compcore-spec).
 set -e
 dir=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$dir/../.." && pwd)
-out=$(cd "$root/specs" && pwd)
-key=${1:?usage: generate.sh <group|aws> [command...]}
-shift
-
-if [ "$key" = aws ]; then
-	podman run --rm -v "$dir":/gen:ro,Z -v "$out":/out:Z docker.io/library/ubuntu:26.04 sh -c '
-		apt-get update -qq >/dev/null && apt-get install -y -qq python3-venv gzip >/dev/null 2>&1 &&
-		python3 -m venv /venv && /venv/bin/pip install -q awscli &&
-		/venv/bin/aws --version && /venv/bin/python /gen/aws.py | gzip -9 > /out/aws.json.gz'
-	exit
-fi
 
 # the generator runs in every distro image, so build it static once. this also keeps it
 # independent of the host
@@ -32,23 +20,28 @@ aarch64 | arm64) target=aarch64-unknown-linux-musl ;;
 esac
 tool="$root/target/podman/$target/release/compcore-gen"
 
-if [ ! -x "$tool" ]; then
-	podman build -q -t compcore-dev - <"$root/Containerfile"
-	podman run --rm -v "$root":/src:Z \
-		-v compcore-cargo-registry:/usr/local/cargo/registry \
-		-v compcore-cargo-git:/usr/local/cargo/git \
-		compcore-dev sh -c "cargo build --release --target $target -p compcore-gen"
-fi
+podman build -q -t compcore-dev - <"$root/Containerfile" >/dev/null
+podman run --rm -v "$root":/src:Z \
+	-v compcore-cargo-registry:/usr/local/cargo/registry \
+	-v compcore-cargo-git:/usr/local/cargo/git \
+	compcore-dev cargo build -q --release --target "$target" -p compcore-gen
 
-line=$(podman run --rm -v "$dir":/gen:ro,Z -v "$tool":/tool:ro,Z compcore-dev \
-	/tool --images --manifest /gen/manifest.json | awk -F '\t' -v key="$key" '$1 == key')
-if [ -z "$line" ]; then
-	echo "unknown group $key" >&2
-	exit 1
-fi
-image=$(printf '%s\n' "$line" | cut -f2)
-install=$(printf '%s\n' "$line" | cut -f3)
+plan=$(podman run --rm -v "$dir":/gen:ro,z -v "$root/gens":/gens:ro,z -v "$tool":/tool:ro,z \
+	compcore-dev /tool --plan "$@")
 
-podman run --rm \
-	-v "$dir":/gen:ro,Z -v "$out":/out:Z -v "$tool":/tool:ro,Z "$image" \
-	sh -c "{ $install; } >/dev/null 2>&1 && /tool --group $key --manifest /gen/manifest.json --out /out --overlays /gen/overlays $*"
+# one container per base, all at once
+pids=
+while IFS="$(printf '\t')" read -r base image setup; do
+	[ -n "$base" ] || continue
+	podman run --rm -v "$dir":/gen:ro,z -v "$root/gens":/gens:ro,z -v "$root/specs":/out:z \
+		-v "$tool":/tool:ro,z "$image" \
+		sh -c "{ $setup; } >/dev/null && exec /tool --base $base \"\$@\"" sh "$@" </dev/null &
+	pids="$pids $!"
+done <<EOF
+$plan
+EOF
+status=0
+for pid in $pids; do
+	wait "$pid" || status=1
+done
+exit $status

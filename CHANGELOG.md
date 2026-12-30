@@ -1,5 +1,9 @@
 # changelog
 
+## unreleased
+
+- describe how each spec is generated in one `gens/<command>.json`
+
 ## 0.1.5 - 2026-12-22
 
 - complete ssh hosts and remotes, systemd units, process ids and names, users and groups

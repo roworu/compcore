@@ -1,0 +1,18 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "jq"
+  ],
+  "description": "Command-line JSON processor",
+  "args": [
+    {
+      "name": "filter"
+    },
+    {
+      "name": "file",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    }
+  ]
+}

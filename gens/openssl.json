@@ -1,0 +1,243 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "openssl"
+  ],
+  "description": "OpenSSL cryptography toolkit",
+  "help": [
+    "help"
+  ],
+  "subHelp": [
+    "{}",
+    "-help"
+  ],
+  "depth": 1,
+  "top": [
+    "x509",
+    "req",
+    "genpkey",
+    "s_client",
+    "enc",
+    "dgst",
+    "rand",
+    "pkcs12"
+  ],
+  "extraSubcommands": [
+    {
+      "name": "asn1parse",
+      "description": "Parse an ASN.1 sequence"
+    },
+    {
+      "name": "ca",
+      "description": "Sign certificate requests as a minimal CA"
+    },
+    {
+      "name": "ciphers",
+      "description": "List cipher suites"
+    },
+    {
+      "name": "cmp",
+      "description": "Certificate Management Protocol client"
+    },
+    {
+      "name": "cms",
+      "description": "Sign, verify, encrypt and decrypt CMS messages"
+    },
+    {
+      "name": "crl",
+      "description": "Process certificate revocation lists"
+    },
+    {
+      "name": "crl2pkcs7",
+      "description": "Make a PKCS#7 structure from CRLs and certificates"
+    },
+    {
+      "name": "dgst",
+      "description": "Hash, sign and verify data"
+    },
+    {
+      "name": "dhparam",
+      "description": "Make and read DH parameters"
+    },
+    {
+      "name": "dsa",
+      "description": "Process DSA keys"
+    },
+    {
+      "name": "dsaparam",
+      "description": "Make and read DSA parameters"
+    },
+    {
+      "name": "ec",
+      "description": "Process EC keys"
+    },
+    {
+      "name": "ecparam",
+      "description": "Make and read EC parameters"
+    },
+    {
+      "name": "enc",
+      "description": "Encrypt and decrypt with symmetric ciphers"
+    },
+    {
+      "name": "engine",
+      "description": "Load and query engines"
+    },
+    {
+      "name": "errstr",
+      "description": "Print the text of error codes"
+    },
+    {
+      "name": "fipsinstall",
+      "description": "Install the FIPS provider config"
+    },
+    {
+      "name": "gendsa",
+      "description": "Make a DSA private key"
+    },
+    {
+      "name": "genpkey",
+      "description": "Make a private key"
+    },
+    {
+      "name": "genrsa",
+      "description": "Make an RSA private key"
+    },
+    {
+      "name": "help",
+      "description": "List the commands"
+    },
+    {
+      "name": "info",
+      "description": "Print built-in configuration"
+    },
+    {
+      "name": "kdf",
+      "description": "Derive keys"
+    },
+    {
+      "name": "list",
+      "description": "List algorithms and features"
+    },
+    {
+      "name": "mac",
+      "description": "Compute message authentication codes"
+    },
+    {
+      "name": "nseq",
+      "description": "Make or read a Netscape certificate sequence"
+    },
+    {
+      "name": "ocsp",
+      "description": "Online Certificate Status Protocol client and server"
+    },
+    {
+      "name": "passwd",
+      "description": "Hash passwords"
+    },
+    {
+      "name": "pkcs12",
+      "description": "Make and read PKCS#12 files"
+    },
+    {
+      "name": "pkcs7",
+      "description": "Process PKCS#7 files"
+    },
+    {
+      "name": "pkcs8",
+      "description": "Convert private keys to and from PKCS#8"
+    },
+    {
+      "name": "pkey",
+      "description": "Process public and private keys"
+    },
+    {
+      "name": "pkeyparam",
+      "description": "Process key parameters"
+    },
+    {
+      "name": "pkeyutl",
+      "description": "Sign, verify, encrypt and decrypt with keys"
+    },
+    {
+      "name": "prime",
+      "description": "Test or make prime numbers"
+    },
+    {
+      "name": "rand",
+      "description": "Make random bytes"
+    },
+    {
+      "name": "rehash",
+      "description": "Make hashed links for certificate folders"
+    },
+    {
+      "name": "req",
+      "description": "Make and process certificate requests"
+    },
+    {
+      "name": "rsa",
+      "description": "Process RSA keys"
+    },
+    {
+      "name": "rsautl",
+      "description": "Sign, verify, encrypt and decrypt with RSA"
+    },
+    {
+      "name": "s_client",
+      "description": "TLS client for testing servers"
+    },
+    {
+      "name": "s_server",
+      "description": "TLS server for testing clients"
+    },
+    {
+      "name": "s_time",
+      "description": "Time TLS connections"
+    },
+    {
+      "name": "sess_id",
+      "description": "Process TLS session data"
+    },
+    {
+      "name": "skeyutl",
+      "description": "Work with opaque symmetric keys"
+    },
+    {
+      "name": "smime",
+      "description": "Process S/MIME mail"
+    },
+    {
+      "name": "speed",
+      "description": "Measure algorithm speed"
+    },
+    {
+      "name": "spkac",
+      "description": "Process signed public key and challenge files"
+    },
+    {
+      "name": "srp",
+      "description": "Maintain an SRP password file"
+    },
+    {
+      "name": "storeutl",
+      "description": "Load objects from a URI"
+    },
+    {
+      "name": "ts",
+      "description": "Time stamping authority tool"
+    },
+    {
+      "name": "verify",
+      "description": "Verify certificate chains"
+    },
+    {
+      "name": "version",
+      "description": "Print the version"
+    },
+    {
+      "name": "x509",
+      "description": "Show, sign and convert certificates"
+    }
+  ]
+}

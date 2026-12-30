@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "psmisc"
+  ],
+  "description": "Kill processes by name",
+  "args": {
+    "name": "name",
+    "isVariadic": true,
+    "template": "processes:names"
+  }
+}

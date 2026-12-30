@@ -1,12 +1,12 @@
-//! generates the bundled completion specs from the programs' own help. the same parser the
-//! app uses at runtime, run inside a container that has the programs installed. see
-//! docs/COMPLETIONS.md
+//! generates the bundled completion specs from the programs' own help, one gen file per
+//! spec. the same parser the app uses at runtime, run inside a container that has the
+//! programs installed. see docs/COMPLETIONS.md
 //!
-//!   compcore-gen --images [--manifest PATH]
-//!   compcore-gen --group NAME [--manifest PATH] [--out DIR] [--overlays DIR] [command...]
+//!   compcore-gen --plan [--gens DIR] [--bases PATH] [command...]
+//!   compcore-gen --base NAME [--gens DIR] [--out DIR] [command...]
 
 use std::{
-    collections::HashMap,
+    collections::{BTreeMap, BTreeSet, HashMap},
     path::{Path, PathBuf},
     process::ExitCode,
     time::Duration,
@@ -21,12 +21,12 @@ use compcore_spec::{
 use serde::Deserialize;
 use serde_json_lenient::Value;
 
-const USAGE: &str = "usage: compcore-gen --images | --group NAME [options] [command...]
-  --images        print the manifest's groups: key, image and install command, tab separated
-  --group NAME    generate the specs of a group
-  --manifest PATH defaults to /gen/manifest.json
-  --out DIR       defaults to /out
-  --overlays DIR  defaults to /gen/overlays";
+const USAGE: &str = "usage: compcore-gen --plan | --base NAME [options] [command...]
+  --plan          print what to run per base: name, image and setup script, tab separated
+  --base NAME     generate the specs of the gens on a base
+  --gens DIR      defaults to /gens
+  --bases PATH    defaults to /gen/bases.json
+  --out DIR       defaults to /out";
 
 // a program's help may take its time, a command list of a big cli can be long
 const LIMITS: Limits = Limits {
@@ -47,11 +47,11 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), String> {
-    let mut manifest_path = PathBuf::from("/gen/manifest.json");
+    let mut gens = PathBuf::from("/gens");
+    let mut bases = PathBuf::from("/gen/bases.json");
     let mut out = PathBuf::from("/out");
-    let mut overlays = PathBuf::from("/gen/overlays");
-    let mut group = None;
-    let mut images = false;
+    let mut base = None;
+    let mut plan = false;
     let mut selected = Vec::new();
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
@@ -60,11 +60,11 @@ fn run() -> Result<(), String> {
                 .ok_or_else(|| format!("{what} needs a value\n{USAGE}"))
         };
         match arg.as_str() {
-            "--images" => images = true,
-            "--manifest" => manifest_path = PathBuf::from(value("--manifest")?),
+            "--plan" => plan = true,
+            "--gens" => gens = PathBuf::from(value("--gens")?),
+            "--bases" => bases = PathBuf::from(value("--bases")?),
             "--out" => out = PathBuf::from(value("--out")?),
-            "--overlays" => overlays = PathBuf::from(value("--overlays")?),
-            "--group" => group = Some(value("--group")?),
+            "--base" => base = Some(value("--base")?),
             "-h" | "--help" => return Err(USAGE.into()),
             other if other.starts_with('-') => {
                 return Err(format!("unknown option {other}\n{USAGE}"));
@@ -72,61 +72,108 @@ fn run() -> Result<(), String> {
             command => selected.push(command.to_string()),
         }
     }
-    let manifest = read_manifest(&manifest_path)?;
-    if images {
-        let mut groups: Vec<_> = manifest.groups.iter().collect();
-        groups.sort_by_key(|(name, _)| *name);
-        for (name, group) in groups {
-            println!("{name}\t{}\t{}", group.image, group.install);
+    let commands = read_gens(&gens, &selected)?;
+    if plan {
+        let bases: BTreeMap<String, Base> = read_json(&bases)?;
+        for (name, commands) in by_base(&commands) {
+            let base = bases
+                .get(name)
+                .ok_or_else(|| format!("{}: unknown base {name}", commands[0].name))?;
+            println!("{name}\t{}\t{}", base.image, setup(base, &commands));
         }
         return Ok(());
     }
-    let name = group.ok_or_else(|| USAGE.to_string())?;
-    let group = manifest.groups.get(&name).ok_or_else(|| {
-        let mut known: Vec<_> = manifest.groups.keys().cloned().collect();
-        known.sort();
-        format!("unknown group {name}, one of {}\n{USAGE}", known.join(", "))
-    })?;
-    generate(group, &selected, &out, &overlays)
+    let base = base.ok_or_else(|| USAGE.to_string())?;
+    let commands = by_base(&commands).remove(base.as_str()).unwrap_or_default();
+    generate(&commands, &out)
 }
 
+/// a container image and the command that installs packages in it
 #[derive(Deserialize)]
-struct Manifest {
-    groups: HashMap<String, Group>,
-}
-
-#[derive(Deserialize)]
-struct Group {
+struct Base {
     image: String,
     install: String,
-    #[serde(default)]
-    commands: Vec<CommandEntry>,
 }
 
-#[derive(Clone, Deserialize)]
-#[serde(untagged)]
-enum CommandEntry {
-    Name(String),
-    Full(Box<Command>),
-}
-
-impl CommandEntry {
-    fn command(self) -> Command {
-        match self {
-            CommandEntry::Name(name) => Command {
-                name,
-                ..Command::default()
-            },
-            CommandEntry::Full(command) => *command,
+/// the gens of `selected` commands, of all of them when none are. handwritten ones have
+/// nothing to generate
+fn read_gens(dir: &Path, selected: &[String]) -> Result<Vec<Command>, String> {
+    let mut names = selected.to_vec();
+    if names.is_empty() {
+        names = std::fs::read_dir(dir)
+            .map_err(|error| format!("can't read {}: {error}", dir.display()))?
+            .flatten()
+            .filter_map(|entry| Some(entry.file_name().to_str()?.strip_suffix(".json")?.into()))
+            .collect();
+        names.sort();
+    }
+    let mut commands = Vec::new();
+    for name in names {
+        let mut command: Command = read_json(&dir.join(format!("{name}.json")))?;
+        command.name = name;
+        if !command.handwritten {
+            commands.push(command);
+        } else if !selected.is_empty() {
+            eprintln!("{}: written by hand, skipped", command.name);
         }
     }
+    Ok(commands)
+}
+
+fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, String> {
+    let text = std::fs::read_to_string(path)
+        .map_err(|error| format!("can't read {}: {error}", path.display()))?;
+    serde_json_lenient::from_str(&text).map_err(|error| format!("{}: {error}", path.display()))
+}
+
+fn by_base(commands: &[Command]) -> BTreeMap<&str, Vec<&Command>> {
+    let mut bases: BTreeMap<&str, Vec<&Command>> = BTreeMap::new();
+    for command in commands {
+        bases.entry(&command.base).or_default().push(command);
+    }
+    bases
+}
+
+/// the shell script that installs the programs of `commands`: all packages at once, then
+/// each gen's own steps, where a failed one costs only its own spec
+fn setup(base: &Base, commands: &[&Command]) -> String {
+    let packages: BTreeSet<&str> = commands
+        .iter()
+        .flat_map(|command| command.packages.iter().map(String::as_str))
+        .collect();
+    let mut steps = Vec::new();
+    if !packages.is_empty() {
+        let packages: Vec<&str> = packages.into_iter().collect();
+        steps.push(format!("{} {} || exit 1", base.install, packages.join(" ")));
+    }
+    for command in commands {
+        if let Some(install) = &command.install {
+            steps.push(format!(
+                "( {install} ) || echo '{}: install failed' >&2",
+                command.name
+            ));
+        }
+    }
+    steps.push("true".into());
+    steps.join("; ")
 }
 
 /// one program of a group and what its help needs
 #[derive(Clone, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 struct Command {
+    /// the gen's file name
+    #[serde(skip)]
     name: String,
+    /// the container it runs in, a key of bases.json
+    base: String,
+    /// distro packages that ship the program
+    packages: Vec<String>,
+    /// shell command that installs what no package has
+    install: Option<String>,
+    /// shell command that prints the whole spec, for programs without parseable help. its
+    /// spec is shipped gzipped
+    script: Option<String>,
     description: Option<String>,
     /// arguments that print the program's help
     help: Vec<String>,
@@ -145,8 +192,8 @@ struct Command {
     args: Option<Args>,
     /// arguments of subcommands by their path, like `install` or `pip install`
     sub_args: HashMap<String, Args>,
-    /// a json file merged over the generated spec, relative to the overlays folder
-    overlay: Option<String>,
+    /// merged over the generated spec
+    overlay: Option<Value>,
     /// the spec is written by hand and regeneration leaves it alone
     handwritten: bool,
     /// more invocations whose help is merged into the top spec, like pacman's operations
@@ -159,6 +206,10 @@ impl Default for Command {
     fn default() -> Self {
         Command {
             name: String::new(),
+            base: String::new(),
+            packages: Vec::new(),
+            install: None,
+            script: None,
             description: None,
             help: vec!["--help".into()],
             sub_help: Some(vec!["{}".into(), "--help".into()]),
@@ -177,26 +228,23 @@ impl Default for Command {
     }
 }
 
-fn read_manifest(path: &Path) -> Result<Manifest, String> {
-    let text = std::fs::read_to_string(path)
-        .map_err(|error| format!("can't read {}: {error}", path.display()))?;
-    serde_json_lenient::from_str(&text)
-        .map_err(|error| format!("{} is not a valid manifest: {error}", path.display()))
-}
-
-fn generate(group: &Group, selected: &[String], out: &Path, overlays: &Path) -> Result<(), String> {
+fn generate(commands: &[&Command], out: &Path) -> Result<(), String> {
     std::fs::create_dir_all(out)
         .map_err(|error| format!("can't create {}: {error}", out.display()))?;
     let mut failed = Vec::new();
-    for entry in &group.commands {
-        let command = entry.clone().command();
-        if command.handwritten || command.name.is_empty() {
+    for command in commands {
+        if let Some(script) = &command.script {
+            let path = out.join(format!("{}.json.gz", command.name));
+            match run_script(script, &path) {
+                Ok(()) => println!("{}", path.display()),
+                Err(error) => {
+                    eprintln!("{}: {error}", command.name);
+                    failed.push(command.name.as_str());
+                }
+            }
             continue;
         }
-        if !selected.is_empty() && !selected.contains(&command.name) {
-            continue;
-        }
-        match build(&command, overlays) {
+        match build(command) {
             Ok(spec) => {
                 let path = out.join(format!("{}.json", command.name));
                 let json = serde_json_lenient::to_string_pretty(&spec)
@@ -212,7 +260,7 @@ fn generate(group: &Group, selected: &[String], out: &Path, overlays: &Path) -> 
             }
             Err(error) => {
                 eprintln!("{}: {error}", command.name);
-                failed.push(command.name);
+                failed.push(command.name.as_str());
             }
         }
     }
@@ -222,8 +270,28 @@ fn generate(group: &Group, selected: &[String], out: &Path, overlays: &Path) -> 
     }
 }
 
+/// writes what `script` prints to `path`, gzipped
+fn run_script(script: &str, path: &Path) -> Result<(), String> {
+    let output = std::process::Command::new("sh")
+        .args(["-c", script])
+        .stderr(std::process::Stdio::inherit())
+        .output()
+        .map_err(|error| format!("can't run its script: {error}"))?;
+    if !output.status.success() {
+        return Err("its script failed".into());
+    }
+    serde_json_lenient::from_slice::<Spec>(&output.stdout)
+        .map_err(|error| format!("its script printed no spec: {error}"))?;
+    let file = std::fs::File::create(path)
+        .map_err(|error| format!("can't write {}: {error}", path.display()))?;
+    let mut gzip = flate2::write::GzEncoder::new(file, flate2::Compression::best());
+    std::io::Write::write_all(&mut gzip, &output.stdout)
+        .and_then(|()| gzip.finish().map(drop))
+        .map_err(|error| format!("can't write {}: {error}", path.display()))
+}
+
 /// a spec from the program's help, filled and overlaid
-fn build(command: &Command, overlays: &Path) -> Result<Spec, String> {
+fn build(command: &Command) -> Result<Spec, String> {
     let hints = Hints {
         sections: command.sections.clone(),
     };
@@ -272,7 +340,7 @@ fn build(command: &Command, overlays: &Path) -> Result<Spec, String> {
     apply_sub_args(&mut spec, &command.sub_args, "");
     spec.options.extend(command.extra_options.clone());
     if let Some(overlay) = &command.overlay {
-        apply_overlay(&mut spec, &overlays.join(overlay))?;
+        apply_overlay(&mut spec, overlay)?;
     }
     match spec.usable() {
         true => Ok(spec),
@@ -374,16 +442,11 @@ fn merge_extra(spec: &mut Spec, extra: Spec) {
     }
 }
 
-fn apply_overlay(spec: &mut Spec, path: &Path) -> Result<(), String> {
-    let text = std::fs::read_to_string(path)
-        .map_err(|error| format!("can't read {}: {error}", path.display()))?;
-    let overlay: Value = serde_json_lenient::from_str(&text)
-        .map_err(|error| format!("{}: {error}", path.display()))?;
-    let mut base = serde_json_lenient::to_value(spec.clone())
-        .map_err(|error| format!("{}: {error}", path.display()))?;
-    merge_value(&mut base, &overlay);
-    *spec = serde_json_lenient::from_value(base)
-        .map_err(|error| format!("{}: {error}", path.display()))?;
+fn apply_overlay(spec: &mut Spec, overlay: &Value) -> Result<(), String> {
+    let mut base =
+        serde_json_lenient::to_value(spec.clone()).map_err(|error| format!("overlay: {error}"))?;
+    merge_value(&mut base, overlay);
+    *spec = serde_json_lenient::from_value(base).map_err(|error| format!("overlay: {error}"))?;
     Ok(())
 }
 
@@ -481,6 +544,46 @@ mod tests {
         assert_eq!(
             pip.subcommands[0].args.at(0).unwrap().name.as_deref(),
             Some("package")
+        );
+    }
+
+    #[test]
+    fn every_spec_has_a_gen_with_a_known_base() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let names = |dir: &str| -> BTreeSet<String> {
+            std::fs::read_dir(root.join(dir))
+                .unwrap()
+                .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
+                .map(|name| name.split(".json").next().unwrap().to_string())
+                .collect()
+        };
+        assert_eq!(names("gens"), names("specs"));
+        let bases: BTreeMap<String, Base> =
+            read_json(&root.join("tools/generator/bases.json")).unwrap();
+        for command in read_gens(&root.join("gens"), &[]).unwrap() {
+            assert!(bases.contains_key(&command.base), "{}", command.name);
+        }
+    }
+
+    #[test]
+    fn setup_installs_packages_once_then_each_gens_own_steps() {
+        let base = Base {
+            image: "image".into(),
+            install: "get".into(),
+        };
+        let one = Command {
+            packages: vec!["b".into(), "a".into()],
+            ..Command::default()
+        };
+        let two = Command {
+            name: "two".into(),
+            packages: vec!["a".into()],
+            install: Some("make two".into()),
+            ..Command::default()
+        };
+        assert_eq!(
+            setup(&base, &[&one, &two]),
+            "get a b || exit 1; ( make two ) || echo 'two: install failed' >&2; true"
         );
     }
 }

@@ -1,0 +1,65 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "golang-go"
+  ],
+  "description": "Build and manage Go code",
+  "help": [
+    "help"
+  ],
+  "subHelp": [
+    "help",
+    "{}"
+  ],
+  "depth": 2,
+  "top": [
+    "build",
+    "run",
+    "test",
+    "mod",
+    "get",
+    "install",
+    "fmt",
+    "vet"
+  ],
+  "subArgs": {
+    "build": {
+      "name": "package",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    },
+    "run": {
+      "name": "package",
+      "template": "filepaths",
+      "isVariadic": true
+    },
+    "test": {
+      "name": "package",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    },
+    "fmt": {
+      "name": "package",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    },
+    "vet": {
+      "name": "package",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    },
+    "install": {
+      "name": "package",
+      "isOptional": true,
+      "isVariadic": true
+    },
+    "get": {
+      "name": "package",
+      "isVariadic": true
+    }
+  }
+}

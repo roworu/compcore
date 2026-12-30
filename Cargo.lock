@@ -29,6 +29,7 @@ name = "compcore-gen"
 version = "0.0.0"
 dependencies = [
  "compcore-spec",
+ "flate2",
  "serde",
  "serde_json_lenient",
 ]

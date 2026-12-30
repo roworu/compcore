@@ -1,0 +1,7 @@
+{
+  "base": "arch",
+  "packages": [
+    "llama-cpp"
+  ],
+  "description": "Compute importance matrices for quantization"
+}

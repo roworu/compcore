@@ -1,0 +1,20 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "fd-find"
+  ],
+  "install": "ln -sf /usr/bin/fdfind /usr/local/bin/fd",
+  "description": "Find files by name, fast",
+  "args": [
+    {
+      "name": "pattern",
+      "isOptional": true
+    },
+    {
+      "name": "path",
+      "template": "folders",
+      "isOptional": true,
+      "isVariadic": true
+    }
+  ]
+}

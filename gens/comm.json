@@ -1,0 +1,14 @@
+{
+  "base": "ubuntu",
+  "description": "Compare two sorted files line by line",
+  "args": [
+    {
+      "name": "file1",
+      "template": "filepaths"
+    },
+    {
+      "name": "file2",
+      "template": "filepaths"
+    }
+  ]
+}

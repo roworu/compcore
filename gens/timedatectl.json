@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "systemd"
+  ],
+  "description": "Query or change the system time and date",
+  "sections": [
+    "commands"
+  ],
+  "depth": 1,
+  "persistent": true
+}

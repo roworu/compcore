@@ -1,0 +1,10 @@
+{
+  "base": "ubuntu",
+  "description": "Number lines of files",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

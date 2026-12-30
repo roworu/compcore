@@ -1,0 +1,11 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "passwd"
+  ],
+  "description": "Modify a user account",
+  "args": {
+    "name": "login",
+    "template": "accounts:users"
+  }
+}

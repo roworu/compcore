@@ -1,0 +1,4 @@
+{
+  "base": "ubuntu",
+  "description": "Copy standard input to files and standard output"
+}

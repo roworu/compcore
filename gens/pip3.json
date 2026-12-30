@@ -1,0 +1,38 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "python3",
+    "python3-pip"
+  ],
+  "description": "Python package installer",
+  "sections": [
+    "commands"
+  ],
+  "depth": 1,
+  "top": [
+    "install",
+    "uninstall",
+    "list",
+    "show",
+    "freeze"
+  ],
+  "subArgs": {
+    "install": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "filepaths"
+    },
+    "uninstall": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "show": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "download": {
+      "name": "package",
+      "isVariadic": true
+    }
+  }
+}

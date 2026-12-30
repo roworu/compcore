@@ -1,0 +1,58 @@
+{
+  "base": "alpine",
+  "description": "Alpine package manager",
+  "sections": [
+    "*"
+  ],
+  "depth": 1,
+  "top": [
+    "add",
+    "del",
+    "update",
+    "upgrade",
+    "search",
+    "info"
+  ],
+  "persistent": true,
+  "subArgs": {
+    "add": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apk"
+    },
+    "del": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apk"
+    },
+    "info": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apk"
+    },
+    "fetch": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apk"
+    },
+    "fix": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apk"
+    },
+    "policy": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apk"
+    },
+    "search": {
+      "name": "pattern",
+      "template": "packages:apk"
+    },
+    "upgrade": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:apk"
+    }
+  }
+}

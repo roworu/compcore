@@ -1,0 +1,11 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "iputils-ping"
+  ],
+  "install": "cp /usr/bin/ping /usr/local/bin/ping",
+  "description": "Send ICMP echo requests to network hosts",
+  "args": {
+    "name": "destination"
+  }
+}

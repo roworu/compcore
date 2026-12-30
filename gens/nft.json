@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "nftables"
+  ],
+  "description": "Administer nftables rules",
+  "args": {
+    "name": "command",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

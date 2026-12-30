@@ -1,0 +1,22 @@
+{
+  "ubuntu": {
+    "image": "docker.io/library/ubuntu:26.04",
+    "install": "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends"
+  },
+  "fedora": {
+    "image": "docker.io/library/fedora:latest",
+    "install": "dnf install -y"
+  },
+  "arch": {
+    "image": "docker.io/library/archlinux:latest",
+    "install": "pacman -Syu --noconfirm --needed --quiet"
+  },
+  "opensuse": {
+    "image": "registry.opensuse.org/opensuse/tumbleweed:latest",
+    "install": "zypper --non-interactive install"
+  },
+  "alpine": {
+    "image": "docker.io/library/alpine:latest",
+    "install": "apk add"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "base": "arch",
+  "packages": [
+    "pacman-contrib"
+  ],
+  "description": "Update the checksums of a PKGBUILD",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isOptional": true
+  }
+}

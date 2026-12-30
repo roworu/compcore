@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "mount"
+  ],
+  "description": "Unmount filesystems",
+  "args": {
+    "name": "mountpoint",
+    "template": "folders",
+    "isVariadic": true
+  }
+}

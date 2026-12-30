@@ -1,0 +1,44 @@
+{
+  "base": "ubuntu",
+  "description": "Print lines that match patterns",
+  "args": [
+    {
+      "name": "pattern"
+    },
+    {
+      "name": "file",
+      "template": "filepaths",
+      "isVariadic": true
+    }
+  ],
+  "overlay": {
+    "options": [
+      {
+        "name": "--color",
+        "description": "Colorize the output",
+        "args": {
+          "name": "when",
+          "isOptional": true,
+          "suggestions": [
+            "always",
+            "auto",
+            "never"
+          ]
+        }
+      },
+      {
+        "name": "--colour",
+        "description": "Colorize the output",
+        "args": {
+          "name": "when",
+          "isOptional": true,
+          "suggestions": [
+            "always",
+            "auto",
+            "never"
+          ]
+        }
+      }
+    ]
+  }
+}

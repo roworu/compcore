@@ -1,0 +1,148 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "python3",
+    "python3-pip"
+  ],
+  "install": "pip install --break-system-packages --quiet uv",
+  "description": "Extremely fast Python package manager",
+  "sections": [
+    "commands"
+  ],
+  "depth": 2,
+  "subArgs": {
+    "run": {
+      "name": "command",
+      "isVariadic": true
+    },
+    "init": {
+      "name": "path",
+      "template": "folders",
+      "isOptional": true
+    },
+    "add": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "remove": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "venv": {
+      "name": "path",
+      "template": "folders",
+      "isOptional": true
+    },
+    "build": {
+      "name": "source",
+      "template": "folders",
+      "isOptional": true
+    },
+    "publish": {
+      "name": "file",
+      "template": "filepaths",
+      "isVariadic": true
+    },
+    "pip install": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "pip uninstall": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "pip show": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "pip compile": {
+      "name": "file",
+      "template": "filepaths",
+      "isVariadic": true
+    },
+    "pip sync": {
+      "name": "file",
+      "template": "filepaths",
+      "isVariadic": true
+    },
+    "tool run": {
+      "name": "command",
+      "isVariadic": true
+    },
+    "tool install": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "tool upgrade": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "tool uninstall": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "python install": {
+      "name": "version",
+      "isVariadic": true
+    },
+    "python uninstall": {
+      "name": "version",
+      "isVariadic": true
+    },
+    "python pin": {
+      "name": "version"
+    },
+    "python find": {
+      "name": "version"
+    }
+  },
+  "overlay": {
+    "subcommands": [
+      {
+        "name": "run",
+        "priority": 80
+      },
+      {
+        "name": "add",
+        "priority": 78
+      },
+      {
+        "name": "sync",
+        "priority": 77
+      },
+      {
+        "name": "lock",
+        "priority": 76
+      },
+      {
+        "name": "init",
+        "priority": 75
+      },
+      {
+        "name": "venv",
+        "priority": 75
+      },
+      {
+        "name": "pip",
+        "priority": 75
+      },
+      {
+        "name": "tool",
+        "priority": 75
+      },
+      {
+        "name": "python",
+        "priority": 75
+      }
+    ],
+    "options": [
+      {
+        "name": "--project",
+        "args": {
+          "name": "project",
+          "template": "folders"
+        }
+      }
+    ]
+  }
+}

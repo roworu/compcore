@@ -1,0 +1,11 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ufw"
+  ],
+  "description": "Uncomplicated firewall",
+  "sections": [
+    "commands"
+  ],
+  "depth": 0
+}

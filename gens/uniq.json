@@ -1,0 +1,4 @@
+{
+  "base": "ubuntu",
+  "description": "Report or omit repeated lines"
+}

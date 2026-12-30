@@ -1,0 +1,10 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "passwd"
+  ],
+  "description": "Create a new user",
+  "args": {
+    "name": "login"
+  }
+}

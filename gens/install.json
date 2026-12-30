@@ -1,0 +1,9 @@
+{
+  "base": "ubuntu",
+  "description": "Copy files and set attributes",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

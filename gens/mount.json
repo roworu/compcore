@@ -1,0 +1,19 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "mount"
+  ],
+  "description": "Mount a filesystem",
+  "args": [
+    {
+      "name": "device",
+      "isOptional": true,
+      "template": "filepaths"
+    },
+    {
+      "name": "mountpoint",
+      "isOptional": true,
+      "template": "folders"
+    }
+  ]
+}

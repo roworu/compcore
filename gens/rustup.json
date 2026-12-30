@@ -1,0 +1,18 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "rustup"
+  ],
+  "description": "Install and manage Rust toolchains",
+  "depth": 2,
+  "top": [
+    "update",
+    "toolchain",
+    "default",
+    "component",
+    "target",
+    "show",
+    "run",
+    "override"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ca-certificates",
+    "curl",
+    "unzip"
+  ],
+  "install": "a=$(dpkg --print-architecture) && v=$(curl -fsSL https://checkpoint-api.hashicorp.com/v1/check/terraform | sed 's/.*\"current_version\":\"\\([^\"]*\\)\".*/\\1/') && curl -fsSLo /tmp/tf.zip https://releases.hashicorp.com/terraform/$v/terraform_${v}_linux_$a.zip && unzip -q /tmp/tf.zip -d /usr/local/bin",
+  "description": "Build, change and destroy infrastructure as code",
+  "depth": 1,
+  "top": [
+    "init",
+    "plan",
+    "apply",
+    "destroy",
+    "validate",
+    "fmt",
+    "output",
+    "state"
+  ]
+}

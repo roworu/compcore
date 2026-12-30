@@ -1,0 +1,13 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "gnupg"
+  ],
+  "description": "OpenPGP encryption and signing tool",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isOptional": true,
+    "isVariadic": true
+  }
+}

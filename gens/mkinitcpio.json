@@ -1,0 +1,30 @@
+{
+  "base": "arch",
+  "packages": [
+    "mkinitcpio"
+  ],
+  "description": "Create an initial ramdisk",
+  "overlay": {
+    "options": [
+      {
+        "name": [
+          "-k",
+          "--kernel"
+        ],
+        "description": "Use specified kernel version",
+        "args": {
+          "name": "kernelver"
+        }
+      },
+      {
+        "name": [
+          "-p",
+          "--preset"
+        ],
+        "args": {
+          "name": "preset"
+        }
+      }
+    ]
+  }
+}

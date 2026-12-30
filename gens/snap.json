@@ -1,0 +1,56 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "snapd"
+  ],
+  "description": "Install and manage snaps",
+  "help": [
+    "help",
+    "--all"
+  ],
+  "sections": [
+    "*"
+  ],
+  "depth": 1,
+  "top": [
+    "install",
+    "remove",
+    "list",
+    "find",
+    "refresh",
+    "info"
+  ],
+  "subArgs": {
+    "install": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "remove": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "info": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "refresh": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "revert": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "enable": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "disable": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "find": {
+      "name": "pattern"
+    }
+  }
+}

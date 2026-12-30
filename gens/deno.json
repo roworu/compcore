@@ -1,0 +1,48 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "install": "npm install -g deno",
+  "description": "Secure runtime for JavaScript and TypeScript",
+  "depth": 1,
+  "top": [
+    "run",
+    "task",
+    "test",
+    "fmt",
+    "lint",
+    "add",
+    "install",
+    "compile"
+  ],
+  "subArgs": {
+    "run": {
+      "name": "script",
+      "template": "filepaths"
+    },
+    "test": {
+      "name": "file",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    },
+    "fmt": {
+      "name": "file",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    },
+    "lint": {
+      "name": "file",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    },
+    "compile": {
+      "name": "script",
+      "template": "filepaths"
+    }
+  }
+}

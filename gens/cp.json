@@ -1,0 +1,4 @@
+{
+  "base": "ubuntu",
+  "description": "Copy files and directories"
+}

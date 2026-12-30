@@ -1,0 +1,7 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "diffutils"
+  ],
+  "description": "Compare files line by line"
+}

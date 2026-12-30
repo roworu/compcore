@@ -1,0 +1,20 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "install": "npm install -g pnpm",
+  "description": "Fast, disk space efficient package manager",
+  "depth": 1,
+  "top": [
+    "install",
+    "add",
+    "remove",
+    "run",
+    "exec",
+    "dlx",
+    "update",
+    "test"
+  ]
+}

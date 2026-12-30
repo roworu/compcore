@@ -1,0 +1,4 @@
+{
+  "base": "ubuntu",
+  "description": "Print the last lines of files"
+}

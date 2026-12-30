@@ -1,0 +1,9 @@
+{
+  "base": "arch",
+  "description": "Add packages to a repository database",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

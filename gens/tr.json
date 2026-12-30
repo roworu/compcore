@@ -1,0 +1,4 @@
+{
+  "base": "ubuntu",
+  "description": "Translate or delete characters"
+}

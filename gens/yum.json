@@ -1,0 +1,99 @@
+{
+  "base": "fedora",
+  "description": "Fedora and RHEL package manager",
+  "sections": [
+    "command",
+    "subcommand"
+  ],
+  "top": [
+    "install",
+    "remove",
+    "upgrade",
+    "search",
+    "info",
+    "list",
+    "autoremove"
+  ],
+  "persistent": true,
+  "subArgs": {
+    "install": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "remove": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "reinstall": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "downgrade": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "upgrade": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "info": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "list": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "provides": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "swap": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "search": {
+      "name": "pattern",
+      "template": "packages:dnf"
+    },
+    "distro-sync": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "debuginfo-install": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "autoremove": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "repoquery": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "download": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    },
+    "changelog": {
+      "name": "package",
+      "isVariadic": true,
+      "template": "packages:dnf"
+    }
+  }
+}

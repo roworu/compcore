@@ -1,0 +1,10 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "passwd"
+  ],
+  "description": "Create a new group",
+  "args": {
+    "name": "group"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "base": "ubuntu",
+  "description": "Stream editor for filtering and transforming text",
+  "args": [
+    {
+      "name": "script"
+    },
+    {
+      "name": "file",
+      "template": "filepaths",
+      "isVariadic": true
+    }
+  ]
+}

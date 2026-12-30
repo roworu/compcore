@@ -1,0 +1,7 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "procps"
+  ],
+  "description": "Display the amount of free and used memory"
+}

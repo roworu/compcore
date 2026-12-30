@@ -1,0 +1,11 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "kmod"
+  ],
+  "description": "Add and remove kernel modules",
+  "args": {
+    "name": "module",
+    "isVariadic": true
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "base": "ubuntu",
+  "description": "Print line, word and byte counts"
+}

@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "systemd"
+  ],
+  "description": "Control the systemd login manager",
+  "sections": [
+    "commands"
+  ],
+  "depth": 0,
+  "persistent": true
+}

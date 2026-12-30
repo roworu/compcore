@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "systemd"
+  ],
+  "description": "Query or change the system hostname",
+  "sections": [
+    "commands"
+  ],
+  "depth": 1,
+  "persistent": true
+}

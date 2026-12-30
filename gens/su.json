@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "util-linux"
+  ],
+  "description": "Run a shell as another user",
+  "args": {
+    "name": "user",
+    "isOptional": true,
+    "template": "accounts:users"
+  }
+}

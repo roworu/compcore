@@ -1,0 +1,9 @@
+{
+  "base": "arch",
+  "description": "Manage pacman's keyring",
+  "args": {
+    "name": "key",
+    "isVariadic": true,
+    "isOptional": true
+  }
+}

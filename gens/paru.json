@@ -1,0 +1,146 @@
+{
+  "base": "arch",
+  "packages": [
+    "base-devel",
+    "git"
+  ],
+  "install": "{ id build || { useradd -m build && echo 'build ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers; }; } && su build -c 'cd && git clone -q https://aur.archlinux.org/paru-bin.git && cd paru-bin && makepkg -si --noconfirm'",
+  "description": "AUR helper and pacman wrapper",
+  "args": {
+    "name": "package",
+    "isVariadic": true,
+    "template": "packages:pacman"
+  },
+  "extraHelp": [
+    [
+      "-D",
+      "--help"
+    ],
+    [
+      "-F",
+      "--help"
+    ],
+    [
+      "-Q",
+      "--help"
+    ],
+    [
+      "-R",
+      "--help"
+    ],
+    [
+      "-S",
+      "--help"
+    ],
+    [
+      "-T",
+      "--help"
+    ],
+    [
+      "-U",
+      "--help"
+    ]
+  ],
+  "overlay": {
+    "options": [
+      {
+        "name": [
+          "-S",
+          "--sync"
+        ],
+        "description": "Install packages, -Syu updates the system",
+        "priority": 76
+      },
+      {
+        "name": [
+          "-R",
+          "--remove"
+        ],
+        "description": "Remove packages",
+        "priority": 75
+      },
+      {
+        "name": [
+          "-Q",
+          "--query"
+        ],
+        "description": "Query installed packages",
+        "priority": 75
+      },
+      {
+        "name": [
+          "-G",
+          "--getpkgbuild"
+        ],
+        "description": "Download PKGBUILDs",
+        "priority": 70
+      },
+      {
+        "name": [
+          "-U",
+          "--upgrade"
+        ],
+        "description": "Install package files",
+        "args": {
+          "name": "file",
+          "template": "filepaths",
+          "isVariadic": true
+        }
+      },
+      {
+        "name": [
+          "-F",
+          "--files"
+        ],
+        "description": "Query the files database"
+      },
+      {
+        "name": [
+          "-D",
+          "--database"
+        ],
+        "description": "Operate on the package database"
+      },
+      {
+        "name": [
+          "-T",
+          "--deptest"
+        ],
+        "description": "Check dependencies"
+      },
+      {
+        "name": [
+          "-V",
+          "--version"
+        ],
+        "description": "Show the version"
+      },
+      {
+        "name": [
+          "-h",
+          "--help"
+        ],
+        "description": "Show help, with an operation its options"
+      },
+      {
+        "name": [
+          "-B",
+          "--build"
+        ],
+        "description": "Build PKGBUILDs in folders",
+        "args": {
+          "name": "dir",
+          "template": "folders",
+          "isVariadic": true
+        }
+      },
+      {
+        "name": [
+          "-P",
+          "--show"
+        ],
+        "description": "Show paru information"
+      }
+    ]
+  }
+}

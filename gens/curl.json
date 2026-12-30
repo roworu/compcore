@@ -1,0 +1,15 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "curl"
+  ],
+  "description": "Transfer data from or to a server",
+  "help": [
+    "--help",
+    "all"
+  ],
+  "args": {
+    "name": "url",
+    "isVariadic": true
+  }
+}

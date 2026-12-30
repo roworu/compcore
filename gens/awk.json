@@ -1,0 +1,18 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "gawk"
+  ],
+  "description": "Pattern scanning and processing language",
+  "args": [
+    {
+      "name": "program"
+    },
+    {
+      "name": "file",
+      "template": "filepaths",
+      "isOptional": true,
+      "isVariadic": true
+    }
+  ]
+}

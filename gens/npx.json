@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "description": "Run a command from an npm package",
+  "args": {
+    "name": "command",
+    "isVariadic": true
+  }
+}

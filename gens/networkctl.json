@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "systemd"
+  ],
+  "description": "Query or modify network links",
+  "sections": [
+    "commands"
+  ],
+  "depth": 0,
+  "persistent": true
+}

@@ -1,0 +1,7 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "file"
+  ],
+  "description": "Determine file type"
+}

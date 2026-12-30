@@ -1,0 +1,40 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "buildah"
+  ],
+  "description": "Build OCI container images",
+  "depth": 1,
+  "persistent": true,
+  "top": [
+    "build",
+    "from",
+    "run",
+    "commit",
+    "push",
+    "images",
+    "containers",
+    "rm",
+    "rmi"
+  ],
+  "subArgs": {
+    "build": {
+      "name": "context",
+      "template": "folders",
+      "isOptional": true
+    },
+    "push": {
+      "name": "image",
+      "template": "podman:images"
+    },
+    "rmi": {
+      "name": "image",
+      "template": "podman:images",
+      "isVariadic": true
+    },
+    "from": {
+      "name": "image",
+      "template": "podman:images"
+    }
+  }
+}

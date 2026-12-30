@@ -1,0 +1,4 @@
+{
+  "base": "ubuntu",
+  "description": "Display file or file system status"
+}

@@ -1,0 +1,191 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ca-certificates",
+    "curl"
+  ],
+  "install": "a=$(dpkg --print-architecture) && v=$(curl -fsSL https://dl.k8s.io/release/stable.txt) && curl -fsSLo /usr/local/bin/kubectl https://dl.k8s.io/release/$v/bin/linux/$a/kubectl && chmod +x /usr/local/bin/kubectl",
+  "description": "Control Kubernetes clusters",
+  "depth": 2,
+  "top": [
+    "get",
+    "describe",
+    "apply",
+    "logs",
+    "exec",
+    "delete",
+    "create",
+    "edit",
+    "port-forward",
+    "rollout",
+    "config"
+  ],
+  "extraHelp": [
+    [
+      "options"
+    ]
+  ],
+  "persistent": true,
+  "overlay": {
+    "subcommands": [
+      {
+        "name": "get",
+        "args": [
+          {
+            "name": "resource",
+            "suggestions": [
+              "pods",
+              "deployments",
+              "services",
+              "nodes",
+              "namespaces",
+              "configmaps",
+              "secrets",
+              "ingresses",
+              "jobs",
+              "cronjobs",
+              "statefulsets",
+              "daemonsets",
+              "replicasets",
+              "persistentvolumeclaims",
+              "persistentvolumes",
+              "serviceaccounts",
+              "events",
+              "all"
+            ]
+          },
+          {
+            "name": "name",
+            "isOptional": true,
+            "isVariadic": true
+          }
+        ]
+      },
+      {
+        "name": "describe",
+        "args": [
+          {
+            "name": "resource",
+            "suggestions": [
+              "pods",
+              "deployments",
+              "services",
+              "nodes",
+              "namespaces",
+              "configmaps",
+              "secrets",
+              "ingresses",
+              "jobs",
+              "cronjobs",
+              "statefulsets",
+              "daemonsets",
+              "replicasets",
+              "persistentvolumeclaims",
+              "persistentvolumes",
+              "serviceaccounts",
+              "events",
+              "all"
+            ]
+          },
+          {
+            "name": "name",
+            "isOptional": true,
+            "isVariadic": true
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "args": [
+          {
+            "name": "resource",
+            "suggestions": [
+              "pods",
+              "deployments",
+              "services",
+              "nodes",
+              "namespaces",
+              "configmaps",
+              "secrets",
+              "ingresses",
+              "jobs",
+              "cronjobs",
+              "statefulsets",
+              "daemonsets",
+              "replicasets",
+              "persistentvolumeclaims",
+              "persistentvolumes",
+              "serviceaccounts",
+              "events",
+              "all"
+            ]
+          },
+          {
+            "name": "name",
+            "isOptional": true,
+            "isVariadic": true
+          }
+        ]
+      },
+      {
+        "name": "edit",
+        "args": [
+          {
+            "name": "resource",
+            "suggestions": [
+              "pods",
+              "deployments",
+              "services",
+              "nodes",
+              "namespaces",
+              "configmaps",
+              "secrets",
+              "ingresses",
+              "jobs",
+              "cronjobs",
+              "statefulsets",
+              "daemonsets",
+              "replicasets",
+              "persistentvolumeclaims",
+              "persistentvolumes",
+              "serviceaccounts",
+              "events",
+              "all"
+            ]
+          },
+          {
+            "name": "name",
+            "isOptional": true,
+            "isVariadic": true
+          }
+        ]
+      },
+      {
+        "name": "explain",
+        "args": {
+          "name": "resource",
+          "suggestions": [
+            "pods",
+            "deployments",
+            "services",
+            "nodes",
+            "namespaces",
+            "configmaps",
+            "secrets",
+            "ingresses",
+            "jobs",
+            "cronjobs",
+            "statefulsets",
+            "daemonsets",
+            "replicasets",
+            "persistentvolumeclaims",
+            "persistentvolumes",
+            "serviceaccounts",
+            "events",
+            "all"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "base": "arch",
+  "packages": [
+    "pacman-contrib"
+  ],
+  "description": "Show a package's dependency tree",
+  "args": {
+    "name": "package",
+    "template": "packages:pacman"
+  }
+}

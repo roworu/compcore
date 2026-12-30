@@ -1,0 +1,14 @@
+{
+  "base": "ubuntu",
+  "description": "Change file mode bits",
+  "args": [
+    {
+      "name": "mode"
+    },
+    {
+      "name": "file",
+      "template": "filepaths",
+      "isVariadic": true
+    }
+  ]
+}

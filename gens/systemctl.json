@@ -1,0 +1,164 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "systemd"
+  ],
+  "description": "Control the systemd system and service manager",
+  "sections": [
+    "commands"
+  ],
+  "depth": 0,
+  "top": [
+    "status",
+    "start",
+    "stop",
+    "restart",
+    "enable",
+    "disable",
+    "reload",
+    "daemon-reload",
+    "list-units"
+  ],
+  "persistent": true,
+  "subArgs": {
+    "start": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "stop": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "restart": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "reload": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "status": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "enable": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "disable": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "is-active": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "is-enabled": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "mask": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "unmask": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "cat": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "edit": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "kill": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "try-restart": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "reload-or-restart": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "show": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "try-reload-or-restart": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "reenable": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "reset-failed": {
+      "name": "unit",
+      "isVariadic": true,
+      "isOptional": true,
+      "template": "systemd:units"
+    },
+    "list-dependencies": {
+      "name": "unit",
+      "isOptional": true,
+      "template": "systemd:units"
+    },
+    "isolate": {
+      "name": "unit",
+      "template": "systemd:units"
+    },
+    "freeze": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "thaw": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "clean": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "preset": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "revert": {
+      "name": "unit",
+      "isVariadic": true,
+      "template": "systemd:units"
+    },
+    "set-default": {
+      "name": "target",
+      "template": "systemd:units"
+    }
+  }
+}

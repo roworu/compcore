@@ -1,0 +1,10 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "zip"
+  ],
+  "description": "Package and compress files",
+  "help": [
+    "-h"
+  ]
+}

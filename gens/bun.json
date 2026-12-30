@@ -1,0 +1,24 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "install": "npm install -g bun",
+  "description": "Fast JavaScript runtime, bundler, test runner and package manager",
+  "depth": 1,
+  "top": [
+    "run",
+    "install",
+    "add",
+    "remove",
+    "x",
+    "test",
+    "build"
+  ],
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isOptional": true
+  }
+}
