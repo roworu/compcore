@@ -1,6 +1,6 @@
 # changelog
 
-## unreleased
+## 0.1.6 - 2026-12-30
 
 - describe how each spec is generated in one `gens/<command>.json`
 - complete shell aliases like what they stand for, the frontend sends them (`aliases` record)
@@ -17,6 +17,8 @@
 - complete the folders zoxide knows for `z`, and add specs for z, zi and zoxide
 - start the description of production values with `[prod]`
 - read only the typed parts of the aws, gcloud and az specs: a few milliseconds the first time, and less memory
+- update the dnf, uv, zypper, llama-cli, claude and pacman specs
+- help parser: names padded into columns, dashes inside words, and options mentioned in prose
 
 ## 0.1.5 - 2026-12-22
 
