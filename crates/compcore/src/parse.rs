@@ -15,6 +15,8 @@ pub struct LineContext {
     pub redirect: bool,
     /// option of a typed `--name=value`, then `prefix` and `start` are of the value
     pub option: Option<String>,
+    /// char offset of the `$` of a variable whose name is being typed
+    pub variable: Option<usize>,
 }
 
 /// split `line`, the buffer up to the cursor
@@ -55,6 +57,7 @@ fn parse_into(line: &[char], done: &mut Vec<Vec<String>>) -> LineContext {
         };
 
     for (ix, &c) in line.iter().enumerate() {
+        let before = context.variable.take();
         if escaped {
             escaped = false;
             // in double quotes a backslash only escapes what the quotes would expand
@@ -68,6 +71,12 @@ fn parse_into(line: &[char], done: &mut Vec<Vec<String>>) -> LineContext {
             }
             continue;
         }
+        context.variable = match c {
+            '$' if quote != Some('\'') => Some(ix),
+            '{' if ix > 0 && before == Some(ix - 1) => before,
+            _ if c == '_' || c.is_ascii_alphanumeric() => before,
+            _ => None,
+        };
         match quote {
             Some('\'') if c == '\'' => quote = None,
             Some('"') if c == '"' => quote = None,
@@ -89,6 +98,11 @@ fn parse_into(line: &[char], done: &mut Vec<Vec<String>>) -> LineContext {
                     let (start, text) = word.as_mut().unwrap();
                     equals = Some((*start, ix + 1, text.len()));
                     text.push(c);
+                }
+                // the braces of ${name}
+                '{' if context.variable.is_some() => word.as_mut().unwrap().1.push(c),
+                '}' if before.is_some_and(|at| line.get(at + 1) == Some(&'{')) => {
+                    word.as_mut().unwrap().1.push(c);
                 }
                 ' ' | '\t' => finish(&mut word, &mut context, &mut redirect),
                 '>' | '<' => {
@@ -250,5 +264,25 @@ mod tests {
         // like the shell: "a\nb" keeps its backslash, "a\"b" and "a\$b" lose it
         let context = at_end(r#"echo "a\nb" "a\"b" "a\$b" x"#);
         assert_eq!(context.words, ["echo", r"a\nb", r#"a"b"#, "a$b"]);
+    }
+
+    #[test]
+    fn variables_are_seen_where_the_shell_expands_them() {
+        assert_eq!(at_end("echo $HO").variable, Some(5));
+        assert_eq!(at_end("echo $").variable, Some(5));
+        assert_eq!(at_end("echo a/${HO").variable, Some(7));
+        assert_eq!(at_end("echo \"a $HO").variable, Some(8));
+        for line in [
+            "echo '$HO",
+            r"echo \$HO",
+            "echo $HOME/",
+            "echo ${HOME}",
+            "echo $(HO",
+        ] {
+            assert_eq!(at_end(line).variable, None, "{line}");
+        }
+        // the braces start no new command
+        assert_eq!(at_end("echo ${HOME}/x y").words, ["echo", "${HOME}/x"]);
+        assert_eq!(at_end("{ echo").prefix, "echo");
     }
 }

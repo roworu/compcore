@@ -261,6 +261,7 @@ get no reply, and versions that don't know one ignore it:
 
 ```
 aliases ( \x1f name \x1f value )*    replaces the aliases sent before
+variables ( \x1f name )*    replaces the names sent before, exported ones aren't needed
 history ( \x1f time \x1f cwd \x1f line )*    adds lines that were run, oldest first
 ```
 
@@ -269,7 +270,8 @@ stays in memory, the newest 10,000 lines of it.
 
 a rust frontend keeps a `Session` and calls `compcore::complete_with` instead. aliases are
 expanded before the spec is looked up, so `gco ` completes like `git checkout `, and are
-listed with the commands.
+listed with the commands. `$HO` and `${HO` complete to variables, by name only: their values may
+be secrets and are never sent or shown.
 
 cursor, start and end count chars; the frontend replaces chars start..end with the picked
 insert, which is already quoted for the shell. requests queued while one is answered replace

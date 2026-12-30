@@ -1,5 +1,5 @@
-//! what a frontend knows about its shell and the engine can't see: aliases and
-//! the history
+//! what a frontend knows about its shell and the engine can't see: aliases,
+//! variables and the history
 
 use std::{
     collections::{HashMap, HashSet, VecDeque},
@@ -15,6 +15,7 @@ const MAX_HISTORY: usize = 10_000;
 #[derive(Clone, Debug, Default)]
 pub struct Session {
     aliases: HashMap<String, String>,
+    variables: Vec<String>,
     history: VecDeque<Run>,
 }
 
@@ -32,6 +33,15 @@ impl Session {
     /// replaces the known aliases, pairs of name and value
     pub fn set_aliases(&mut self, aliases: impl IntoIterator<Item = (String, String)>) {
         self.aliases = aliases.into_iter().collect();
+    }
+
+    /// replaces the names of the shell's variables. exported ones are known without it
+    pub fn set_variables(&mut self, names: impl IntoIterator<Item = String>) {
+        self.variables = names.into_iter().collect();
+    }
+
+    pub(crate) fn variables(&self) -> &[String] {
+        &self.variables
     }
 
     /// adds a line that was run at `time` (unix seconds, 0 when unknown) in `cwd` (empty when

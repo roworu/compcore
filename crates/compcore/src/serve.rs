@@ -8,6 +8,7 @@
 //! these records have no seq and get no reply, and versions that don't know one ignore it:
 //!
 //!   aliases ( \x1f name \x1f value )*    replaces the aliases sent before
+//!   variables ( \x1f name )*    replaces the names sent before, exported ones aren't needed
 //!   history ( \x1f time \x1f cwd \x1f line )*    adds lines that were run, oldest first
 //!
 //! time is in unix seconds, 0 when it isn't known, and cwd is empty when it isn't
@@ -83,6 +84,7 @@ fn update(session: &mut Session, record: &str) -> bool {
                 Some((fields.next()?, fields.next()?))
             }));
         }
+        Some("variables") => session.set_variables(fields),
         Some("history") => {
             while let (Some(time), Some(cwd), Some(line)) =
                 (fields.next(), fields.next(), fields.next())

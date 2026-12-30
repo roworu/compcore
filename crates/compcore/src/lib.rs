@@ -112,6 +112,13 @@ pub fn complete_with(request: &Request, session: &Session, specs: &Specs) -> Com
         query: &context.prefix,
         candidates: Vec::new(),
     };
+    if let Some(at) = context.variable {
+        context.start = at;
+        let name: String = chars[at + 1..cursor].iter().collect();
+        found.query = name.trim_start_matches('{');
+        add_variables(&mut found, session, name.starts_with('{'));
+        return completions(found, &context, &chars, cursor);
+    }
     match command_words(&context.words) {
         _ if context.redirect => add_paths(&mut found, &context, request, true),
         // the value of a wrapper's option, like the user of sudo -u
@@ -152,8 +159,13 @@ pub fn complete_with(request: &Request, session: &Session, specs: &Specs) -> Com
         }
         Some([]) => add_commands(&mut found, &context, request, session, specs),
     }
+    add_usage(&mut found.candidates, &context, request, session);
+    completions(found, &context, &chars, cursor)
+}
+
+/// the best of what was found, best first
+fn completions(found: Found, context: &LineContext, chars: &[char], cursor: usize) -> Completions {
     let mut candidates = found.candidates;
-    add_usage(&mut candidates, &context, request, session);
     candidates.sort_by(|a, b| {
         a.score
             .cmp(&b.score)
@@ -349,6 +361,37 @@ impl Found<'_> {
             priority: priority.unwrap_or(DEFAULT_PRIORITY).min(100),
         });
         self.candidates.last_mut()
+    }
+}
+
+/// names of variables, never their values: these may be secrets
+fn add_variables(found: &mut Found, session: &Session, braces: bool) {
+    let exported: Vec<String> = std::env::vars_os()
+        .filter_map(|(name, _)| name.into_string().ok())
+        .collect();
+    // no space after them, what follows may belong to the same word
+    let insert = |name: &str| match braces {
+        true => format!("${{{name}}}"),
+        false => format!("${name}"),
+    };
+    for (names, description) in [
+        (exported.as_slice(), "exported variable"),
+        (session.variables(), "shell variable"),
+    ] {
+        let description = description.to_string();
+        for name in names {
+            let added = found.add(
+                std::slice::from_ref(name),
+                insert,
+                Some(&description),
+                Kind::Suggestion,
+                None,
+                false,
+            );
+            if let Some(candidate) = added {
+                candidate.label = format!("${name}");
+            }
+        }
     }
 }
 
@@ -1093,5 +1136,44 @@ mod tests {
         assert_eq!(labels(&at("tool r")), ["run", "remove", "Rebuild"]);
         assert_eq!(labels(&at("tool rm "))[0], "sub dir/");
         assert_eq!(labels(&at("tool --color=")), ["never", "always"]);
+    }
+
+    #[test]
+    fn variables_complete_by_name() {
+        let dir = fixture("variables");
+        let mut session = Session::default();
+        session.set_variables(["compcore_test_var".to_string(), "PATH".to_string()]);
+        let at = |line: &str| {
+            let request = Request {
+                buffer: line.into(),
+                cursor: line.len(),
+                cwd: dir.clone(),
+                path_var: String::new(),
+                home: None,
+                probe_help: false,
+            };
+            complete_with(&request, &session, &Specs::load(None, None))
+        };
+        let found = at("cat a/$compcore_t");
+        assert_eq!(labels(&found), ["$compcore_test_var"]);
+        assert_eq!(inserts(&found), ["$compcore_test_var"]);
+        // only the variable is replaced, not the word around it
+        assert_eq!((found.start, found.typed.as_str()), (6, "$compcore_t"));
+        assert_eq!(inserts(&at("cat \"${compcore_t")), ["${compcore_test_var}"]);
+        // exported ones are known, and listed once
+        let found = at("cat $PATH");
+        assert_eq!(labels(&found)[0], "$PATH");
+        assert_eq!(
+            labels(&found)
+                .iter()
+                .filter(|name| **name == "$PATH")
+                .count(),
+            1
+        );
+        assert_eq!(
+            found.candidates[0].description.as_deref(),
+            Some("exported variable")
+        );
+        assert!(at("cat '$PATH").candidates.is_empty());
     }
 }
