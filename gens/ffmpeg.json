@@ -1,0 +1,17 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ffmpeg"
+  ],
+  "description": "Convert audio and video",
+  "depth": 0,
+  "help": [
+    "-hide_banner",
+    "-h",
+    "long"
+  ],
+  "args": {
+    "name": "output",
+    "template": "filepaths"
+  }
+}

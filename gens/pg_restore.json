@@ -1,0 +1,49 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "postgresql-client"
+  ],
+  "description": "Restore a PostgreSQL dump",
+  "depth": 0,
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isOptional": true
+  },
+  "overlay": {
+    "options": [
+      {
+        "name": [
+          "-F",
+          "--format"
+        ],
+        "args": {
+          "name": "format",
+          "suggestions": [
+            {
+              "name": "c",
+              "description": "Custom"
+            },
+            {
+              "name": "d",
+              "description": "Directory"
+            },
+            {
+              "name": "t",
+              "description": "Tar"
+            }
+          ]
+        }
+      },
+      {
+        "name": [
+          "-f",
+          "--file"
+        ],
+        "args": {
+          "template": "filepaths"
+        }
+      }
+    ]
+  }
+}

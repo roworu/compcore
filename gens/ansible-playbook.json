@@ -1,0 +1,14 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ansible-core"
+  ],
+  "description": "Run Ansible playbooks",
+  "depth": 0,
+  "args": {
+    "name": "playbook",
+    "template": "filepaths",
+    "isVariadic": true
+  },
+  "install": "printf '#!/bin/sh\\nLC_ALL=C.UTF-8 exec /usr/bin/%s \"$@\"\\n' ansible-playbook > /usr/local/bin/ansible-playbook && chmod +x /usr/local/bin/ansible-playbook"
+}

@@ -1,0 +1,14 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "vim"
+  ],
+  "description": "Vi IMproved, a text editor",
+  "depth": 0,
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  },
+  "install": "ln -sf /usr/bin/vim.basic /usr/local/bin/vim"
+}

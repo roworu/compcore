@@ -1,0 +1,8 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ninja-build"
+  ],
+  "description": "Small build system with a focus on speed",
+  "depth": 0
+}

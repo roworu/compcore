@@ -1,0 +1,712 @@
+{
+  "name": "mysql",
+  "description": "MySQL command-line client",
+  "options": [
+    {
+      "name": [
+        "-?",
+        "--help"
+      ],
+      "description": "Display this help and exit"
+    },
+    {
+      "name": [
+        "-I",
+        "--help"
+      ],
+      "description": "Synonym for -?"
+    },
+    {
+      "name": "--auto-rehash",
+      "description": "Enable automatic rehashing"
+    },
+    {
+      "name": [
+        "-A",
+        "--no-auto-rehash"
+      ],
+      "description": "No automatic rehashing"
+    },
+    {
+      "name": "--auto-vertical-output",
+      "description": "Automatically switch to vertical output mode if the result is wider than the terminal width"
+    },
+    {
+      "name": [
+        "-B",
+        "--batch"
+      ],
+      "description": "Don't use history file"
+    },
+    {
+      "name": "--bind-address",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--binary-as-hex",
+      "description": "Print binary data as hex"
+    },
+    {
+      "name": "--character-sets-dir",
+      "description": "Directory for character set files",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--column-type-info",
+      "description": "Display column type information"
+    },
+    {
+      "name": "--commands",
+      "description": "Enable or disable processing of local mysql commands. (Defaults to on"
+    },
+    {
+      "name": [
+        "-c",
+        "--comments"
+      ],
+      "description": "Preserve comments"
+    },
+    {
+      "name": [
+        "-C",
+        "--compress"
+      ],
+      "description": "Use compression in server/client protocol"
+    },
+    {
+      "name": [
+        "-#",
+        "--debug"
+      ],
+      "description": "This is a non-debug version",
+      "args": {
+        "name": "value",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--debug-check",
+      "description": "This is a non-debug version"
+    },
+    {
+      "name": [
+        "-T",
+        "--debug-info"
+      ],
+      "description": "This is a non-debug version"
+    },
+    {
+      "name": [
+        "-D",
+        "--database"
+      ],
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--default-character-set",
+      "description": "Set the default character set",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--delimiter",
+      "description": "Delimiter to be used",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--enable-cleartext-plugin",
+      "description": "Enable/disable the clear text authentication plugin"
+    },
+    {
+      "name": [
+        "-e",
+        "--execute"
+      ],
+      "description": "Execute command and quit. (Disables --force and history file.)",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-E",
+        "--vertical"
+      ],
+      "description": "Print the output of a query (rows) vertically"
+    },
+    {
+      "name": [
+        "-f",
+        "--force"
+      ],
+      "description": "Continue even if we get an SQL error"
+    },
+    {
+      "name": "--histignore",
+      "description": "A colon-separated list of patterns to keep statements from getting logged into syslog and mysql history",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-G",
+        "--named-commands"
+      ],
+      "description": "Enable named commands"
+    },
+    {
+      "name": [
+        "-i",
+        "--ignore-spaces"
+      ],
+      "args": {
+        "name": "ignore"
+      }
+    },
+    {
+      "name": "--init-command",
+      "description": "Server",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--init-command-add",
+      "description": "Add SQL command to the list to execute when connecting to MySQL server",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--local-infile",
+      "description": "Enable/disable LOAD DATA LOCAL INFILE"
+    },
+    {
+      "name": [
+        "-b",
+        "--no-beep"
+      ],
+      "description": "Turn off beep on error"
+    },
+    {
+      "name": [
+        "-h",
+        "--host"
+      ],
+      "description": "Connect to host",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--dns-srv-name",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-H",
+        "--html"
+      ],
+      "description": "Produce HTML output"
+    },
+    {
+      "name": [
+        "-X",
+        "--xml"
+      ],
+      "description": "Produce XML output"
+    },
+    {
+      "name": "--line-numbers",
+      "description": "Write line numbers for errors. (Defaults to on"
+    },
+    {
+      "name": [
+        "-L",
+        "--skip-line-numbers"
+      ],
+      "description": "Don't write line number for errors"
+    },
+    {
+      "name": [
+        "-n",
+        "--unbuffered"
+      ],
+      "description": "Flush buffer after each query"
+    },
+    {
+      "name": "--column-names",
+      "description": "Write column names in results. (Defaults to on"
+    },
+    {
+      "name": [
+        "-N",
+        "--skip-column-names"
+      ],
+      "description": "Don't write column names in results"
+    },
+    {
+      "name": "--sigint-ignore",
+      "description": "Ignore SIGINT (CTRL-C)"
+    },
+    {
+      "name": [
+        "-o",
+        "--one-database"
+      ],
+      "description": "Ignore statements except those that occur while the default database is the one named at the command line"
+    },
+    {
+      "name": "--pager",
+      "description": "Pager to use to display results",
+      "args": {
+        "name": "name",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--password"
+      ],
+      "description": "Password to use when connecting to server",
+      "args": {
+        "name": "name",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--password1",
+      "description": "Password for first factor authentication plugin",
+      "args": {
+        "name": "name",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--password2",
+      "description": "Password for second factor authentication plugin",
+      "args": {
+        "name": "name",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--password3",
+      "description": "Password for third factor authentication plugin",
+      "args": {
+        "name": "name",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
+        "-P",
+        "--port"
+      ],
+      "description": "Port number to use for connection or 0 for default to, in order of preference, my.cnf, $MYSQL_TCP_PORT, /etc/services, built-in default (3306)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--prompt",
+      "description": "Set the mysql prompt to this value",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--protocol",
+      "description": "The protocol to use for connection (tcp, socket, pipe, memory)",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-q",
+        "--quick"
+      ],
+      "description": "Don't cache result, print it row by row"
+    },
+    {
+      "name": [
+        "-r",
+        "--raw"
+      ],
+      "description": "Write fields without conversion"
+    },
+    {
+      "name": "--reconnect",
+      "description": "Reconnect if the connection is lost"
+    },
+    {
+      "name": [
+        "-s",
+        "--silent"
+      ],
+      "description": "Be more silent"
+    },
+    {
+      "name": [
+        "-S",
+        "--socket"
+      ],
+      "description": "The socket file to use for connection",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--server-public-key-path",
+      "description": "File path to the server public RSA key in PEM format",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--get-server-public-key",
+      "description": "Get server public key"
+    },
+    {
+      "name": "--ssl-mode",
+      "description": "SSL connection mode",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--ssl-ca",
+      "description": "CA file in PEM format",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--ssl-capath",
+      "description": "CA directory",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--ssl-cert",
+      "description": "X509 cert in PEM format",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--ssl-cipher",
+      "description": "SSL cipher to use",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--ssl-key",
+      "description": "X509 key in PEM format",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--ssl-crl",
+      "description": "Certificate revocation list",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--ssl-crlpath",
+      "description": "Certificate revocation list path",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--tls-version",
+      "description": "TLS version to use, permitted values are: TLSv1.2, TLSv1.3",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--ssl-fips-mode",
+      "description": "SSL FIPS mode (applies only for OpenSSL)",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--tls-ciphersuites",
+      "description": "TLS v1.3 cipher to use",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--ssl-session-data",
+      "description": "Session data file to use to enable ssl session reuse",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--ssl-session-data-continue-on-failed-reuse",
+      "description": "If set to ON, this option will allow connection to succeed even if session data cannot be reused"
+    },
+    {
+      "name": "--tls-sni-servername",
+      "description": "The SNI server name to pass to server",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-t",
+        "--table"
+      ],
+      "description": "Output in table format"
+    },
+    {
+      "name": "--tee",
+      "description": "Append everything into outfile",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-u",
+        "--user"
+      ],
+      "description": "User for login if not current user",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-U",
+        "--safe-updates"
+      ],
+      "description": "Only allow UPDATE and DELETE that uses keys"
+    },
+    {
+      "name": [
+        "-U",
+        "--i-am-a-dummy"
+      ],
+      "description": "Synonym for option --safe-updates, -U"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Write more. (-v -v -v gives the table output format)"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Output version information and exit"
+    },
+    {
+      "name": [
+        "-w",
+        "--wait"
+      ],
+      "description": "Wait and retry if connection is down"
+    },
+    {
+      "name": "--connect-timeout",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--max-allowed-packet",
+      "description": "The maximum packet length to send to or receive from server",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--net-buffer-length",
+      "description": "The buffer size for TCP/IP and socket communication",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--select-limit",
+      "description": "Automatic limit for SELECT when using --safe-updates",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--max-join-size",
+      "description": "Automatic limit for rows in a join when using --safe-updates",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--show-warnings",
+      "description": "Show warnings after every statement"
+    },
+    {
+      "name": [
+        "-j",
+        "--syslog"
+      ],
+      "description": "Log filtered interactive commands to syslog"
+    },
+    {
+      "name": "--plugin-dir",
+      "description": "Directory for client-side plugins",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "--default-auth",
+        "-side"
+      ],
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--binary-mode",
+      "description": "By default, ASCII '\\0' is disallowed and '\\r\\n' is translated to '\\n'"
+    },
+    {
+      "name": "--connect-expired-password",
+      "description": "Notify the server that this client is prepared to handle expired password sandbox mode"
+    },
+    {
+      "name": "--network-namespace",
+      "description": "Network namespace to use for connection via tcp with a server",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--compression-algorithms",
+      "description": "Use compression algorithm in server/client protocol",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--zstd-compression-level",
+      "description": "Use this compression level in the client/server protocol, in case --compression-algorithms=zstd",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--load-data-local-dir",
+      "description": "Directory path safe for LOAD DATA LOCAL INFILE to read from",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--authentication-oci-client-config-profile",
+      "description": "Specifies the configuration profile whose configuration options are to be read from the OCI configuration file",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--oci-config-file",
+      "description": "Specifies the location of the OCI configuration file",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--telemetry-client",
+      "description": "Load the telemetry_client plugin"
+    },
+    {
+      "name": "--plugin-authentication-webauthn-client-preserve-privacy",
+      "description": "Allows selection of discoverable credential to be used for signing challenge. default is false - implies challenge is signed by all credentials for given relying party"
+    },
+    {
+      "name": "--register-factor",
+      "description": "Specifies factor for which registration needs to be done for",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--system-command",
+      "description": "Enable (by default) or disable the system mysql command. (Defaults to on"
+    },
+    {
+      "name": "--print-defaults",
+      "description": "Print the program argument list and exit"
+    },
+    {
+      "name": "--no-defaults",
+      "description": "Don't read default options from any option file, except for login file"
+    },
+    {
+      "name": "--defaults-file",
+      "description": "Only read default options from the given file #",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--defaults-extra-file",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--defaults-group-suffix",
+      "description": "Also read groups with concat(group, suffix)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--login-path",
+      "description": "Read this path from the login file",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--no-login-paths",
+      "description": "Don't read login paths from the login path file"
+    }
+  ],
+  "args": {
+    "name": "database",
+    "isOptional": true
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "name": "redis-cli",
+  "description": "Redis command-line client",
+  "options": [
+    {
+      "name": "-h",
+      "description": "Server hostname",
+      "args": {
+        "name": "hostname"
+      }
+    },
+    {
+      "name": "-p",
+      "description": "Server port",
+      "args": {
+        "name": "port"
+      }
+    },
+    {
+      "name": "-t",
+      "description": "Server connection timeout in seconds (decimals allowed)",
+      "args": {
+        "name": "timeout"
+      }
+    },
+    {
+      "name": "-s",
+      "description": "Server socket (overrides hostname and port)",
+      "args": {
+        "name": "socket"
+      }
+    },
+    {
+      "name": "-a",
+      "description": "Password to use when connecting to the server",
+      "args": {
+        "name": "password"
+      }
+    },
+    {
+      "name": "--user",
+      "description": "Used to send ACL style 'AUTH username pass'",
+      "args": {
+        "name": "username"
+      }
+    },
+    {
+      "name": "--pass",
+      "description": "Alias of -a for consistency with the new --user option",
+      "args": {
+        "name": "password"
+      }
+    },
+    {
+      "name": "--askpass",
+      "description": "Force user to input password with mask from STDIN"
+    },
+    {
+      "name": "-u",
+      "description": "Server URI on format redis://user:password@host:port/dbnum User, password and dbnum are optional",
+      "args": {
+        "name": "uri"
+      }
+    },
+    {
+      "name": "-r",
+      "description": "Execute specified command N times",
+      "args": {
+        "name": "repeat"
+      }
+    },
+    {
+      "name": "-i",
+      "description": "When -r is used, waits <interval> seconds per command",
+      "args": {
+        "name": "interval"
+      }
+    },
+    {
+      "name": "-n",
+      "description": "Database number",
+      "args": {
+        "name": "db"
+      }
+    },
+    {
+      "name": "-2",
+      "description": "Start session in RESP2 protocol mode"
+    },
+    {
+      "name": "-3",
+      "description": "Start session in RESP3 protocol mode"
+    },
+    {
+      "name": "-x",
+      "description": "Read last argument from STDIN (see example below)"
+    },
+    {
+      "name": "-X",
+      "description": "Read <tag> argument from STDIN (see example below)"
+    },
+    {
+      "name": "-d",
+      "description": "Delimiter between response bulks for raw formatting",
+      "args": {
+        "name": "delimiter"
+      }
+    },
+    {
+      "name": "-D",
+      "description": "Delimiter between responses for raw formatting",
+      "args": {
+        "name": "delimiter"
+      }
+    },
+    {
+      "name": "-c",
+      "description": "Enable cluster mode (follow -ASK and -MOVED redirections)"
+    },
+    {
+      "name": "-e",
+      "description": "Return exit error code when command execution fails"
+    },
+    {
+      "name": "-4",
+      "description": "Prefer IPv4 over IPv6 on DNS lookup"
+    },
+    {
+      "name": "-6",
+      "description": "Prefer IPv6 over IPv4 on DNS lookup"
+    },
+    {
+      "name": "--tls",
+      "description": "Establish a secure TLS connection"
+    },
+    {
+      "name": "--sni",
+      "description": "Server name indication for TLS",
+      "args": {
+        "name": "host"
+      }
+    },
+    {
+      "name": "--cacert",
+      "description": "CA Certificate file to verify with",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--cacertdir",
+      "description": "Directory where trusted CA certificates are stored",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--insecure",
+      "description": "Allow insecure TLS connection by skipping cert validation"
+    },
+    {
+      "name": "--cert",
+      "description": "Client certificate to authenticate with",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--key",
+      "description": "Private key file to authenticate with",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--tls-ciphers",
+      "description": "In order of preference from highest to lowest separated by colon (\":\")",
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": "--tls-ciphersuites",
+      "description": "In order of preference from highest to lowest separated by colon (\":\")",
+      "args": {
+        "name": "list"
+      }
+    },
+    {
+      "name": "--raw",
+      "description": "Use raw formatting for replies (default when STDOUT is not a tty)"
+    },
+    {
+      "name": "--no-raw",
+      "description": "Force formatted output even when STDOUT is not a tty"
+    },
+    {
+      "name": "--quoted-input",
+      "description": "Force input to be handled as quoted strings"
+    },
+    {
+      "name": "--csv",
+      "description": "Output in CSV format"
+    },
+    {
+      "name": "--json",
+      "description": "Output in JSON format (default RESP3, use -2 if you want to use with RESP2)"
+    },
+    {
+      "name": "--quoted-json",
+      "description": "Same as --json, but produce ASCII-safe quoted strings, not Unicode"
+    },
+    {
+      "name": "--show-pushes",
+      "description": "Enabled by default when",
+      "args": {
+        "name": "yn"
+      }
+    },
+    {
+      "name": "--stat",
+      "description": "Print rolling stats about server: mem, clients"
+    },
+    {
+      "name": "--latency",
+      "description": "Enter a special mode continuously sampling latency"
+    },
+    {
+      "name": "--latency-history",
+      "description": "Like --latency but tracking latency changes over time"
+    },
+    {
+      "name": "--latency-dist",
+      "description": "Shows latency as a spectrum, requires xterm 256 colors"
+    },
+    {
+      "name": "--lru-test",
+      "description": "Simulate a cache workload with an 80-20 distribution",
+      "args": {
+        "name": "keys"
+      }
+    },
+    {
+      "name": "--replica",
+      "description": "Simulate a replica showing commands received from the master"
+    },
+    {
+      "name": "--rdb",
+      "description": "Transfer an RDB dump from remote server to local file",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "--functions-rdb",
+        "--rdb"
+      ],
+      "description": "When getting the RDB dump file",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--pipe",
+      "description": "Transfer raw Redis protocol from stdin to server"
+    },
+    {
+      "name": [
+        "--pipe-timeout",
+        "--pipe"
+      ],
+      "description": "No reply is received within <n> seconds",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "--bigkeys",
+      "description": "Sample Redis keys looking for keys with many elements (complexity)"
+    },
+    {
+      "name": "--memkeys",
+      "description": "Sample Redis keys looking for keys consuming a lot of memory"
+    },
+    {
+      "name": "--memkeys-samples",
+      "description": "And define number of key elements to sample",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "--keystats",
+      "description": "Sample Redis keys looking for keys memory size and length (combine bigkeys and memkeys)"
+    },
+    {
+      "name": "--keystats-samples",
+      "description": "And define number of key elements to sample (only for memory usage)",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "--cursor",
+      "description": "Start the scan at the cursor <n> (usually after a Ctrl-C)",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "--top",
+      "description": "To display <n> top key sizes",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "--hotkeys",
+      "description": "Sample Redis keys looking for hot keys. only works when maxmemory-policy is *lfu"
+    },
+    {
+      "name": "--scan",
+      "description": "List all keys using the SCAN command"
+    },
+    {
+      "name": "--pattern",
+      "description": "Keys pattern when using the --scan, --bigkeys, --memkeys, --keystats or --hotkeys options",
+      "args": {
+        "name": "pat"
+      }
+    },
+    {
+      "name": "--count",
+      "description": "Count option when using the --scan, --bigkeys, --memkeys, --keystats or --hotkeys",
+      "args": {
+        "name": "count"
+      }
+    },
+    {
+      "name": [
+        "--quoted-pattern",
+        "--pattern"
+      ],
+      "description": "Quoted, in order to pass an otherwise non binary-safe string",
+      "args": {
+        "name": "pat"
+      }
+    },
+    {
+      "name": "--intrinsic-latency",
+      "description": "The test will run for the specified amount of seconds",
+      "args": {
+        "name": "sec"
+      }
+    },
+    {
+      "name": "--eval",
+      "description": "Send an EVAL command using the Lua script at <file>",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--ldb",
+      "description": "Used with --eval enable the Redis Lua debugger"
+    },
+    {
+      "name": "--ldb-sync-mode",
+      "description": "Like --ldb but uses the synchronous Lua debugger, in this mode the server is blocked and script changes are not rolled back from the server memory"
+    },
+    {
+      "name": "--cluster",
+      "description": "Cluster Manager command and arguments (see below)",
+      "args": {
+        "name": "command"
+      }
+    },
+    {
+      "name": "--verbose",
+      "description": "Verbose mode"
+    },
+    {
+      "name": "--no-auth-warning",
+      "description": "Don't show warning message when using password on command line interface"
+    },
+    {
+      "name": "--help",
+      "description": "Output this help and exit"
+    },
+    {
+      "name": "--version",
+      "description": "Output version and exit"
+    }
+  ],
+  "args": [
+    {
+      "name": "cmd",
+      "isOptional": true
+    },
+    {
+      "name": "arg",
+      "isOptional": true
+    },
+    {
+      "name": "arg",
+      "isOptional": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "sqlite3"
+  ],
+  "description": "SQLite command-line client",
+  "depth": 0,
+  "help": [
+    "-help"
+  ],
+  "args": {
+    "name": "database",
+    "template": "filepaths"
+  }
+}

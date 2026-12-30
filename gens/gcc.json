@@ -1,0 +1,13 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "gcc"
+  ],
+  "description": "GNU C compiler",
+  "depth": 0,
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

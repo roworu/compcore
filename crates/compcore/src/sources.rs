@@ -92,7 +92,7 @@ pub struct Entry {
 
 /// entries of the folder `typed` points into whose names could complete it. relative paths
 /// start at `cwd`, `~` is the home folder. hidden files only when the name starts with a dot.
-/// only names containing the typed one, in any case, are kept
+/// only names with the typed one, or its letters in order, are kept
 pub fn entries(typed: &str, cwd: &Path, home: Option<&Path>) -> Vec<Entry> {
     // a lone `~` is the home folder, not a name in this one
     let typed = if typed == "~" { "~/" } else { typed };
@@ -126,7 +126,7 @@ pub fn entries(typed: &str, cwd: &Path, home: Option<&Path>) -> Vec<Entry> {
         }
         // names that can't match are skipped before the limit, so a huge folder still
         // finds the one typed
-        if !name.to_lowercase().contains(&query) {
+        if !name.to_lowercase().contains(&query) && crate::score(&name, name_part).is_none() {
             continue;
         }
         if found.len() == MAX_ENTRIES {

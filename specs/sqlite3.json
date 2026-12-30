@@ -1,0 +1,211 @@
+{
+  "name": "sqlite3",
+  "description": "SQLite command-line client",
+  "options": [
+    {
+      "name": "-A",
+      "description": "Run \".archive ARGS\" and exit",
+      "args": {
+        "name": "args"
+      }
+    },
+    {
+      "name": "-append",
+      "description": "Append the database to the end of the file"
+    },
+    {
+      "name": "-ascii",
+      "description": "Set output mode to 'ascii'"
+    },
+    {
+      "name": "-bail",
+      "description": "Stop after hitting an error"
+    },
+    {
+      "name": "-batch",
+      "description": "Force batch I/O"
+    },
+    {
+      "name": "-box",
+      "description": "Set output mode to 'box'"
+    },
+    {
+      "name": "-column",
+      "description": "Set output mode to 'column'"
+    },
+    {
+      "name": "-cmd",
+      "description": "Run \"COMMAND\" before reading stdin",
+      "args": {
+        "name": "command"
+      }
+    },
+    {
+      "name": "-csv",
+      "description": "Set output mode to 'csv'"
+    },
+    {
+      "name": "-deserialize",
+      "description": "Open the database using sqlite3_deserialize()"
+    },
+    {
+      "name": "-echo",
+      "description": "Print inputs before execution"
+    },
+    {
+      "name": "-init",
+      "description": "Read/process named file",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-help",
+      "description": "Show this message"
+    },
+    {
+      "name": "-html",
+      "description": "Set output mode to HTML"
+    },
+    {
+      "name": "-interactive",
+      "description": "Force interactive I/O"
+    },
+    {
+      "name": "-json",
+      "description": "Set output mode to 'json'"
+    },
+    {
+      "name": "-line",
+      "description": "Set output mode to 'line'"
+    },
+    {
+      "name": "-list",
+      "description": "Set output mode to 'list'"
+    },
+    {
+      "name": "-lookaside",
+      "description": "Use N entries of SZ bytes for lookaside memory",
+      "args": {
+        "name": "size"
+      }
+    },
+    {
+      "name": "-markdown",
+      "description": "Set output mode to 'markdown'"
+    },
+    {
+      "name": "-maxsize",
+      "description": "Maximum size for a --deserialize database",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "-memtrace",
+      "description": "Trace all memory allocations and deallocations"
+    },
+    {
+      "name": "-mmap",
+      "description": "Default mmap size set to N",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "-newline",
+      "description": "Set output row separator",
+      "args": {
+        "name": "sep"
+      }
+    },
+    {
+      "name": "-nofollow",
+      "description": "Refuse to open symbolic links to database files"
+    },
+    {
+      "name": "-nonce",
+      "description": "Set the safe-mode escape nonce",
+      "args": {
+        "name": "string"
+      }
+    },
+    {
+      "name": "-no-rowid-in-view",
+      "description": "Disable rowid-in-view using sqlite3_config()"
+    },
+    {
+      "name": "-nullvalue",
+      "description": "Set text string for NULL values",
+      "args": {
+        "name": "text"
+      }
+    },
+    {
+      "name": "-pagecache",
+      "description": "Use N slots of SZ bytes each for page cache memory",
+      "args": {
+        "name": "size"
+      }
+    },
+    {
+      "name": "-pcachetrace",
+      "description": "Trace all page cache operations"
+    },
+    {
+      "name": "-quote",
+      "description": "Set output mode to 'quote'"
+    },
+    {
+      "name": "-readonly",
+      "description": "Open the database read-only"
+    },
+    {
+      "name": "-safe",
+      "description": "Enable safe-mode"
+    },
+    {
+      "name": "-separator",
+      "description": "Set output column separator",
+      "args": {
+        "name": "sep"
+      }
+    },
+    {
+      "name": "-stats",
+      "description": "Print memory stats before each finalize"
+    },
+    {
+      "name": "-table",
+      "description": "Set output mode to 'table'"
+    },
+    {
+      "name": "-tabs",
+      "description": "Set output mode to 'tabs'"
+    },
+    {
+      "name": "-unsafe-testing",
+      "description": "Allow unsafe commands and modes for testing"
+    },
+    {
+      "name": "-version",
+      "description": "Show SQLite version"
+    },
+    {
+      "name": "-vfs",
+      "description": "Use NAME as the default VFS",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "-zip",
+      "description": "Open the file as a ZIP Archive"
+    }
+  ],
+  "args": {
+    "name": "database",
+    "template": "filepaths"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "postgresql-client"
+  ],
+  "description": "Dump a PostgreSQL database",
+  "depth": 0,
+  "args": {
+    "name": "dbname",
+    "isOptional": true
+  },
+  "overlay": {
+    "options": [
+      {
+        "name": [
+          "-F",
+          "--format"
+        ],
+        "args": {
+          "name": "format",
+          "suggestions": [
+            {
+              "name": "c",
+              "description": "Custom"
+            },
+            {
+              "name": "d",
+              "description": "Directory"
+            },
+            {
+              "name": "t",
+              "description": "Tar"
+            },
+            {
+              "name": "p",
+              "description": "Plain SQL"
+            }
+          ]
+        }
+      },
+      {
+        "name": [
+          "-f",
+          "--file"
+        ],
+        "args": {
+          "template": "filepaths"
+        }
+      }
+    ]
+  }
+}

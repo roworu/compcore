@@ -1,0 +1,383 @@
+{
+  "name": "pg_restore",
+  "description": "Restore a PostgreSQL dump",
+  "options": [
+    {
+      "name": [
+        "-d",
+        "--dbname"
+      ],
+      "description": "Connect to database name",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-f",
+        "--file"
+      ],
+      "description": "Output file name (- for stdout)",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-F",
+        "--format"
+      ],
+      "description": "Backup file format (should be automatic)",
+      "args": {
+        "name": "format",
+        "suggestions": [
+          {
+            "name": "c",
+            "description": "Custom"
+          },
+          {
+            "name": "d",
+            "description": "Directory"
+          },
+          {
+            "name": "t",
+            "description": "Tar"
+          }
+        ]
+      }
+    },
+    {
+      "name": [
+        "-l",
+        "--list"
+      ],
+      "description": "Print summarized TOC of the archive"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Verbose mode"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Output version information, then exit"
+    },
+    {
+      "name": [
+        "-?",
+        "--help"
+      ],
+      "description": "Show this help, then exit"
+    },
+    {
+      "name": [
+        "-a",
+        "--data-only"
+      ],
+      "description": "Restore only the data, no schema"
+    },
+    {
+      "name": [
+        "-c",
+        "--clean"
+      ],
+      "description": "Clean (drop) database objects before recreating"
+    },
+    {
+      "name": [
+        "-C",
+        "--create"
+      ],
+      "description": "Create the target database"
+    },
+    {
+      "name": [
+        "-e",
+        "--exit-on-error"
+      ],
+      "description": "Exit on error, default is to continue"
+    },
+    {
+      "name": [
+        "-I",
+        "--index"
+      ],
+      "description": "Restore named index",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-j",
+        "--jobs"
+      ],
+      "description": "Use this many parallel jobs to restore",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": [
+        "-L",
+        "--use-list"
+      ],
+      "description": "Use table of contents from this file for selecting/ordering output",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-n",
+        "--schema"
+      ],
+      "description": "Restore only objects in this schema",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-N",
+        "--exclude-schema"
+      ],
+      "description": "Do not restore objects in this schema",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-O",
+        "--no-owner"
+      ],
+      "description": "Skip restoration of object ownership"
+    },
+    {
+      "name": [
+        "-P",
+        "--function"
+      ],
+      "description": "Restore named function",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-s",
+        "--schema-only"
+      ],
+      "description": "Restore only the schema, no data"
+    },
+    {
+      "name": [
+        "-S",
+        "--superuser"
+      ],
+      "description": "Superuser user name to use for disabling triggers",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-t",
+        "--table"
+      ],
+      "description": "Restore named relation (table, view, etc.)",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-T",
+        "--trigger"
+      ],
+      "description": "Restore named trigger",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-x",
+        "--no-privileges"
+      ],
+      "description": "Skip restoration of access privileges (grant/revoke)"
+    },
+    {
+      "name": [
+        "-1",
+        "--single-transaction"
+      ],
+      "description": "Restore as a single transaction"
+    },
+    {
+      "name": "--disable-triggers",
+      "description": "Disable triggers during data-only restore"
+    },
+    {
+      "name": "--enable-row-security",
+      "description": "Enable row security"
+    },
+    {
+      "name": "--filter",
+      "description": "Restore or skip objects based on expressions in FILENAME",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--if-exists",
+      "description": "Use IF EXISTS when dropping objects"
+    },
+    {
+      "name": "--no-comments",
+      "description": "Do not restore comment commands"
+    },
+    {
+      "name": "--no-data",
+      "description": "Do not restore data"
+    },
+    {
+      "name": "--no-data-for-failed-tables",
+      "description": "Do not restore data of tables that could not be created"
+    },
+    {
+      "name": "--no-policies",
+      "description": "Do not restore row security policies"
+    },
+    {
+      "name": "--no-publications",
+      "description": "Do not restore publications"
+    },
+    {
+      "name": "--no-schema",
+      "description": "Do not restore schema"
+    },
+    {
+      "name": "--no-security-labels",
+      "description": "Do not restore security labels"
+    },
+    {
+      "name": "--no-statistics",
+      "description": "Do not restore statistics"
+    },
+    {
+      "name": "--no-subscriptions",
+      "description": "Do not restore subscriptions"
+    },
+    {
+      "name": "--no-table-access-method",
+      "description": "Do not restore table access methods"
+    },
+    {
+      "name": "--no-tablespaces",
+      "description": "Do not restore tablespace assignments"
+    },
+    {
+      "name": "--restrict-key",
+      "description": "Use provided string as psql \\restrict key",
+      "args": {
+        "name": "restrict_key"
+      }
+    },
+    {
+      "name": "--section",
+      "description": "Restore named section (pre-data, data, or post-data)",
+      "args": {
+        "name": "section"
+      }
+    },
+    {
+      "name": "--statistics",
+      "description": "Restore the statistics"
+    },
+    {
+      "name": "--statistics-only",
+      "description": "Restore only the statistics, not schema or data"
+    },
+    {
+      "name": "--strict-names",
+      "description": "Require table and/or schema include patterns to match at least one entity each"
+    },
+    {
+      "name": "--transaction-size",
+      "description": "Commit after every N objects",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "--use-set-session-authorization",
+      "description": "Use SET SESSION AUTHORIZATION commands instead of ALTER OWNER commands to set ownership"
+    },
+    {
+      "name": [
+        "-h",
+        "--host"
+      ],
+      "description": "Database server host or socket directory",
+      "args": {
+        "name": "hostname"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--port"
+      ],
+      "description": "Database server port number",
+      "args": {
+        "name": "port"
+      }
+    },
+    {
+      "name": [
+        "-U",
+        "--username"
+      ],
+      "description": "Connect as specified database user",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-w",
+        "--no-password"
+      ],
+      "description": "Never prompt for password"
+    },
+    {
+      "name": [
+        "-W",
+        "--password"
+      ],
+      "description": "Force password prompt (should happen automatically)"
+    },
+    {
+      "name": "--role",
+      "description": "Do SET ROLE before restore",
+      "args": {
+        "name": "rolename"
+      }
+    }
+  ],
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isOptional": true
+  }
+}

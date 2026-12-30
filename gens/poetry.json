@@ -1,0 +1,200 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "python3-poetry"
+  ],
+  "description": "Python dependency management and packaging",
+  "help": [
+    "list"
+  ],
+  "subHelp": [
+    "help",
+    "{}"
+  ],
+  "depth": 1,
+  "top": [
+    "add",
+    "install",
+    "run",
+    "update",
+    "remove",
+    "show",
+    "build",
+    "publish"
+  ],
+  "overlay": {
+    "subcommands": [
+      {
+        "name": "cache",
+        "description": "Manage the caches",
+        "subcommands": [
+          {
+            "name": "clear",
+            "description": "Clear Poetry's caches"
+          },
+          {
+            "name": "list",
+            "description": "List Poetry's caches"
+          }
+        ]
+      },
+      {
+        "name": "debug",
+        "description": "Debug Poetry",
+        "subcommands": [
+          {
+            "name": "info",
+            "description": "Show debug information"
+          },
+          {
+            "name": "resolve",
+            "description": "Debug dependency resolution"
+          },
+          {
+            "name": "tags",
+            "description": "Show compatible tags for the project's environment"
+          }
+        ]
+      },
+      {
+        "name": "env",
+        "description": "Manage virtual environments",
+        "subcommands": [
+          {
+            "name": "activate",
+            "description": "Print the command to activate a virtual environment"
+          },
+          {
+            "name": "info",
+            "description": "Show the current environment"
+          },
+          {
+            "name": "list",
+            "description": "List the virtual environments of the project"
+          },
+          {
+            "name": "remove",
+            "description": "Remove virtual environments of the project"
+          },
+          {
+            "name": "use",
+            "description": "Activate or create a virtual environment"
+          }
+        ]
+      },
+      {
+        "name": "python",
+        "description": "Manage Python versions",
+        "subcommands": [
+          {
+            "name": "install",
+            "description": "Install a Python version"
+          },
+          {
+            "name": "list",
+            "description": "List the Python versions"
+          },
+          {
+            "name": "remove",
+            "description": "Remove a Python version"
+          }
+        ]
+      },
+      {
+        "name": "self",
+        "description": "Manage Poetry's own environment",
+        "subcommands": [
+          {
+            "name": "add",
+            "description": "Add packages"
+          },
+          {
+            "name": "install",
+            "description": "Install the locked packages"
+          },
+          {
+            "name": "lock",
+            "description": "Lock the requirements"
+          },
+          {
+            "name": "remove",
+            "description": "Remove packages"
+          },
+          {
+            "name": "show",
+            "description": "Show packages"
+          },
+          {
+            "name": "sync",
+            "description": "Match the locked packages"
+          },
+          {
+            "name": "update",
+            "description": "Update Poetry"
+          }
+        ]
+      },
+      {
+        "name": "source",
+        "description": "Manage package sources",
+        "subcommands": [
+          {
+            "name": "add",
+            "description": "Add a source"
+          },
+          {
+            "name": "remove",
+            "description": "Remove a source"
+          },
+          {
+            "name": "show",
+            "description": "Show the sources"
+          }
+        ]
+      }
+    ]
+  },
+  "subArgs": {
+    "install": [],
+    "lock": [],
+    "sync": [],
+    "publish": [],
+    "list": [],
+    "add": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "remove": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "update": {
+      "name": "package",
+      "isVariadic": true
+    },
+    "show": {
+      "name": "package",
+      "isOptional": true
+    },
+    "run": {
+      "name": "command",
+      "isVariadic": true
+    },
+    "new": {
+      "name": "path",
+      "template": "folders"
+    },
+    "version": {
+      "name": "version",
+      "suggestions": [
+        "patch",
+        "minor",
+        "major",
+        "prepatch",
+        "preminor",
+        "premajor",
+        "prerelease"
+      ]
+    }
+  }
+}

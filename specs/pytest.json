@@ -1,0 +1,615 @@
+{
+  "name": "pytest",
+  "description": "Python test runner",
+  "options": [
+    {
+      "name": "-k",
+      "description": "Only run tests which match the given substring expression",
+      "args": {
+        "name": "expression"
+      }
+    },
+    {
+      "name": "-m",
+      "description": "Only run tests matching given mark expression",
+      "args": {
+        "name": "markexpr"
+      }
+    },
+    {
+      "name": "--markers",
+      "description": "Show markers (builtin, plugin and per-project ones)"
+    },
+    {
+      "name": [
+        "-x",
+        "--exitfirst"
+      ],
+      "description": "Exit instantly on first error or failed test"
+    },
+    {
+      "name": "--maxfail",
+      "description": "Exit after first num failures or errors",
+      "args": {
+        "name": "num"
+      }
+    },
+    {
+      "name": "--strict-config",
+      "description": "Enables the strict_config option"
+    },
+    {
+      "name": "--strict-markers",
+      "description": "Enables the strict_markers option"
+    },
+    {
+      "name": "--strict",
+      "description": "Enables the strict option"
+    },
+    {
+      "name": [
+        "--fixtures",
+        "--funcargs"
+      ],
+      "description": "Show available fixtures, sorted by plugin appearance (fixtures with leading '_' are only shown with '-v')"
+    },
+    {
+      "name": "--fixtures-per-test",
+      "description": "Show fixtures per test"
+    },
+    {
+      "name": "--pdb",
+      "description": "Start the interactive Python debugger on errors or KeyboardInterrupt"
+    },
+    {
+      "name": "--pdbcls",
+      "description": "Specify a custom interactive Python debugger for use with --pdb.For example",
+      "args": {
+        "name": "modulename"
+      }
+    },
+    {
+      "name": "--trace",
+      "description": "Immediately break when running each test"
+    },
+    {
+      "name": "--capture",
+      "description": "Per-test capturing method: one of fd|sys|no|tee-sys",
+      "args": {
+        "name": "method"
+      }
+    },
+    {
+      "name": "-s",
+      "description": "Shortcut for --capture=no"
+    },
+    {
+      "name": "--runxfail",
+      "description": "Report the results of xfail tests as if they were not marked"
+    },
+    {
+      "name": [
+        "--lf",
+        "--last-failed"
+      ],
+      "description": "Rerun only the tests that failed at the last run (or all if none failed)"
+    },
+    {
+      "name": [
+        "--ff",
+        "--failed-first"
+      ],
+      "description": "Run all tests, but run the last failures first"
+    },
+    {
+      "name": [
+        "--nf",
+        "--new-first"
+      ],
+      "description": "Run tests from new files first, then the rest of the tests sorted by file mtime"
+    },
+    {
+      "name": "--cache-show",
+      "description": "Show cache contents, don't perform collection or tests",
+      "args": {
+        "name": "cacheshow"
+      }
+    },
+    {
+      "name": "--cache-clear",
+      "description": "Remove all cache contents at start of test run"
+    },
+    {
+      "name": [
+        "--lfnf",
+        "--last-failed-no-failures"
+      ],
+      "description": "With ``--lf``, determines whether to execute tests when there are no previously (known) failures or when no cached ``lastfailed`` data was found. ``all`` (the default) runs the full test suite again. ``none`` just emits a message about no known failures and exits successfully",
+      "args": {
+        "name": "all",
+        "suggestions": [
+          "all",
+          "none"
+        ]
+      }
+    },
+    {
+      "name": [
+        "--sw",
+        "--stepwise"
+      ],
+      "description": "Exit on test failure and continue from last failing test next time"
+    },
+    {
+      "name": [
+        "--sw-skip",
+        "--stepwise-skip"
+      ],
+      "description": "Ignore the first failing test but stop on the next failing test"
+    },
+    {
+      "name": [
+        "--sw-reset",
+        "--stepwise-reset"
+      ],
+      "description": "Resets stepwise state, restarting the stepwise workflow"
+    },
+    {
+      "name": "--durations",
+      "description": "Show N slowest setup/test durations (N=0 for all)",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "--durations-min",
+      "description": "Minimal duration in seconds for inclusion in slowest list",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Increase verbosity"
+    },
+    {
+      "name": "--no-header",
+      "description": "Disable header"
+    },
+    {
+      "name": "--no-summary",
+      "description": "Disable summary"
+    },
+    {
+      "name": "--no-fold-skipped",
+      "description": "Do not fold skipped tests in short summary"
+    },
+    {
+      "name": "--force-short-summary",
+      "description": "Force condensed summary output regardless of verbosity level"
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Decrease verbosity"
+    },
+    {
+      "name": "--verbosity",
+      "description": "Set verbosity",
+      "args": {
+        "name": "verbose"
+      }
+    },
+    {
+      "name": "-r",
+      "description": "Show extra test summary info as specified by chars: (f)ailed, (E)rror, (s)kipped, (x)failed, (X)passed, (p)assed, (P)assed with output, (a)ll except passed (p/P), or (A)ll. (w)arnings are enabled by default (see --disable-warnings), 'N' can be used to reset the list",
+      "args": {
+        "name": "chars"
+      }
+    },
+    {
+      "name": [
+        "--disable-warnings",
+        "--disable-pytest-warnings"
+      ],
+      "description": "Disable warnings summary"
+    },
+    {
+      "name": [
+        "-l",
+        "--showlocals"
+      ],
+      "description": "Show locals in tracebacks (disabled by default)"
+    },
+    {
+      "name": "--no-showlocals",
+      "description": "Hide locals in tracebacks (negate --showlocals passed through addopts)"
+    },
+    {
+      "name": "--tb",
+      "description": "Traceback print mode (auto/long/short/line/native/no)",
+      "args": {
+        "name": "style"
+      }
+    },
+    {
+      "name": "--xfail-tb",
+      "description": "Show tracebacks for xfail (as long as --tb != no)"
+    },
+    {
+      "name": "--show-capture",
+      "description": "Controls how captured stdout/stderr/log is shown on failed tests",
+      "args": {
+        "name": "no",
+        "suggestions": [
+          "no",
+          "stdout",
+          "stderr",
+          "log",
+          "all"
+        ]
+      }
+    },
+    {
+      "name": "--full-trace",
+      "description": "Don't cut any tracebacks (default is to cut)"
+    },
+    {
+      "name": "--color",
+      "description": "Color terminal output (yes/no/auto)",
+      "args": {
+        "name": "color"
+      }
+    },
+    {
+      "name": "--code-highlight",
+      "description": "Whether code should be highlighted (only if --color is also enabled)",
+      "args": {
+        "name": "yes",
+        "suggestions": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "--pastebin",
+      "description": "Send failed|all info to bpaste.net pastebin service",
+      "args": {
+        "name": "mode"
+      }
+    },
+    {
+      "name": [
+        "--junitxml",
+        "--junit-xml"
+      ],
+      "description": "Create junit-xml style report file at given path",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "--junitprefix",
+        "--junit-prefix"
+      ],
+      "description": "Prepend prefix to classnames in junit-xml output",
+      "args": {
+        "name": "str"
+      }
+    },
+    {
+      "name": [
+        "-W",
+        "--pythonwarnings"
+      ],
+      "description": "Set which warnings to report, see -W option of Python itself",
+      "args": {
+        "name": "pythonwarnings"
+      }
+    },
+    {
+      "name": [
+        "--collect-only",
+        "--co"
+      ],
+      "description": "Only collect tests, don't execute them"
+    },
+    {
+      "name": "--pyargs",
+      "description": "Try to interpret all arguments as Python packages"
+    },
+    {
+      "name": "--ignore",
+      "description": "Ignore path during collection (multi-allowed)",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--ignore-glob",
+      "description": "Ignore path pattern during collection (multi-allowed)",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--deselect",
+      "description": "Deselect item (via node id prefix) during collection (multi-allowed)",
+      "args": {
+        "name": "nodeid_prefix"
+      }
+    },
+    {
+      "name": "--confcutdir",
+      "description": "Only load conftest.py's relative to specified dir",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--noconftest",
+      "description": "Don't load any conftest.py files"
+    },
+    {
+      "name": "--keep-duplicates",
+      "description": "Keep duplicate tests"
+    },
+    {
+      "name": "--collect-in-virtualenv",
+      "description": "Don't ignore tests in a local virtualenv directory"
+    },
+    {
+      "name": "--continue-on-collection-errors",
+      "description": "Force test execution even if collection errors occur"
+    },
+    {
+      "name": "--import-mode",
+      "description": "Prepend/append to sys.path when importing test modules and conftest files",
+      "args": {
+        "name": "prepend",
+        "suggestions": [
+          "prepend",
+          "append",
+          "importlib"
+        ]
+      }
+    },
+    {
+      "name": "--doctest-modules",
+      "description": "Run doctests in all .py modules"
+    },
+    {
+      "name": "--doctest-report",
+      "description": "Choose another output format for diffs on doctest failure",
+      "args": {
+        "name": "none",
+        "suggestions": [
+          "none",
+          "cdiff",
+          "ndiff",
+          "udiff",
+          "only_first_failure"
+        ]
+      }
+    },
+    {
+      "name": "--doctest-glob",
+      "description": "Doctests file matching pattern, default: test*.txt",
+      "args": {
+        "name": "pat"
+      }
+    },
+    {
+      "name": "--doctest-ignore-import-errors",
+      "description": "Ignore doctest collection errors"
+    },
+    {
+      "name": "--doctest-continue-on-failure",
+      "description": "For a given doctest, continue to run after the first failure"
+    },
+    {
+      "name": [
+        "-c",
+        "--config-file"
+      ],
+      "description": "Load configuration from `FILE` instead of trying to locate one of the implicit configuration files",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--rootdir",
+      "description": "Define root directory for tests",
+      "args": {
+        "name": "rootdir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--basetemp",
+      "description": "Base temporary directory for this test run. (Warning: this directory is removed if it exists.)",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Display pytest version and information about plugins"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show help message and configuration info"
+    },
+    {
+      "name": "-p",
+      "description": "Early-load given plugin module name or entry point (multi-allowed)",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "--disable-plugin-autoload",
+      "description": "Disable plugin auto-loading through entry point packaging metadata"
+    },
+    {
+      "name": "--trace-config",
+      "description": "Trace considerations of conftest.py files"
+    },
+    {
+      "name": "--debug",
+      "description": "Store internal tracing debug information in this log file",
+      "args": {
+        "name": "debug_file_name"
+      }
+    },
+    {
+      "name": [
+        "-o",
+        "--override-ini"
+      ],
+      "description": "Override configuration option with \"option=value\" style, e.g. `-o strict_xfail=True -o cache_dir=cache`",
+      "args": {
+        "name": "override_ini"
+      }
+    },
+    {
+      "name": "--assert",
+      "description": "Control assertion debugging tools. 'plain' performs no assertion debugging. 'rewrite' (the default) rewrites assert statements in test modules on import to provide assert expression information",
+      "args": {
+        "name": "mode"
+      }
+    },
+    {
+      "name": "--setup-only",
+      "description": "Only setup fixtures, do not execute tests"
+    },
+    {
+      "name": "--setup-show",
+      "description": "Show setup of fixtures while executing tests"
+    },
+    {
+      "name": "--setup-plan",
+      "description": "Show what fixtures and tests would be executed but don't execute anything"
+    },
+    {
+      "name": "--log-level",
+      "description": "Level of messages to catch/display",
+      "args": {
+        "name": "level"
+      }
+    },
+    {
+      "name": "--log-format",
+      "description": "Log format used by the logging module",
+      "args": {
+        "name": "log_format"
+      }
+    },
+    {
+      "name": "--log-date-format",
+      "description": "Log date format used by the logging module",
+      "args": {
+        "name": "log_date_format"
+      }
+    },
+    {
+      "name": "--log-cli-level",
+      "description": "CLI logging level",
+      "args": {
+        "name": "log_cli_level"
+      }
+    },
+    {
+      "name": "--log-cli-format",
+      "description": "Log format used by the logging module",
+      "args": {
+        "name": "log_cli_format"
+      }
+    },
+    {
+      "name": "--log-cli-date-format",
+      "description": "Log date format used by the logging module",
+      "args": {
+        "name": "log_cli_date_format"
+      }
+    },
+    {
+      "name": "--log-file",
+      "description": "Path to a file when logging will be written to",
+      "args": {
+        "name": "log_file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--log-file-mode",
+      "description": "Log file open mode",
+      "args": {
+        "name": "w",
+        "suggestions": [
+          "w",
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "--log-file-level",
+      "description": "Log file logging level",
+      "args": {
+        "name": "log_file_level"
+      }
+    },
+    {
+      "name": "--log-file-format",
+      "description": "Log format used by the logging module",
+      "args": {
+        "name": "log_file_format"
+      }
+    },
+    {
+      "name": "--log-file-date-format",
+      "description": "Log date format used by the logging module",
+      "args": {
+        "name": "log_file_date_format"
+      }
+    },
+    {
+      "name": "--log-auto-indent",
+      "description": "Auto-indent multiline messages passed to the logging module",
+      "args": {
+        "name": "log_auto_indent"
+      }
+    },
+    {
+      "name": "--log-disable",
+      "description": "Disable a logger by name",
+      "args": {
+        "name": "logger_disable"
+      }
+    }
+  ],
+  "args": {
+    "name": "path",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

@@ -294,7 +294,7 @@ fn command_words(words: &[String]) -> Option<&[String]> {
 }
 
 /// how well `name` matches what was typed, none when it doesn't
-fn score(name: &str, query: &str) -> Option<u8> {
+pub(crate) fn score(name: &str, query: &str) -> Option<u8> {
     if name.starts_with(query) {
         return Some(0);
     }
@@ -419,8 +419,7 @@ fn add_commands(
         if score(name, found.query).is_none() {
             continue;
         }
-        let spec = specs.get(name);
-        let description = spec.as_deref().and_then(|spec| spec.description.as_ref());
+        let description = specs.description(name);
         let insert = |name: &str| format!("{} ", sources::escape(name, context.quote, true));
         found.add(
             std::slice::from_ref(name),
@@ -975,6 +974,13 @@ mod tests {
         assert_eq!(labels(&at("probe-tool --f", true)), ["--fast"]);
         // without probing, a command no spec knows only takes files
         assert!(at("probe-tool --f", false).candidates.is_empty());
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn files_match_by_their_letters() {
+        let dir = fixture("fuzzy-files");
+        assert_eq!(labels(&complete_in(&dir, "cat fone")), ["file one"]);
         std::fs::remove_dir_all(&dir).ok();
     }
 

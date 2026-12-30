@@ -1,0 +1,508 @@
+{
+  "name": "cmake",
+  "description": "Cross-platform build system generator",
+  "options": [
+    {
+      "name": "-S",
+      "description": "Explicitly specify a source directory",
+      "args": {
+        "name": "path-to-source"
+      }
+    },
+    {
+      "name": "-B",
+      "description": "Explicitly specify a build directory",
+      "args": {
+        "name": "path-to-build"
+      }
+    },
+    {
+      "name": "-C",
+      "description": "Pre-load a script to populate the cache",
+      "args": {
+        "name": "initial-cache"
+      }
+    },
+    {
+      "name": "-D",
+      "description": "Create or update a cmake cache entry",
+      "args": {
+        "name": "var"
+      }
+    },
+    {
+      "name": "-U",
+      "description": "Remove matching entries from CMake cache",
+      "args": {
+        "name": "globbing_expr"
+      }
+    },
+    {
+      "name": "-G",
+      "description": "Specify a build system generator",
+      "args": {
+        "name": "generator-name"
+      }
+    },
+    {
+      "name": "-T",
+      "description": "Specify toolset name if supported by generator",
+      "args": {
+        "name": "toolset-name"
+      }
+    },
+    {
+      "name": "-A",
+      "description": "Specify platform name if supported by generator",
+      "args": {
+        "name": "platform-name"
+      }
+    },
+    {
+      "name": "--toolchain",
+      "description": "Specify toolchain file [CMAKE_TOOLCHAIN_FILE]",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--install-prefix",
+      "description": "[CMAKE_INSTALL_PREFIX]",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--project-file",
+      "description": "Specify an alternate project file name",
+      "args": {
+        "name": "project-file-name"
+      }
+    },
+    {
+      "name": "-Wdev",
+      "description": "Enable developer warnings"
+    },
+    {
+      "name": "-Wno-dev",
+      "description": "Suppress developer warnings"
+    },
+    {
+      "name": "-Werror",
+      "description": "Make developer warnings errors",
+      "args": {
+        "name": "dev"
+      }
+    },
+    {
+      "name": "-Wno-error",
+      "description": "Make developer warnings not errors",
+      "args": {
+        "name": "dev"
+      }
+    },
+    {
+      "name": "-Wdeprecated",
+      "description": "Enable deprecation warnings"
+    },
+    {
+      "name": "-Wno-deprecated",
+      "description": "Suppress deprecation warnings"
+    },
+    {
+      "name": [
+        "--preset",
+        "--preset"
+      ],
+      "description": "Specify a configure preset",
+      "args": {
+        "name": "preset"
+      }
+    },
+    {
+      "name": "--list-presets",
+      "description": "List available presets",
+      "args": {
+        "name": "type",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--workflow",
+      "description": "Run a workflow preset",
+      "args": {
+        "name": "options",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "-E",
+      "description": "CMake command mode"
+    },
+    {
+      "name": "-L",
+      "description": "List non-advanced cached variables",
+      "args": {
+        "name": "a",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "-LR",
+      "description": "Show cached variables that match the regex",
+      "args": {
+        "name": "a",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--fresh",
+      "description": "Configure a fresh build tree, removing any existing cache file"
+    },
+    {
+      "name": "--build",
+      "description": "Build a CMake-generated project binary tree",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--install",
+      "description": "Install a CMake-generated project binary tree",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--open",
+      "description": "Open generated project in the associated application",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-N",
+      "description": "View mode only"
+    },
+    {
+      "name": "-P",
+      "description": "Process script mode",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--find-package",
+      "description": "Legacy pkg-config like mode"
+    },
+    {
+      "name": "--graphviz",
+      "description": "Generate graphviz of dependencies, see CMakeGraphVizOptions.cmake for more",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--system-information",
+      "description": "Dump information about this system",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--print-config-dir",
+      "description": "Print CMake config directory for user-wide FileAPI queries"
+    },
+    {
+      "name": "--log-level",
+      "description": "Set the verbosity of messages from CMake files. --loglevel is also accepted for backward compatibility reasons",
+      "args": {
+        "name": "error",
+        "suggestions": [
+          "ERROR",
+          "WARNING",
+          "NOTICE",
+          "STATUS",
+          "VERBOSE",
+          "DEBUG",
+          "TRACE"
+        ]
+      }
+    },
+    {
+      "name": "--log-context",
+      "description": "Prepend log messages with context, if given"
+    },
+    {
+      "name": "--debug-trycompile",
+      "description": "Do not delete the try_compile build tree"
+    },
+    {
+      "name": "--debug-output",
+      "description": "Put cmake in a debug mode"
+    },
+    {
+      "name": "--debug-find",
+      "description": "Put cmake find in a debug mode"
+    },
+    {
+      "name": "--debug-find-pkg",
+      "description": "Limit cmake debug-find to the comma-separated list of packages",
+      "args": {
+        "name": "pkg-name"
+      }
+    },
+    {
+      "name": "--debug-find-var",
+      "description": "Limit cmake debug-find to the comma-separated list of result variables",
+      "args": {
+        "name": "var-name"
+      }
+    },
+    {
+      "name": "--trace",
+      "description": "Put cmake in trace mode"
+    },
+    {
+      "name": "--trace-expand",
+      "description": "Put cmake in trace mode with variable expansion"
+    },
+    {
+      "name": [
+        "--trace-format",
+        "-v1"
+      ],
+      "description": "Set the output format of the trace",
+      "args": {
+        "name": "human",
+        "suggestions": [
+          "human",
+          "json-v1"
+        ]
+      }
+    },
+    {
+      "name": "--trace-source",
+      "description": "Trace only this CMake file/module",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--trace-redirect",
+      "description": "Redirect trace output to a file instead of stderr",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--warn-uninitialized",
+      "description": "Warn about uninitialized values"
+    },
+    {
+      "name": "--no-warn-unused-cli",
+      "description": "Don't warn about command line options"
+    },
+    {
+      "name": "--check-system-vars",
+      "description": "Find problems with variable usage in system files"
+    },
+    {
+      "name": "--compile-no-warning-as-error",
+      "description": "CMAKE_COMPILE_WARNING_AS_ERROR variable"
+    },
+    {
+      "name": "--link-no-warning-as-error",
+      "description": "Ignore LINK_WARNING_AS_ERROR property and CMAKE_LINK_WARNING_AS_ERROR variable"
+    },
+    {
+      "name": "--profiling-format",
+      "description": "Output data for profiling CMake scripts",
+      "args": {
+        "name": "fmt"
+      }
+    },
+    {
+      "name": "--profiling-output",
+      "description": "Select an output path for the profiling data enabled through --profiling-format",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "-H",
+        "--help",
+        "-help",
+        "-usage"
+      ]
+    },
+    {
+      "name": [
+        "--version",
+        "-version"
+      ],
+      "description": "Print version number and exit"
+    },
+    {
+      "name": "--help-full",
+      "description": "Print all help manuals and exit",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-manual",
+      "args": {
+        "name": "man"
+      }
+    },
+    {
+      "name": "--help-manual-list",
+      "description": "List help manuals available and exit",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-command",
+      "args": {
+        "name": "cmd"
+      }
+    },
+    {
+      "name": "--help-command-list",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-commands",
+      "description": "Print cmake-commands manual and exit",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-module",
+      "args": {
+        "name": "mod"
+      }
+    },
+    {
+      "name": "--help-module-list",
+      "description": "List modules with help available and exit",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-modules",
+      "description": "Print cmake-modules manual and exit",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-policy",
+      "args": {
+        "name": "cmp"
+      }
+    },
+    {
+      "name": "--help-policy-list",
+      "description": "List policies with help available and exit",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-policies",
+      "description": "Print cmake-policies manual and exit",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-property",
+      "description": "Print help for one property and exit",
+      "args": {
+        "name": "prop"
+      }
+    },
+    {
+      "name": "--help-property-list",
+      "description": "Exit",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-properties",
+      "description": "Print cmake-properties manual and exit",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-variable",
+      "args": {
+        "name": "var"
+      }
+    },
+    {
+      "name": "--help-variable-list",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--help-variables",
+      "description": "Print cmake-variables manual and exit",
+      "args": {
+        "name": "file",
+        "template": "filepaths",
+        "isOptional": true
+      }
+    }
+  ],
+  "args": {
+    "name": "path",
+    "template": "filepaths"
+  }
+}

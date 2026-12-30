@@ -65,6 +65,8 @@ pub fn parse_help_as(name: &str, help: &str, prefix: &str, hints: &Hints) -> Spe
     let mut section = String::new();
     let mut seen_options = std::collections::HashSet::new();
     let mut seen_commands = std::collections::HashSet::new();
+    // indent of an argparse row whose choices, the subcommands, are the rows below it
+    let mut choices_of: Option<usize> = None;
     let mut ix = 0;
     while ix < lines.len() {
         let line = &lines[ix];
@@ -78,10 +80,17 @@ pub fn parse_help_as(name: &str, help: &str, prefix: &str, hints: &Hints) -> Spe
             if !(display_indent(line) > 0 && section.contains("description")) {
                 section = header.to_lowercase();
             }
+            choices_of = None;
             ix += 1;
             continue;
         }
-        if hints.is_command_section(&section)
+        if section == "positional arguments" && lists_choices(&lines, ix) {
+            choices_of = Some(display_indent(line));
+            ix += 1;
+            continue;
+        }
+        choices_of = choices_of.filter(|indent| display_indent(line) > *indent);
+        if (hints.is_command_section(&section) || choices_of.is_some())
             && let Some((sub, consumed)) = parse_subcommand(prefix, line, &lines, ix)
         {
             let first = sub.name.all()[0].clone();
@@ -111,13 +120,31 @@ pub fn parse_help_as(name: &str, help: &str, prefix: &str, hints: &Hints) -> Spe
     spec
 }
 
+/// whether the row at `ix` is only the name of an argparse argument, with the subcommands it
+/// can be listed one level below:
+///
+///   positional arguments:
+///     TYPE
+///       role    Manage a role
+fn lists_choices(lines: &[String], ix: usize) -> bool {
+    let (indent, _, _, description) = split_row(&lines[ix]);
+    let Some(next) = lines.get(ix + 1) else {
+        return false;
+    };
+    let (next_indent, _, _, next_description) = split_row(next);
+    description.is_empty() && next_indent == indent + 2 && !next_description.is_empty()
+}
+
 /// the positional arguments a help text lists, from an `Arguments:` section or the usage line
 fn positional_args(lines: &[String]) -> Args {
     let mut section_args = Vec::new();
     let mut in_arguments = false;
-    for line in lines {
+    let mut choices_of: Option<usize> = None;
+    let mut has_subcommands = false;
+    for (ix, line) in lines.iter().enumerate() {
         if let Some(header) = header_text(line) {
             in_arguments = header.to_lowercase().contains("argument");
+            choices_of = None;
             continue;
         }
         if !in_arguments {
@@ -125,6 +152,13 @@ fn positional_args(lines: &[String]) -> Args {
         }
         let (indent, head, _, description) = split_row(line);
         if indent == 0 {
+            continue;
+        }
+        if lists_choices(lines, ix) {
+            choices_of = Some(indent);
+            has_subcommands = true;
+        }
+        if choices_of.is_some_and(|of| indent >= of) {
             continue;
         }
         let Some(name) = head.split_whitespace().next() else {
@@ -137,7 +171,7 @@ fn positional_args(lines: &[String]) -> Args {
         arg.description = sentence(&strip_annotations(description));
         section_args.push(arg);
     }
-    if !section_args.is_empty() {
+    if !section_args.is_empty() || has_subcommands {
         return Args::Many(section_args);
     }
     let usage = lines
@@ -758,6 +792,8 @@ fn sentence(text: &str) -> Option<String> {
     let mut text = text.split_whitespace().collect::<Vec<_>>().join(" ");
     text = text
         .trim_matches(|c: char| c.is_whitespace() || matches!(c, '-' | ':' | ';' | ','))
+        // cmake writes `-S <dir> = What it does`
+        .trim_start_matches("= ")
         .to_string();
     if text.starts_with('(') && text.ends_with(')') && text.len() > 1 {
         text = text[1..text.len() - 1].to_string();
@@ -1232,8 +1268,43 @@ Exit status:
         );
         assert_eq!(sentence("e.g. this stays"), Some("E.g. this stays".into()));
         assert_eq!(sentence("- nothing"), Some("Nothing".into()));
+        assert_eq!(sentence("= Set it"), Some("Set it".into()));
         assert_eq!(sentence("<file>"), None);
         let long = "a".repeat(100);
         assert_eq!(sentence(&long).unwrap().chars().count(), 100);
+    }
+
+    #[test]
+    fn argparse_lists_subcommands_as_choices_of_an_argument() {
+        let help = "usage: tool [-h] TYPE ...
+
+positional arguments:
+  TYPE
+    role         Manage a role, with a description that
+                 wraps.
+    collection   Manage a collection.
+
+options:
+  -h, --help     show help
+";
+        let spec = parse_help("tool", help);
+        let subs: Vec<&str> = spec
+            .subcommands
+            .iter()
+            .map(|sub| sub.name.all()[0].as_str())
+            .collect();
+        assert_eq!(subs, ["role", "collection"]);
+        assert!(spec.args.all().is_empty());
+        assert_eq!(spec.options.len(), 1);
+
+        // a long argument with its description on the next line is no list
+        let help =
+            "positional arguments:\n  file_name_that_is_long\n                        Filename\n";
+        let spec = parse_help("tool", help);
+        assert!(spec.subcommands.is_empty());
+        assert_eq!(
+            spec.args.at(0).unwrap().name.as_deref(),
+            Some("file_name_that_is_long")
+        );
     }
 }

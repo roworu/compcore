@@ -1,0 +1,8 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "python3-venv"
+  ],
+  "install": "python3 -m venv /venv-az && /venv-az/bin/pip install -q azure-cli",
+  "script": "/venv-az/bin/python /gen/az.py"
+}

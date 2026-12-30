@@ -1,0 +1,13 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "python3-pytest"
+  ],
+  "description": "Python test runner",
+  "depth": 0,
+  "args": {
+    "name": "path",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

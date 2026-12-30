@@ -1,0 +1,8 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ansible-core"
+  ],
+  "description": "Encrypt and decrypt Ansible files",
+  "install": "printf '#!/bin/sh\\nLC_ALL=C.UTF-8 exec /usr/bin/%s \"$@\"\\n' ansible-vault > /usr/local/bin/ansible-vault && chmod +x /usr/local/bin/ansible-vault"
+}

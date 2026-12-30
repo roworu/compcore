@@ -21,7 +21,7 @@ esac
 tool="$root/target/podman/$target/release/compcore-gen"
 
 podman build -q -t compcore-dev - <"$root/Containerfile" >/dev/null
-podman run --rm -v "$root":/src:Z \
+podman run --rm -v "$root":/src:z \
 	-v compcore-cargo-registry:/usr/local/cargo/registry \
 	-v compcore-cargo-git:/usr/local/cargo/git \
 	compcore-dev cargo build -q --release --target "$target" -p compcore-gen

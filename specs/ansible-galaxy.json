@@ -1,0 +1,1597 @@
+{
+  "name": "ansible-galaxy",
+  "description": "Manage Ansible roles and collections",
+  "subcommands": [
+    {
+      "name": "collection",
+      "description": "Manage an Ansible Galaxy collection",
+      "subcommands": [
+        {
+          "name": "download",
+          "description": "Download collections and their dependencies as a tarball for an offline install",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": "--clear-response-cache",
+              "description": "Clear the existing server response cache"
+            },
+            {
+              "name": "--no-cache",
+              "description": "Do not use the server response cache"
+            },
+            {
+              "name": [
+                "-n",
+                "--no-deps"
+              ],
+              "description": "Don't download collection(s) listed as dependencies"
+            },
+            {
+              "name": [
+                "-p",
+                "--download-path"
+              ],
+              "description": "The directory to download the collections to",
+              "args": {
+                "name": "download_path"
+              }
+            },
+            {
+              "name": [
+                "-r",
+                "--requirements-file"
+              ],
+              "description": "A file containing a list of collections to be downloaded",
+              "args": {
+                "name": "requirements"
+              }
+            },
+            {
+              "name": "--pre",
+              "description": "Include pre-release versions"
+            }
+          ],
+          "args": [
+            {
+              "name": "collection",
+              "description": "Collection(s)"
+            }
+          ]
+        },
+        {
+          "name": "init",
+          "description": "Initialize new collection with the base structure of a collection",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-f",
+                "--force"
+              ],
+              "description": "Force overwriting an existing role or collection"
+            },
+            {
+              "name": "--init-path",
+              "description": "The path in which the skeleton collection will be created",
+              "args": {
+                "name": "init_path"
+              }
+            },
+            {
+              "name": "--collection-skeleton",
+              "description": "The path to a collection skeleton that the new collection should be based upon",
+              "args": {
+                "name": "collection_skeleton"
+              }
+            },
+            {
+              "name": [
+                "-e",
+                "--extra-vars"
+              ],
+              "description": "Set additional variables as key=value or YAML/JSON, if filename prepend with @",
+              "args": {
+                "name": "extra_vars"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "collection_name",
+              "description": "Collection name"
+            }
+          ]
+        },
+        {
+          "name": "build",
+          "description": "Build an Ansible collection artifact that can be published to Ansible Galaxy",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-f",
+                "--force"
+              ],
+              "description": "Force overwriting an existing role or collection"
+            },
+            {
+              "name": "--output-path",
+              "description": "The path in which the collection is built to",
+              "args": {
+                "name": "output_path"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "collection",
+              "description": "Path to the collection(s) directory to build"
+            },
+            {
+              "name": "galaxy"
+            }
+          ]
+        },
+        {
+          "name": "publish",
+          "description": "Publish a collection artifact to Ansible Galaxy",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": "--no-wait",
+              "description": "Don't wait for import validation results"
+            },
+            {
+              "name": "--import-timeout",
+              "description": "The time to wait for the collection import process to finish",
+              "args": {
+                "name": "import_timeout"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "collection_path",
+              "description": "The path to the collection tarball to publish"
+            }
+          ]
+        },
+        {
+          "name": "install",
+          "description": "Install collection(s) from file(s), URL(s) or Ansible Galaxy",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-f",
+                "--force"
+              ],
+              "description": "Force overwriting an existing role or collection"
+            },
+            {
+              "name": "--clear-response-cache",
+              "description": "Clear the existing server response cache"
+            },
+            {
+              "name": "--no-cache",
+              "description": "Do not use the server response cache"
+            },
+            {
+              "name": [
+                "-i",
+                "--ignore-errors"
+              ],
+              "description": "Ignore errors during installation and continue with the next specified collection"
+            },
+            {
+              "name": [
+                "-n",
+                "--no-deps"
+              ],
+              "description": "Don't download collections listed as dependencies"
+            },
+            {
+              "name": "--force-with-deps",
+              "description": "Force overwriting an existing collection and its dependencies"
+            },
+            {
+              "name": [
+                "-p",
+                "--collections-path"
+              ],
+              "description": "The path to the directory containing your collections",
+              "args": {
+                "name": "collections_path"
+              }
+            },
+            {
+              "name": [
+                "-r",
+                "--requirements-file"
+              ],
+              "description": "A file containing a list of collections to be installed",
+              "args": {
+                "name": "requirements"
+              }
+            },
+            {
+              "name": "--pre",
+              "description": "Include pre-release versions"
+            },
+            {
+              "name": [
+                "-U",
+                "--upgrade"
+              ],
+              "description": "Upgrade installed collection artifacts"
+            },
+            {
+              "name": "--keyring",
+              "description": "The keyring used during signature verification",
+              "args": {
+                "name": "keyring"
+              }
+            },
+            {
+              "name": "--disable-gpg-verify",
+              "description": "Disable GPG signature verification when installing collections from a Galaxy server"
+            },
+            {
+              "name": "--signature",
+              "description": "An additional signature source to verify the authenticity of the MANIFEST.json before installing the collection from a Galaxy server",
+              "args": {
+                "name": "signatures"
+              }
+            },
+            {
+              "name": "--required-valid-signature-count",
+              "description": "The number of signatures that must successfully verify the collection",
+              "args": {
+                "name": "required_valid_signature_count"
+              }
+            },
+            {
+              "name": "--ignore-signature-status-code",
+              "description": "==SUPPRESS==",
+              "args": {
+                "name": "expsig",
+                "suggestions": [
+                  "EXPSIG",
+                  "EXPKEYSIG",
+                  "REVKEYSIG",
+                  "BADSIG",
+                  "ERRSIG",
+                  "NO_PUBKEY",
+                  "MISSING_PASSPHRASE",
+                  "BAD_PASSPHRASE",
+                  "NODATA",
+                  "UNEXPECTED",
+                  "ERROR",
+                  "FAILURE",
+                  "BADARMOR",
+                  "KEYEXPIRED",
+                  "KEYREVOKED",
+                  "NO_SECKEY"
+                ]
+              }
+            },
+            {
+              "name": "--ignore-signature-status-codes",
+              "description": "A space separated list of status codes to ignore during signature verification (for example, NO_PUBKEY FAILURE)",
+              "args": {
+                "name": "expsig",
+                "suggestions": [
+                  "EXPSIG",
+                  "EXPKEYSIG",
+                  "REVKEYSIG",
+                  "BADSIG",
+                  "ERRSIG",
+                  "NO_PUBKEY",
+                  "MISSING_PASSPHRASE",
+                  "BAD_PASSPHRASE",
+                  "NODATA",
+                  "UNEXPECTED",
+                  "ERROR",
+                  "FAILURE",
+                  "BADARMOR",
+                  "KEYEXPIRED",
+                  "KEYREVOKED",
+                  "NO_SECKEY"
+                ]
+              }
+            },
+            {
+              "name": "--offline",
+              "description": "Install collection artifacts (tarballs) without contacting any distribution servers"
+            }
+          ],
+          "args": [
+            {
+              "name": "collection_name",
+              "description": "The collection(s) name or path/url to a tar.gz collection artifact"
+            },
+            {
+              "name": "with"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "Show the name and version of each collection installed in the collections_path",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-p",
+                "--collections-path"
+              ],
+              "description": "One or more directories to search for collections in addition to the default COLLECTIONS_PATHS",
+              "args": {
+                "name": "collections_path"
+              }
+            },
+            {
+              "name": "--format",
+              "description": "Format to display the list of collections in",
+              "args": {
+                "name": "human",
+                "suggestions": [
+                  "human",
+                  "yaml",
+                  "json"
+                ]
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "collection",
+              "description": "Collection"
+            }
+          ]
+        },
+        {
+          "name": "verify",
+          "description": "Compare checksums with the collection(s) found on the server and the installed copy",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-p",
+                "--collections-path"
+              ],
+              "description": "One or more directories to search for collections in addition to the default COLLECTIONS_PATHS",
+              "args": {
+                "name": "collections_path"
+              }
+            },
+            {
+              "name": [
+                "-i",
+                "--ignore-errors"
+              ],
+              "description": "Ignore errors during verification and continue with the next specified collection"
+            },
+            {
+              "name": "--offline",
+              "description": "Validate collection integrity locally without contacting server for canonical manifest hash"
+            },
+            {
+              "name": [
+                "-r",
+                "--requirements-file"
+              ],
+              "description": "A file containing a list of collections to be verified",
+              "args": {
+                "name": "requirements"
+              }
+            },
+            {
+              "name": "--keyring",
+              "description": "The keyring used during signature verification",
+              "args": {
+                "name": "keyring"
+              }
+            },
+            {
+              "name": "--signature",
+              "description": "An additional signature source to verify the authenticity of the MANIFEST.json before using it to verify the rest of the contents of a collection from a Galaxy server",
+              "args": {
+                "name": "signatures"
+              }
+            },
+            {
+              "name": "--required-valid-signature-count",
+              "description": "The number of signatures that must successfully verify the collection",
+              "args": {
+                "name": "required_valid_signature_count"
+              }
+            },
+            {
+              "name": "--ignore-signature-status-code",
+              "description": "==SUPPRESS==",
+              "args": {
+                "name": "expsig",
+                "suggestions": [
+                  "EXPSIG",
+                  "EXPKEYSIG",
+                  "REVKEYSIG",
+                  "BADSIG",
+                  "ERRSIG",
+                  "NO_PUBKEY",
+                  "MISSING_PASSPHRASE",
+                  "BAD_PASSPHRASE",
+                  "NODATA",
+                  "UNEXPECTED",
+                  "ERROR",
+                  "FAILURE",
+                  "BADARMOR",
+                  "KEYEXPIRED",
+                  "KEYREVOKED",
+                  "NO_SECKEY"
+                ]
+              }
+            },
+            {
+              "name": "--ignore-signature-status-codes",
+              "description": "A space separated list of status codes to ignore during signature verification (for example, NO_PUBKEY FAILURE)",
+              "args": {
+                "name": "expsig",
+                "suggestions": [
+                  "EXPSIG",
+                  "EXPKEYSIG",
+                  "REVKEYSIG",
+                  "BADSIG",
+                  "ERRSIG",
+                  "NO_PUBKEY",
+                  "MISSING_PASSPHRASE",
+                  "BAD_PASSPHRASE",
+                  "NODATA",
+                  "UNEXPECTED",
+                  "ERROR",
+                  "FAILURE",
+                  "BADARMOR",
+                  "KEYEXPIRED",
+                  "KEYREVOKED",
+                  "NO_SECKEY"
+                ]
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "collection_name",
+              "description": "The installed collection(s) name"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        }
+      ]
+    },
+    {
+      "name": "role",
+      "description": "Manage an Ansible Galaxy role",
+      "subcommands": [
+        {
+          "name": "init",
+          "description": "Initialize new role with the base structure of a role",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-f",
+                "--force"
+              ],
+              "description": "Force overwriting an existing role or collection"
+            },
+            {
+              "name": "--offline",
+              "description": "Don't query the galaxy API when creating roles"
+            },
+            {
+              "name": "--init-path",
+              "description": "The path in which the skeleton role will be created",
+              "args": {
+                "name": "init_path"
+              }
+            },
+            {
+              "name": "--role-skeleton",
+              "description": "The path to a role skeleton that the new role should be based upon",
+              "args": {
+                "name": "role_skeleton"
+              }
+            },
+            {
+              "name": "--type",
+              "description": "Initialize using an alternate role type",
+              "args": {
+                "name": "role_type"
+              }
+            },
+            {
+              "name": [
+                "-e",
+                "--extra-vars"
+              ],
+              "description": "Set additional variables as key=value or YAML/JSON, if filename prepend with @",
+              "args": {
+                "name": "extra_vars"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "role_name",
+              "description": "Role name"
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "Delete roles from roles_path",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-p",
+                "--roles-path"
+              ],
+              "description": "The path to the directory containing your roles",
+              "args": {
+                "name": "roles_path"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "role",
+              "description": "Role(s)"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "Removes the role from Galaxy",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            }
+          ],
+          "args": [
+            {
+              "name": "github_user",
+              "description": "GitHub username"
+            },
+            {
+              "name": "github_repo",
+              "description": "GitHub repository"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "Show the name and version of each role installed in the roles_path",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-p",
+                "--roles-path"
+              ],
+              "description": "The path to the directory containing your roles",
+              "args": {
+                "name": "roles_path"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "role",
+              "description": "Role"
+            }
+          ]
+        },
+        {
+          "name": "search",
+          "description": "Search the Galaxy database by tags, platforms, author and multiple keywords",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": "--platforms",
+              "description": "List of OS platforms to filter by",
+              "args": {
+                "name": "platforms"
+              }
+            },
+            {
+              "name": "--galaxy-tags",
+              "description": "List of galaxy tags to filter by",
+              "args": {
+                "name": "galaxy_tags"
+              }
+            },
+            {
+              "name": "--author",
+              "description": "GitHub username",
+              "args": {
+                "name": "author"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "searchterm",
+              "description": "Search terms"
+            }
+          ]
+        },
+        {
+          "name": "import",
+          "description": "Import a role into a galaxy server",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": "--no-wait",
+              "description": "Don't wait for import results"
+            },
+            {
+              "name": "--branch",
+              "description": "The name of a branch to import",
+              "args": {
+                "name": "reference"
+              }
+            },
+            {
+              "name": "--role-name",
+              "description": "The name the role should have, if different than the repo name",
+              "args": {
+                "name": "role_name"
+              }
+            },
+            {
+              "name": "--status",
+              "description": "Check the status of the most recent import request for given github_user/github_repo"
+            }
+          ],
+          "args": [
+            {
+              "name": "github_user",
+              "description": "GitHub username"
+            },
+            {
+              "name": "github_repo",
+              "description": "GitHub repository"
+            }
+          ]
+        },
+        {
+          "name": "setup",
+          "description": "Manage the integration between Galaxy and the given source",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-p",
+                "--roles-path"
+              ],
+              "description": "The path to the directory containing your roles",
+              "args": {
+                "name": "roles_path"
+              }
+            },
+            {
+              "name": "--remove",
+              "description": "Remove the integration matching the provided ID value",
+              "args": {
+                "name": "remove_id"
+              }
+            },
+            {
+              "name": "--list",
+              "description": "List all of your integrations"
+            }
+          ],
+          "args": [
+            {
+              "name": "source",
+              "description": "Source",
+              "template": "filepaths"
+            },
+            {
+              "name": "github_user",
+              "description": "GitHub username"
+            },
+            {
+              "name": "github_repo",
+              "description": "GitHub repository"
+            },
+            {
+              "name": "secret",
+              "description": "Secret"
+            }
+          ]
+        },
+        {
+          "name": "info",
+          "description": "View more details about a specific role",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-p",
+                "--roles-path"
+              ],
+              "description": "The path to the directory containing your roles",
+              "args": {
+                "name": "roles_path"
+              }
+            },
+            {
+              "name": "--offline",
+              "description": "Don't query the galaxy API when creating roles"
+            }
+          ],
+          "args": [
+            {
+              "name": "role_name",
+              "description": "Role"
+            }
+          ]
+        },
+        {
+          "name": "install",
+          "description": "Install role(s) from file(s), URL(s) or Ansible Galaxy",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Show this help message and exit"
+            },
+            {
+              "name": [
+                "-s",
+                "--server"
+              ],
+              "description": "The Galaxy API server URL",
+              "args": {
+                "name": "api_server"
+              }
+            },
+            {
+              "name": [
+                "--token",
+                "--api-key"
+              ],
+              "description": "The Ansible Galaxy API key which can be found at https://galaxy.ansible.com/me/preferences",
+              "args": {
+                "name": "api_key"
+              }
+            },
+            {
+              "name": [
+                "-c",
+                "--ignore-certs"
+              ],
+              "description": "Ignore SSL certificate validation errors"
+            },
+            {
+              "name": "--timeout",
+              "description": "The time to wait for operations against the galaxy server, defaults to 60s",
+              "args": {
+                "name": "timeout"
+              }
+            },
+            {
+              "name": [
+                "-v",
+                "--verbose"
+              ],
+              "description": "Causes Ansible to print more debug messages"
+            },
+            {
+              "name": [
+                "-f",
+                "--force"
+              ],
+              "description": "Force overwriting an existing role or collection"
+            },
+            {
+              "name": [
+                "-p",
+                "--roles-path"
+              ],
+              "description": "The path to the directory containing your roles",
+              "args": {
+                "name": "roles_path"
+              }
+            },
+            {
+              "name": [
+                "-i",
+                "--ignore-errors"
+              ],
+              "description": "Ignore errors and continue with the next specified role"
+            },
+            {
+              "name": [
+                "-n",
+                "--no-deps"
+              ],
+              "description": "Don't download roles listed as dependencies"
+            },
+            {
+              "name": "--force-with-deps",
+              "description": "Force overwriting an existing role and its dependencies"
+            },
+            {
+              "name": [
+                "-r",
+                "--role-file"
+              ],
+              "description": "A file containing a list of roles to be installed",
+              "args": {
+                "name": "requirements"
+              }
+            },
+            {
+              "name": [
+                "-g",
+                "--keep-scm-meta"
+              ],
+              "description": "Use tar instead of the scm archive option when packaging the role"
+            }
+          ],
+          "args": [
+            {
+              "name": "role_name",
+              "description": "Role name, URL or tar file"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "name": "--version",
+      "description": "Show program's version number, config file location, configured module search path, module location, executable location and exit"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help message and exit"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Causes Ansible to print more debug messages"
+    }
+  ]
+}

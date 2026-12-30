@@ -1,0 +1,23 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "gdb"
+  ],
+  "description": "GNU debugger",
+  "depth": 0,
+  "args": {
+    "name": "program",
+    "template": "filepaths"
+  },
+  "overlay": {
+    "options": [
+      {
+        "name": "--pid",
+        "args": {
+          "name": "pid",
+          "template": "processes:pids"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "neovim"
+  ],
+  "description": "Hyperextensible Vim-based text editor",
+  "depth": 0,
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

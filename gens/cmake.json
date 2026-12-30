@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "cmake"
+  ],
+  "description": "Cross-platform build system generator",
+  "depth": 0,
+  "args": {
+    "name": "path",
+    "template": "filepaths"
+  }
+}

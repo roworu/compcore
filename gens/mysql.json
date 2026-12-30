@@ -1,0 +1,12 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "mysql-client"
+  ],
+  "description": "MySQL command-line client",
+  "depth": 0,
+  "args": {
+    "name": "database",
+    "isOptional": true
+  }
+}

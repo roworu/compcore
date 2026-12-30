@@ -1,0 +1,10 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ca-certificates",
+    "curl",
+    "python3"
+  ],
+  "install": "a=$(uname -m | sed s/aarch64/arm/) && curl -fsSL https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-$a.tar.gz | tar -xz -C /opt && /opt/google-cloud-sdk/bin/gcloud meta cli-trees update --directory=/opt --commands=gcloud --skip-completions",
+  "script": "python3 /gen/gcloud.py /opt/gcloud.json"
+}

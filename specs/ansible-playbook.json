@@ -1,0 +1,297 @@
+{
+  "name": "ansible-playbook",
+  "description": "Run Ansible playbooks",
+  "options": [
+    {
+      "name": [
+        "--become-password-file",
+        "--become-pass-file"
+      ],
+      "description": "Become password file",
+      "args": {
+        "name": "become_password_file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "--connection-password-file",
+        "--conn-pass-file"
+      ],
+      "description": "Connection password file",
+      "args": {
+        "name": "connection_password_file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--flush-cache",
+      "description": "Clear the fact cache for every host in inventory"
+    },
+    {
+      "name": "--force-handlers",
+      "description": "Run handlers even if a task fails"
+    },
+    {
+      "name": "--list-hosts",
+      "description": "Outputs a list of matching hosts"
+    },
+    {
+      "name": "--list-tags",
+      "description": "List all available tags"
+    },
+    {
+      "name": "--list-tasks",
+      "description": "List all tasks that would be executed"
+    },
+    {
+      "name": "--skip-tags",
+      "description": "Only run plays and tasks whose tags do not match these values",
+      "args": {
+        "name": "skip_tags"
+      }
+    },
+    {
+      "name": "--start-at-task",
+      "description": "Start the playbook at the task matching this name",
+      "args": {
+        "name": "start_at_task"
+      }
+    },
+    {
+      "name": "--step",
+      "description": "One-step-at-a-time: confirm each task before running"
+    },
+    {
+      "name": "--syntax-check",
+      "description": "Perform a syntax check on the playbook, but do not execute it"
+    },
+    {
+      "name": "--vault-id",
+      "description": "The vault identity to use",
+      "args": {
+        "name": "vault_ids"
+      }
+    },
+    {
+      "name": [
+        "--vault-password-file",
+        "--vault-pass-file"
+      ],
+      "description": "Vault password file",
+      "args": {
+        "name": "vault_password_files"
+      }
+    },
+    {
+      "name": "--version",
+      "description": "Show program's version number, config file location, configured module search path, module location, executable location and exit"
+    },
+    {
+      "name": [
+        "-C",
+        "--check"
+      ],
+      "description": "Don't make any changes"
+    },
+    {
+      "name": [
+        "-D",
+        "--diff"
+      ],
+      "description": "When changing (small) files and templates, show the differences in those files"
+    },
+    {
+      "name": [
+        "-J",
+        "--ask-vault-password",
+        "--ask-vault-pass"
+      ],
+      "description": "Ask for vault password"
+    },
+    {
+      "name": [
+        "-K",
+        "--ask-become-pass"
+      ],
+      "description": "Ask for privilege escalation password"
+    },
+    {
+      "name": [
+        "-M",
+        "--module-path"
+      ],
+      "description": "Prepend colon-separated path(s) to module library (default={{ ANSIBLE_HOME ~ \"/plugins/modules:/usr/share/ansible/plugins/modules\" }})",
+      "args": {
+        "name": "module_path"
+      }
+    },
+    {
+      "name": [
+        "-e",
+        "--extra-vars"
+      ],
+      "description": "Set additional variables as key=value or YAML/JSON, if filename prepend with @",
+      "args": {
+        "name": "extra_vars"
+      }
+    },
+    {
+      "name": [
+        "-f",
+        "--forks"
+      ],
+      "description": "Specify number of parallel processes to use (default=5)",
+      "args": {
+        "name": "forks"
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help message and exit"
+    },
+    {
+      "name": [
+        "-i",
+        "--inventory",
+        "--inventory-file"
+      ],
+      "description": "Specify inventory host path or comma separated host list",
+      "args": {
+        "name": "inventory"
+      }
+    },
+    {
+      "name": [
+        "-k",
+        "--ask-pass"
+      ],
+      "description": "Ask for connection password"
+    },
+    {
+      "name": [
+        "-l",
+        "--limit"
+      ],
+      "description": "Further limit selected hosts to an additional pattern",
+      "args": {
+        "name": "subset"
+      }
+    },
+    {
+      "name": [
+        "-t",
+        "--tags"
+      ],
+      "description": "Only run plays and tasks tagged with these values",
+      "args": {
+        "name": "tags"
+      }
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Causes Ansible to print more debug messages"
+    },
+    {
+      "name": [
+        "--private-key",
+        "--key-file"
+      ],
+      "description": "Use this file to authenticate the connection",
+      "args": {
+        "name": "private_key_file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--scp-extra-args",
+      "description": "Specify extra arguments to pass to scp only (e.g. -l)",
+      "args": {
+        "name": "scp_extra_args"
+      }
+    },
+    {
+      "name": "--sftp-extra-args",
+      "description": "Specify extra arguments to pass to sftp only (e.g. -f, -l)",
+      "args": {
+        "name": "sftp_extra_args"
+      }
+    },
+    {
+      "name": "--ssh-common-args",
+      "description": "Specify common arguments to pass to sftp/scp/ssh (e.g",
+      "args": {
+        "name": "ssh_common_args"
+      }
+    },
+    {
+      "name": "--ssh-extra-args",
+      "description": "Specify extra arguments to pass to ssh only (e.g. -R)",
+      "args": {
+        "name": "ssh_extra_args"
+      }
+    },
+    {
+      "name": [
+        "-T",
+        "--timeout"
+      ],
+      "description": "Override the connection timeout in seconds (default depends on connection)",
+      "args": {
+        "name": "timeout"
+      }
+    },
+    {
+      "name": [
+        "-c",
+        "--connection"
+      ],
+      "description": "Connection type to use (default=ssh)",
+      "args": {
+        "name": "connection"
+      }
+    },
+    {
+      "name": [
+        "-u",
+        "--user"
+      ],
+      "description": "Connect as this user (default=None)",
+      "args": {
+        "name": "remote_user"
+      }
+    },
+    {
+      "name": "--become-method",
+      "description": "Privilege escalation method to use (default=sudo), use `ansible-doc -t become -l` to list valid choices",
+      "args": {
+        "name": "become_method"
+      }
+    },
+    {
+      "name": "--become-user",
+      "description": "Run operations as this user (default=root)",
+      "args": {
+        "name": "become_user"
+      }
+    },
+    {
+      "name": [
+        "-b",
+        "--become"
+      ],
+      "description": "Run operations with become (does not imply password prompting)"
+    }
+  ],
+  "args": {
+    "name": "playbook",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

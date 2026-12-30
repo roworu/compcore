@@ -1,0 +1,31 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "postgresql-client"
+  ],
+  "description": "PostgreSQL interactive terminal",
+  "depth": 0,
+  "args": [
+    {
+      "name": "dbname",
+      "isOptional": true
+    },
+    {
+      "name": "username",
+      "isOptional": true
+    }
+  ],
+  "overlay": {
+    "options": [
+      {
+        "name": [
+          "-f",
+          "--file"
+        ],
+        "args": {
+          "template": "filepaths"
+        }
+      }
+    ]
+  }
+}

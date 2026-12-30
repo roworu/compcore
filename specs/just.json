@@ -1,0 +1,382 @@
+{
+  "name": "just",
+  "description": "Command runner",
+  "options": [
+    {
+      "name": "--alias-style",
+      "description": "Set list command alias display style",
+      "args": {
+        "name": "alias_style",
+        "suggestions": [
+          "left",
+          "right",
+          "separate"
+        ]
+      }
+    },
+    {
+      "name": "--ceiling",
+      "description": "Do not ascend above <CEILING> directory when searching for a justfile",
+      "args": {
+        "name": "ceiling"
+      }
+    },
+    {
+      "name": "--check",
+      "description": "Run `--fmt` in 'check' mode"
+    },
+    {
+      "name": "--chooser",
+      "description": "Override binary invoked by `--choose`",
+      "args": {
+        "name": "chooser"
+      }
+    },
+    {
+      "name": "--clear-shell-args",
+      "description": "Clear shell arguments"
+    },
+    {
+      "name": "--color",
+      "description": "Print colorful output",
+      "args": {
+        "name": "color",
+        "suggestions": [
+          "always",
+          "auto",
+          "never"
+        ]
+      }
+    },
+    {
+      "name": "--command-color",
+      "description": "Echo recipe lines in <COMMAND-COLOR>",
+      "args": {
+        "name": "command-color",
+        "suggestions": [
+          "black",
+          "blue",
+          "cyan",
+          "green",
+          "purple",
+          "red",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "name": "--cygpath",
+      "description": "Use binary at <CYGPATH> to convert between unix and Windows paths",
+      "args": {
+        "name": "cygpath"
+      }
+    },
+    {
+      "name": "--dotenv-filename",
+      "description": "Search for environment file named <DOTENV-FILENAME> instead of `.env`",
+      "args": {
+        "name": "dotenv-filename"
+      }
+    },
+    {
+      "name": [
+        "-E",
+        "--dotenv-path"
+      ],
+      "description": "Load <DOTENV-PATH> as environment file instead of searching for one",
+      "args": {
+        "name": "dotenv-path"
+      }
+    },
+    {
+      "name": [
+        "-n",
+        "--dry-run"
+      ],
+      "description": "Print what just would do without doing it"
+    },
+    {
+      "name": "--dump-format",
+      "description": "Dump justfile as <FORMAT>",
+      "args": {
+        "name": "format",
+        "suggestions": [
+          "json",
+          "just"
+        ]
+      }
+    },
+    {
+      "name": "--explain",
+      "description": "Print recipe doc comment before running it"
+    },
+    {
+      "name": [
+        "-g",
+        "--global-justfile"
+      ],
+      "description": "Use global justfile"
+    },
+    {
+      "name": "--highlight",
+      "description": "Highlight echoed recipe lines in bold"
+    },
+    {
+      "name": [
+        "-f",
+        "--justfile"
+      ],
+      "description": "Use <JUSTFILE> as justfile",
+      "args": {
+        "name": "justfile",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--list-heading",
+      "description": "Print <TEXT> before list",
+      "args": {
+        "name": "text"
+      }
+    },
+    {
+      "name": "--list-prefix",
+      "description": "Print <TEXT> before each list item",
+      "args": {
+        "name": "text"
+      }
+    },
+    {
+      "name": "--list-submodules",
+      "description": "List recipes in submodules"
+    },
+    {
+      "name": "--no-aliases",
+      "description": "Don't show aliases in list"
+    },
+    {
+      "name": "--no-deps",
+      "description": "Don't run recipe dependencies"
+    },
+    {
+      "name": "--no-dotenv",
+      "description": "Don't load `.env` file"
+    },
+    {
+      "name": "--no-highlight",
+      "description": "Don't highlight echoed recipe lines in bold"
+    },
+    {
+      "name": "--one",
+      "description": "Forbid multiple recipes from being invoked on the command line"
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Suppress all output"
+    },
+    {
+      "name": "--allow-missing",
+      "description": "Ignore missing recipe and module errors"
+    },
+    {
+      "name": "--set",
+      "description": "Override <VARIABLE> with <VALUE>",
+      "args": {
+        "name": "variable"
+      }
+    },
+    {
+      "name": "--shell",
+      "description": "Invoke <SHELL> to run recipes",
+      "args": {
+        "name": "shell"
+      }
+    },
+    {
+      "name": "--shell-arg",
+      "description": "Invoke shell with <SHELL-ARG> as an argument",
+      "args": {
+        "name": "shell-arg"
+      }
+    },
+    {
+      "name": "--shell-command",
+      "description": "Invoke <COMMAND> with the shell used to run recipe lines and backticks"
+    },
+    {
+      "name": "--tempdir",
+      "description": "Save temporary files to <TEMPDIR>",
+      "args": {
+        "name": "tempdir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--timestamp",
+      "description": "Print recipe command timestamps"
+    },
+    {
+      "name": "--timestamp-format",
+      "description": "Timestamp format string",
+      "args": {
+        "name": "timestamp-format"
+      }
+    },
+    {
+      "name": [
+        "-u",
+        "--unsorted"
+      ],
+      "description": "Return list and summary entries in source order"
+    },
+    {
+      "name": "--unstable",
+      "description": "Enable unstable features"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Use verbose output",
+      "isRepeatable": true
+    },
+    {
+      "name": [
+        "-d",
+        "--working-directory"
+      ],
+      "description": "Use <WORKING-DIRECTORY> as working directory. --justfile must also be set",
+      "args": {
+        "name": "working-directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--yes",
+      "description": "Automatically confirm all recipes"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print version"
+    },
+    {
+      "name": "--changelog",
+      "description": "Print changelog"
+    },
+    {
+      "name": "--choose",
+      "description": "Select one or more recipes to run using a binary chooser"
+    },
+    {
+      "name": [
+        "-c",
+        "--command"
+      ],
+      "description": "Run an arbitrary command with the working directory, `.env`, overrides, and exports set",
+      "args": {
+        "name": "command",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--completions",
+      "description": "Print shell completion script for <SHELL>",
+      "args": {
+        "name": "shell",
+        "suggestions": [
+          "bash",
+          "elvish",
+          "fish",
+          "nushell",
+          "powershell",
+          "zsh"
+        ]
+      }
+    },
+    {
+      "name": "--dump",
+      "description": "Print justfile"
+    },
+    {
+      "name": [
+        "-e",
+        "--edit"
+      ],
+      "description": "Edit justfile with editor given by $VISUAL or $EDITOR, falling back to `vim`"
+    },
+    {
+      "name": "--evaluate",
+      "description": "Evaluate and print all variables"
+    },
+    {
+      "name": "--fmt",
+      "description": "Format and overwrite justfile"
+    },
+    {
+      "name": "--groups",
+      "description": "List recipe groups"
+    },
+    {
+      "name": "--init",
+      "description": "Initialize new justfile in project root"
+    },
+    {
+      "name": [
+        "-l",
+        "--list"
+      ],
+      "description": "List available recipes in <MODULE> or root if omitted",
+      "args": {
+        "name": "module",
+        "isOptional": true,
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--man",
+      "description": "Print man page"
+    },
+    {
+      "name": [
+        "-s",
+        "--show"
+      ],
+      "description": "Show recipe at <PATH>",
+      "args": {
+        "name": "path",
+        "template": "filepaths",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--summary",
+      "description": "List names of available recipes"
+    },
+    {
+      "name": "--variables",
+      "description": "List names of variables"
+    }
+  ],
+  "args": [
+    {
+      "name": "arguments",
+      "description": "Overrides and recipe(s) to run, defaulting to the first recipe in the justfile",
+      "isOptional": true,
+      "isVariadic": true
+    }
+  ]
+}

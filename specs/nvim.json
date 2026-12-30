@@ -1,0 +1,163 @@
+{
+  "name": "nvim",
+  "description": "Hyperextensible Vim-based text editor",
+  "options": [
+    {
+      "name": "--cmd",
+      "description": "Execute <cmd> before any config",
+      "args": {
+        "name": "cmd"
+      }
+    },
+    {
+      "name": "-l",
+      "args": {
+        "name": "script"
+      }
+    },
+    {
+      "name": "-S",
+      "description": "Source <session> after loading the first file",
+      "args": {
+        "name": "session"
+      }
+    },
+    {
+      "name": "-s",
+      "description": "Read Normal mode commands from <scriptin>",
+      "args": {
+        "name": "scriptin"
+      }
+    },
+    {
+      "name": "-u",
+      "description": "Use this config file",
+      "args": {
+        "name": "config",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-d",
+      "description": "Diff mode"
+    },
+    {
+      "name": [
+        "-es",
+        "-Es"
+      ],
+      "description": "Silent (batch) mode"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print this help message"
+    },
+    {
+      "name": "-i",
+      "description": "Use this shada file",
+      "args": {
+        "name": "shada"
+      }
+    },
+    {
+      "name": "-n",
+      "description": "No swap file, use memory only"
+    },
+    {
+      "name": "-o",
+      "description": "Open N windows",
+      "args": {
+        "name": "n",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "-O",
+      "description": "Open N vertical windows",
+      "args": {
+        "name": "n",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "-p",
+      "description": "Open N tab pages",
+      "args": {
+        "name": "n",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "-R",
+      "description": "Read-only (view) mode"
+    },
+    {
+      "name": [
+        "-v",
+        "--version"
+      ],
+      "description": "Print version information"
+    },
+    {
+      "name": "-V",
+      "description": "Verbose [level][file]",
+      "args": {
+        "name": "n",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--api-info",
+      "description": "Write msgpack-encoded API metadata to stdout"
+    },
+    {
+      "name": "--clean",
+      "description": "\"Factory defaults\" (skip user config and plugins, shada)"
+    },
+    {
+      "name": "--embed",
+      "description": "Use stdin/stdout as a msgpack-rpc channel"
+    },
+    {
+      "name": "--headless",
+      "description": "Don't start a user interface"
+    },
+    {
+      "name": "--listen",
+      "description": "Serve RPC API from this address",
+      "args": {
+        "name": "address"
+      }
+    },
+    {
+      "name": "--remote",
+      "args": {
+        "name": "-subcommand",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--server",
+      "description": "Connect to this Nvim server",
+      "args": {
+        "name": "address"
+      }
+    },
+    {
+      "name": "--startuptime",
+      "description": "Write startup timing messages to <file>",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    }
+  ],
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ansible-core"
+  ],
+  "description": "Show the Ansible inventory",
+  "depth": 0,
+  "install": "printf '#!/bin/sh\\nLC_ALL=C.UTF-8 exec /usr/bin/%s \"$@\"\\n' ansible-inventory > /usr/local/bin/ansible-inventory && chmod +x /usr/local/bin/ansible-inventory"
+}

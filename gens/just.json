@@ -1,0 +1,8 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "just"
+  ],
+  "description": "Command runner",
+  "depth": 0
+}

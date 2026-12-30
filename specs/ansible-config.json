@@ -1,0 +1,405 @@
+{
+  "name": "ansible-config",
+  "description": "Show and create the Ansible configuration",
+  "subcommands": [
+    {
+      "name": "list",
+      "description": "Print all config options",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-v",
+            "--verbose"
+          ],
+          "description": "Causes Ansible to print more debug messages"
+        },
+        {
+          "name": [
+            "-c",
+            "--config"
+          ],
+          "description": "Path to configuration file, defaults to first file found in precedence",
+          "args": {
+            "name": "config_file",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": [
+            "-t",
+            "--type"
+          ],
+          "description": "Filter down to a specific plugin type",
+          "args": {
+            "name": "all",
+            "suggestions": [
+              "all",
+              "base",
+              "become",
+              "cache",
+              "callback",
+              "cliconf",
+              "connection",
+              "httpapi",
+              "inventory",
+              "lookup",
+              "netconf",
+              "shell",
+              "vars"
+            ]
+          }
+        },
+        {
+          "name": [
+            "--format",
+            "-f"
+          ],
+          "description": "Output format for list",
+          "args": {
+            "name": "json",
+            "suggestions": [
+              "json",
+              "yaml"
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "description": "Specific plugin to target, requires type of plugin to be set"
+        }
+      ]
+    },
+    {
+      "name": "dump",
+      "description": "Dump configuration",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-v",
+            "--verbose"
+          ],
+          "description": "Causes Ansible to print more debug messages"
+        },
+        {
+          "name": [
+            "-c",
+            "--config"
+          ],
+          "description": "Path to configuration file, defaults to first file found in precedence",
+          "args": {
+            "name": "config_file",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": [
+            "-t",
+            "--type"
+          ],
+          "description": "Filter down to a specific plugin type",
+          "args": {
+            "name": "all",
+            "suggestions": [
+              "all",
+              "base",
+              "become",
+              "cache",
+              "callback",
+              "cliconf",
+              "connection",
+              "httpapi",
+              "inventory",
+              "lookup",
+              "netconf",
+              "shell",
+              "vars"
+            ]
+          }
+        },
+        {
+          "name": [
+            "--only-changed",
+            "--changed-only"
+          ],
+          "description": "Only show configurations that have changed from the default"
+        },
+        {
+          "name": [
+            "--format",
+            "-f"
+          ],
+          "description": "Output format for dump",
+          "args": {
+            "name": "json",
+            "suggestions": [
+              "json",
+              "yaml",
+              "display"
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "description": "Specific plugin to target, requires type of plugin to be set"
+        }
+      ]
+    },
+    {
+      "name": "view",
+      "description": "View configuration file",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-v",
+            "--verbose"
+          ],
+          "description": "Causes Ansible to print more debug messages"
+        },
+        {
+          "name": [
+            "-c",
+            "--config"
+          ],
+          "description": "Path to configuration file, defaults to first file found in precedence",
+          "args": {
+            "name": "config_file",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": [
+            "-t",
+            "--type"
+          ],
+          "description": "Filter down to a specific plugin type",
+          "args": {
+            "name": "all",
+            "suggestions": [
+              "all",
+              "base",
+              "become",
+              "cache",
+              "callback",
+              "cliconf",
+              "connection",
+              "httpapi",
+              "inventory",
+              "lookup",
+              "netconf",
+              "shell",
+              "vars"
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "description": "Specific plugin to target, requires type of plugin to be set"
+        }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "Create initial configuration",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-v",
+            "--verbose"
+          ],
+          "description": "Causes Ansible to print more debug messages"
+        },
+        {
+          "name": [
+            "-c",
+            "--config"
+          ],
+          "description": "Path to configuration file, defaults to first file found in precedence",
+          "args": {
+            "name": "config_file",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": [
+            "-t",
+            "--type"
+          ],
+          "description": "Filter down to a specific plugin type",
+          "args": {
+            "name": "all",
+            "suggestions": [
+              "all",
+              "base",
+              "become",
+              "cache",
+              "callback",
+              "cliconf",
+              "connection",
+              "httpapi",
+              "inventory",
+              "lookup",
+              "netconf",
+              "shell",
+              "vars"
+            ]
+          }
+        },
+        {
+          "name": [
+            "--format",
+            "-f"
+          ],
+          "description": "Output format for init",
+          "args": {
+            "name": "ini",
+            "suggestions": [
+              "ini",
+              "env",
+              "vars"
+            ]
+          }
+        },
+        {
+          "name": "--disabled",
+          "description": "Prefixes all entries with a comment character to disable them"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "description": "Specific plugin to target, requires type of plugin to be set"
+        }
+      ]
+    },
+    {
+      "name": "validate",
+      "description": "Validate the configuration file and environment variables",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Show this help message and exit"
+        },
+        {
+          "name": [
+            "-v",
+            "--verbose"
+          ],
+          "description": "Causes Ansible to print more debug messages"
+        },
+        {
+          "name": [
+            "-c",
+            "--config"
+          ],
+          "description": "Path to configuration file, defaults to first file found in precedence",
+          "args": {
+            "name": "config_file",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": [
+            "-t",
+            "--type"
+          ],
+          "description": "Filter down to a specific plugin type",
+          "args": {
+            "name": "all",
+            "suggestions": [
+              "all",
+              "base",
+              "become",
+              "cache",
+              "callback",
+              "cliconf",
+              "connection",
+              "httpapi",
+              "inventory",
+              "lookup",
+              "netconf",
+              "shell",
+              "vars"
+            ]
+          }
+        },
+        {
+          "name": [
+            "--format",
+            "-f"
+          ],
+          "description": "Output format for init",
+          "args": {
+            "name": "ini",
+            "suggestions": [
+              "ini",
+              "env"
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "description": "Specific plugin to target, requires type of plugin to be set"
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "name": "--version",
+      "description": "Show program's version number, config file location, configured module search path, module location, executable location and exit"
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help message and exit"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Causes Ansible to print more debug messages"
+    }
+  ]
+}

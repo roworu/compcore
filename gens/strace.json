@@ -1,0 +1,36 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "strace"
+  ],
+  "description": "Trace system calls and signals",
+  "depth": 0,
+  "args": {
+    "name": "command",
+    "isVariadic": true
+  },
+  "overlay": {
+    "options": [
+      {
+        "name": [
+          "-p",
+          "--attach"
+        ],
+        "args": {
+          "name": "pid",
+          "template": "processes:pids"
+        }
+      },
+      {
+        "name": [
+          "-u",
+          "--user"
+        ],
+        "args": {
+          "name": "username",
+          "template": "accounts:users"
+        }
+      }
+    ]
+  }
+}

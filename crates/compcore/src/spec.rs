@@ -6,7 +6,7 @@ use std::{
     collections::HashMap,
     io::Read,
     path::{Path, PathBuf},
-    sync::{Arc, OnceLock},
+    sync::{Arc, Mutex, OnceLock},
 };
 
 pub use compcore_spec::{Arg, Opt, Spec, Suggestion, parse};
@@ -30,22 +30,33 @@ macro_rules! spec {
             gzip: false,
         }
     };
+    (gzip $name:literal) => {
+        Bundled {
+            name: $name,
+            bytes: include_bytes!(concat!("../../../specs/", $name, ".json.gz")),
+            gzip: true,
+        }
+    };
 }
 
 /// specs compcore brings, by the command they are for. sh tools/generator/generate.sh makes
 /// most of them, see docs/COMPLETIONS.md
 const BUNDLED: &[Bundled] = &[
     spec!("7z"),
+    spec!("ansible"),
+    spec!("ansible-config"),
+    spec!("ansible-doc"),
+    spec!("ansible-galaxy"),
+    spec!("ansible-inventory"),
+    spec!("ansible-playbook"),
+    spec!("ansible-vault"),
     spec!("apk"),
     spec!("apt-cache"),
     spec!("apt-get"),
     spec!("apt"),
     spec!("awk"),
-    Bundled {
-        name: "aws",
-        bytes: include_bytes!("../../../specs/aws.json.gz"),
-        gzip: true,
-    },
+    spec!(gzip "aws"),
+    spec!(gzip "az"),
     spec!("basename"),
     spec!("blkid"),
     spec!("bootctl"),
@@ -62,7 +73,9 @@ const BUNDLED: &[Bundled] = &[
     spec!("chgrp"),
     spec!("chmod"),
     spec!("chown"),
+    spec!("clang"),
     spec!("claude"),
+    spec!("cmake"),
     spec!("comm"),
     spec!("cp"),
     spec!("crontab"),
@@ -81,11 +94,15 @@ const BUNDLED: &[Bundled] = &[
     spec!("du"),
     spec!("fastfetch"),
     spec!("fd"),
+    spec!("ffmpeg"),
     spec!("file"),
     spec!("find"),
     spec!("firewall-cmd"),
     spec!("flatpak"),
     spec!("free"),
+    spec!("gcc"),
+    spec!(gzip "gcloud"),
+    spec!("gdb"),
     spec!("genfstab"),
     spec!("gh"),
     spec!("git"),
@@ -105,6 +122,7 @@ const BUNDLED: &[Bundled] = &[
     spec!("ip"),
     spec!("journalctl"),
     spec!("jq"),
+    spec!("just"),
     spec!("kill"),
     spec!("killall"),
     spec!("kubectl"),
@@ -157,14 +175,17 @@ const BUNDLED: &[Bundled] = &[
     spec!("modprobe"),
     spec!("mount"),
     spec!("mv"),
+    spec!("mysql"),
     spec!("nc"),
     spec!("networkctl"),
     spec!("nft"),
+    spec!("ninja"),
     spec!("nl"),
     spec!("nmcli"),
     spec!("node"),
     spec!("npm"),
     spec!("npx"),
+    spec!("nvim"),
     spec!("obsidian-cli"),
     spec!("opencode"),
     spec!("openssl"),
@@ -177,6 +198,8 @@ const BUNDLED: &[Bundled] = &[
     spec!("paru"),
     spec!("passwd"),
     spec!("paste"),
+    spec!("pg_dump"),
+    spec!("pg_restore"),
     spec!("pgrep"),
     spec!("ping"),
     spec!("pip"),
@@ -185,11 +208,15 @@ const BUNDLED: &[Bundled] = &[
     spec!("pnpm"),
     spec!("podman-compose"),
     spec!("podman"),
+    spec!("poetry"),
     spec!("powerprofilesctl"),
     spec!("ps"),
+    spec!("psql"),
+    spec!("pytest"),
     spec!("python"),
     spec!("python3"),
     spec!("realpath"),
+    spec!("redis-cli"),
     spec!("reflector"),
     spec!("repo-add"),
     spec!("resolvectl"),
@@ -207,10 +234,12 @@ const BUNDLED: &[Bundled] = &[
     spec!("snap"),
     spec!("sort"),
     spec!("split"),
+    spec!("sqlite3"),
     spec!("ss"),
     spec!("ssh-keygen"),
     spec!("ssh"),
     spec!("stat"),
+    spec!("strace"),
     spec!("su"),
     spec!("sysctl"),
     spec!("systemctl"),
@@ -233,6 +262,7 @@ const BUNDLED: &[Bundled] = &[
     spec!("userdel"),
     spec!("usermod"),
     spec!("uv"),
+    spec!("vim"),
     spec!("wc"),
     spec!("wget"),
     spec!("which"),
@@ -246,14 +276,16 @@ const BUNDLED: &[Bundled] = &[
     spec!("zypper"),
 ];
 
-/// a spec's json, parsed the first time it is asked for. the aws spec is gzipped, it is
-/// megabytes of service and operation names otherwise
+/// a spec's json, parsed the first time it is asked for. the cloud specs are gzipped,
+/// they are megabytes of service and operation names otherwise
 struct Entry {
     bytes: Cow<'static, [u8]>,
     gzip: bool,
     /// where the json is from, for errors
     origin: String,
     spec: OnceLock<Option<Arc<Spec>>>,
+    /// kept apart from the spec, which may not stay in memory
+    description: OnceLock<Option<String>>,
 }
 
 impl Entry {
@@ -263,6 +295,7 @@ impl Entry {
             gzip,
             origin,
             spec: OnceLock::new(),
+            description: OnceLock::new(),
         }
     }
 
@@ -281,17 +314,15 @@ impl Entry {
 
     // a broken spec says so once, then counts as missing
     fn spec(&self) -> Option<Arc<Spec>> {
-        self.spec
-            .get_or_init(|| {
-                let result = self.json().and_then(|json| parse(&json));
-                result
-                    .inspect_err(|error| {
-                        eprintln!("completion spec {} is broken: {error}", self.origin)
-                    })
-                    .ok()
-                    .map(Arc::new)
-            })
-            .clone()
+        self.spec.get_or_init(|| self.parse()).clone()
+    }
+
+    fn parse(&self) -> Option<Arc<Spec>> {
+        let result = self.json().and_then(|json| parse(&json));
+        result
+            .inspect_err(|error| eprintln!("completion spec {} is broken: {error}", self.origin))
+            .ok()
+            .map(Arc::new)
     }
 }
 
@@ -299,6 +330,8 @@ impl Entry {
 #[derive(Default)]
 pub struct Specs {
     entries: HashMap<String, Entry>,
+    /// the gzipped spec used last. each takes tens of megabytes parsed, so only one stays
+    large: Mutex<Option<(String, Arc<Spec>)>>,
     prober: Prober,
 }
 
@@ -345,7 +378,27 @@ impl Specs {
 
     /// spec of the command `name`
     pub fn get(&self, name: &str) -> Option<Arc<Spec>> {
-        self.entries.get(name)?.spec()
+        let entry = self.entries.get(name)?;
+        if !entry.gzip {
+            return entry.spec();
+        }
+        let mut large = self.large.lock().unwrap();
+        if let Some((_, spec)) = large.as_ref().filter(|(kept, _)| kept == name) {
+            return Some(spec.clone());
+        }
+        // the old one goes before the new one is read
+        *large = None;
+        let spec = entry.parse()?;
+        *large = Some((name.to_string(), spec.clone()));
+        Some(spec)
+    }
+
+    /// what the command `name` does
+    pub(crate) fn description(&self, name: &str) -> Option<&String> {
+        let description = &self.entries.get(name)?.description;
+        description
+            .get_or_init(|| self.get(name)?.description.clone())
+            .as_ref()
     }
 
     /// spec of an unknown command from its own help, cached in memory and on disk
@@ -431,5 +484,19 @@ mod tests {
         std::fs::remove_dir_all(&dir).ok();
         assert!(specs.get("folder").is_none());
         assert!(specs.get("fine").is_some());
+    }
+
+    #[test]
+    fn only_one_large_spec_is_kept() {
+        let specs = Specs::load(None, None);
+        let aws = specs.get("aws").unwrap();
+        assert!(Arc::ptr_eq(&aws, &specs.get("aws").unwrap()));
+        assert!(specs.get("az").is_some());
+        assert_eq!(Arc::strong_count(&aws), 1);
+        // the description doesn't bring the spec back
+        specs.description("aws").unwrap();
+        specs.get("az").unwrap();
+        specs.description("aws").unwrap();
+        assert_eq!(specs.large.lock().unwrap().as_ref().unwrap().0, "az");
     }
 }

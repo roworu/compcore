@@ -1,0 +1,5942 @@
+{
+  "name": "clang",
+  "description": "C, C++ and Objective-C compiler",
+  "options": [
+    {
+      "name": "-###",
+      "description": "Print (but do not run) the commands to run for this compilation"
+    },
+    {
+      "name": "--analyzer-output",
+      "description": "Static analyzer report output format (html|plist|plist-multi-file|plist-html|sarif|sarif-html|text)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--analyze",
+      "description": "Run the static analyzer"
+    },
+    {
+      "name": "-B",
+      "description": "Search $prefix$file for executables, libraries, and data files",
+      "args": {
+        "name": "prefix"
+      }
+    },
+    {
+      "name": "-b",
+      "description": "Pass -b <arg> to the linker on AIX",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-CC",
+      "description": "Include comments from within macros in preprocessed output"
+    },
+    {
+      "name": "-cl-denorms-are-zero",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-ext",
+      "description": "OpenCL only",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-cl-fast-relaxed-math",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-finite-math-only",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-fp32-correctly-rounded-divide-sqrt",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-kernel-arg-info",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-mad-enable",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-no-signed-zeros",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-no-stdinc",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-opt-disable",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-single-precision-constant",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-std",
+      "description": "OpenCL language standard to compile for",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-cl-strict-aliasing",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-uniform-work-group-size",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-cl-unsafe-math-optimizations",
+      "description": "OpenCL only"
+    },
+    {
+      "name": "-clangir-disable-passes",
+      "args": {
+        "name": "disable"
+      }
+    },
+    {
+      "name": "-clangir-disable-verifier",
+      "description": "ClangIR: Disable MLIR module verifier"
+    },
+    {
+      "name": "--config",
+      "description": "Specify configuration file",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--cuda-compile-host-device",
+      "description": "Compile CUDA code for both host and device"
+    },
+    {
+      "name": "--cuda-device-only",
+      "description": "Compile CUDA code for device only"
+    },
+    {
+      "name": "--cuda-feature",
+      "description": "Manually specify the CUDA feature to use",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--cuda-host-only",
+      "description": "Compile CUDA code for host only"
+    },
+    {
+      "name": "--cuda-include-ptx",
+      "description": "Include PTX for the following GPU architecture (e.g. sm_35) or 'all'",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--cuda-noopt-device-debug",
+      "description": "Enable device-side debug info generation"
+    },
+    {
+      "name": "--cuda-path-ignore-env",
+      "description": "Ignore environment variables to detect CUDA installation"
+    },
+    {
+      "name": "--cuda-path",
+      "description": "CUDA installation path",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-cuid",
+      "description": "An ID for compilation unit, which should be the same for the same compilation unit but different for different compilation units",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-cxx-isystem",
+      "description": "Add directory to the C++ SYSTEM include search path",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-C",
+      "description": "Include comments in preprocessed output"
+    },
+    {
+      "name": "-c",
+      "description": "Only run preprocess, compile, and assemble steps"
+    },
+    {
+      "name": "-darwin-target-variant-triple",
+      "description": "Specify the darwin target variant triple",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-darwin-target-variant",
+      "description": "Generate code for an additional runtime variant of the deployment target",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-dD",
+      "description": "Print macro definitions in -E mode in addition to normal output"
+    },
+    {
+      "name": [
+        "-dependency-dot",
+        "-formatted"
+      ],
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-dependency-file",
+      "description": "Filename (or -) to write dependency output to",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-dI",
+      "description": "Print include directives in -E mode in addition to normal output"
+    },
+    {
+      "name": "-dM",
+      "description": "Print macro definitions in -E mode instead of normal output"
+    },
+    {
+      "name": "-dsym-dir",
+      "description": "Directory to output dSYM's (if any) to",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-dumpdir",
+      "description": "Use <dumpfpx> as a prefix to form auxiliary and dump file names",
+      "args": {
+        "name": "dumppfx"
+      }
+    },
+    {
+      "name": "-dumpmachine",
+      "description": "Display the compiler's target processor"
+    },
+    {
+      "name": "-dumpversion",
+      "description": "Display the version of the compiler"
+    },
+    {
+      "name": "-D",
+      "description": "Define <macro> to <value> (or 1 if <value> omitted)",
+      "args": {
+        "name": "macro"
+      }
+    },
+    {
+      "name": "--embed-dir",
+      "description": "Add directory to embed search path",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-emit-ast",
+      "description": "Emit Clang AST files for source inputs"
+    },
+    {
+      "name": "-emit-cir",
+      "description": "Build ASTs and then lower to ClangIR"
+    },
+    {
+      "name": "--emit-extension-symbol-graphs",
+      "description": "Generate additional symbol graphs for extended modules"
+    },
+    {
+      "name": "-emit-interface-stubs",
+      "description": "Generate Interface Stub Files"
+    },
+    {
+      "name": "-emit-llvm",
+      "description": "Use the LLVM representation for assembler and object files"
+    },
+    {
+      "name": "-emit-merged-ifs",
+      "description": "Generate Interface Stub Files, emit merged text not binary"
+    },
+    {
+      "name": "--emit-static-lib",
+      "description": "Enable linker job to emit a static library"
+    },
+    {
+      "name": "-emit-symbol-graph",
+      "description": "Generate Extract API information as a side effect of compilation"
+    },
+    {
+      "name": "--end-no-unused-arguments",
+      "description": "Start emitting warnings for unused driver arguments"
+    },
+    {
+      "name": "--extract-api-ignores",
+      "description": "Comma separated list of files containing a new line separated list of API symbols to ignore when extracting API information",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-extract-api",
+      "description": "Extract API information"
+    },
+    {
+      "name": "-E",
+      "description": "Only run the preprocessor"
+    },
+    {
+      "name": "-faapcs-bitfield-load",
+      "description": "Follows the AAPCS standard that all volatile bit-field write generates at least one load. (ARM only)"
+    },
+    {
+      "name": "-faapcs-bitfield-width",
+      "description": "Follow the AAPCS standard requirement stating that volatile bit-field width is dictated by the field container type. (ARM only)"
+    },
+    {
+      "name": "-faarch64-jump-table-hardening",
+      "description": "Use hardened lowering for jump-table dispatch"
+    },
+    {
+      "name": "-faddrsig",
+      "description": "Emit an address-significance table"
+    },
+    {
+      "name": "-falign-loops",
+      "description": "N must be a power of two",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "-faligned-allocation",
+      "description": "Enable C++17 aligned allocation functions"
+    },
+    {
+      "name": "-fallow-editor-placeholders",
+      "description": "Treat editor placeholders as valid source code"
+    },
+    {
+      "name": "-fallow-runtime-check-skip-hot-cutoff",
+      "description": "Exclude __builtin_allow_runtime_check for the top hottest code responsible for the given fraction of PGO counters (0.0 [default] = skip none",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-faltivec-src-compat",
+      "description": "Source-level compatibility for Altivec vectors (for PowerPC targets)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fansi-escape-codes",
+      "description": "Use ANSI escape codes for diagnostics"
+    },
+    {
+      "name": "-fapinotes-modules",
+      "description": "Enable module-based external API notes support"
+    },
+    {
+      "name": "-fapinotes-swift-version",
+      "description": "Specify the Swift version to use when filtering API notes",
+      "args": {
+        "name": "version"
+      }
+    },
+    {
+      "name": "-fapinotes",
+      "description": "Enable external API notes support"
+    },
+    {
+      "name": "-fapple-kext",
+      "description": "Use Apple's kernel extensions ABI"
+    },
+    {
+      "name": "-fapple-link-rtlib",
+      "description": "Force linking the clang builtins runtime library"
+    },
+    {
+      "name": "-fapple-pragma-pack",
+      "description": "Enable Apple gcc-compatible #pragma pack handling"
+    },
+    {
+      "name": "-fapplication-extension",
+      "args": {
+        "name": "restrict"
+      }
+    },
+    {
+      "name": "-fapprox-func",
+      "description": "Allow certain math function calls to be replaced with an approximately equivalent calculation"
+    },
+    {
+      "name": "-fassume-nothrow-exception-dtor",
+      "description": "Assume that exception objects' destructors are non-throwing"
+    },
+    {
+      "name": "-fasync-exceptions",
+      "description": "Enable EH Asynchronous exceptions"
+    },
+    {
+      "name": "-fatomic-fine-grained-memory",
+      "description": "May have atomic operations on fine-grained memory"
+    },
+    {
+      "name": "-fatomic-ignore-denormal-mode",
+      "description": "Allow atomic operations to ignore denormal mode"
+    },
+    {
+      "name": "-fatomic-remote-memory",
+      "description": "May have atomic operations on remote memory"
+    },
+    {
+      "name": "-fauto-import",
+      "description": "MinGW specific"
+    },
+    {
+      "name": "-fbasic-block-address-map",
+      "description": "Emit the basic block address map section"
+    },
+    {
+      "name": "-fbasic-block-sections",
+      "description": "Place each function's basic blocks in unique sections (ELF Only)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fbinutils-version",
+      "description": "Produced object files can use all ELF features supported by this binutils version and newer",
+      "args": {
+        "name": "major"
+      }
+    },
+    {
+      "name": "-fblocks",
+      "description": "Enable the 'blocks' language feature"
+    },
+    {
+      "name": "-fborland-extensions",
+      "description": "Accept non-standard constructs supported by the Borland compiler"
+    },
+    {
+      "name": "-fbuild-session-file",
+      "description": "Use the last modification time of <file> as the build session timestamp",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-fbuild-session-timestamp",
+      "description": "Time when the current build session started",
+      "args": {
+        "name": "time"
+      }
+    },
+    {
+      "name": "-fbuiltin-module-map",
+      "description": "Load the clang builtins module map file"
+    },
+    {
+      "name": "-fc++-abi",
+      "description": "C++ ABI to use",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fc++-static-destructors",
+      "description": "Controls which variables C++ static destructors are registered for",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fcall-saved-x10",
+      "description": "Make the x10 register call-saved (AArch64 only)"
+    },
+    {
+      "name": "-fcall-saved-x11",
+      "description": "Make the x11 register call-saved (AArch64 only)"
+    },
+    {
+      "name": "-fcall-saved-x12",
+      "description": "Make the x12 register call-saved (AArch64 only)"
+    },
+    {
+      "name": "-fcall-saved-x13",
+      "description": "Make the x13 register call-saved (AArch64 only)"
+    },
+    {
+      "name": "-fcall-saved-x14",
+      "description": "Make the x14 register call-saved (AArch64 only)"
+    },
+    {
+      "name": "-fcall-saved-x15",
+      "description": "Make the x15 register call-saved (AArch64 only)"
+    },
+    {
+      "name": "-fcall-saved-x18",
+      "description": "Make the x18 register call-saved (AArch64 only)"
+    },
+    {
+      "name": "-fcall-saved-x8",
+      "description": "Make the x8 register call-saved (AArch64 only)"
+    },
+    {
+      "name": "-fcall-saved-x9",
+      "description": "Make the x9 register call-saved (AArch64 only)"
+    },
+    {
+      "name": "-fcaret-diagnostics-max-lines",
+      "description": "Set the maximum number of source lines to show in a caret diagnostic (0 = no limit)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": [
+        "-fcf-protection",
+        "-flow"
+      ],
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fchar8_t",
+      "description": "Enable C++ builtin type char8_t"
+    },
+    {
+      "name": "-fcheck-new",
+      "description": "Do not assume C++ operator new may not return NULL"
+    },
+    {
+      "name": "-fclang-abi-compat",
+      "description": "Attempt to match the ABI of Clang <version>",
+      "args": {
+        "name": "version"
+      }
+    },
+    {
+      "name": "-fclangir",
+      "description": "Use the ClangIR pipeline to compile"
+    },
+    {
+      "name": "-fcodegen-data-generate",
+      "description": "Emit codegen data into the object file",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-fcodegen-data-use",
+      "description": "Use codegen data read from the specified <path>",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-fcolor-diagnostics",
+      "description": "Enable colors in diagnostics"
+    },
+    {
+      "name": "-fcomment-block-commands",
+      "description": "Treat each comma separated argument in <arg> as a documentation comment block command",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-fcommon",
+      "description": "Place uninitialized global variables in a common block"
+    },
+    {
+      "name": "-fcomplete-member-pointers",
+      "description": "Require member pointer base types to be complete if they would be significant under the Microsoft ABI"
+    },
+    {
+      "name": "-fcomplex-arithmetic",
+      "description": "Controls the calculation methods of complex number multiplication and division",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fconstexpr-backtrace-limit",
+      "description": "Set the maximum number of entries to print in a constexpr evaluation backtrace (0 = no limit)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fconstexpr-depth",
+      "description": "Set the maximum depth of recursive constexpr function calls",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fconstexpr-steps",
+      "description": "Set the maximum number of steps in constexpr function evaluation",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fconvergent-functions",
+      "description": "Assume all functions may be convergent"
+    },
+    {
+      "name": "-fcoro-aligned-allocation",
+      "description": "Prefer aligned allocation for C++ Coroutines"
+    },
+    {
+      "name": "-fcoroutines",
+      "description": "Enable support for the C++ Coroutines"
+    },
+    {
+      "name": "-fcoverage-compilation-dir",
+      "description": "The compilation directory to embed in the coverage mapping",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fcoverage-mapping",
+      "description": "Generate coverage mapping to enable code coverage analysis"
+    },
+    {
+      "name": "-fcoverage-mcdc",
+      "description": "Enable MC/DC criteria when generating code coverage"
+    },
+    {
+      "name": "-fcoverage-prefix-map",
+      "description": "Remap file source paths <old> to <new> in coverage mapping",
+      "args": {
+        "name": "old"
+      }
+    },
+    {
+      "name": "-fcrash-diagnostics-dir",
+      "description": "Put crash-report files in <dir>",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-fcrash-diagnostics",
+      "description": "Set level of crash diagnostic reporting, (option: off, compiler, all)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fcs-profile-generate",
+      "description": "Generate instrumented code to collect context sensitive execution counts into <directory>/default.profraw (overridden by LLVM_PROFILE_FILE env var)",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-fcuda-short-ptr",
+      "description": "Use 32-bit pointers for accessing const/local/shared address spaces"
+    },
+    {
+      "name": "-fcx-fortran-rules",
+      "description": "Range reduction is enabled for complex arithmetic operations"
+    },
+    {
+      "name": "-fcx-limited-range",
+      "description": "Basic algebraic expansions of complex arithmetic operations involving are enabled"
+    },
+    {
+      "name": "-fcxx-exceptions",
+      "description": "Enable C++ exceptions"
+    },
+    {
+      "name": "-fcxx-modules",
+      "description": "Enable modules for C++"
+    },
+    {
+      "name": "-fdata-sections",
+      "description": "Place each data in its own section"
+    },
+    {
+      "name": "-fdebug-compilation-dir",
+      "description": "The compilation directory to embed in the debug info",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fdebug-default-version",
+      "description": "Default DWARF version to use, if a -g option caused DWARF debug info to be produced",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fdebug-info-for-profiling",
+      "description": "Emit extra debug info to make sample profile more accurate"
+    },
+    {
+      "name": "-fdebug-macro",
+      "description": "Emit macro debug information"
+    },
+    {
+      "name": "-fdebug-prefix-map",
+      "description": "For paths in debug info, remap directory <old> to <new>",
+      "args": {
+        "name": "old"
+      }
+    },
+    {
+      "name": "-fdebug-ranges-base-address",
+      "description": "Use DWARF base address selection entries in .debug_ranges"
+    },
+    {
+      "name": "-fdebug-types-section",
+      "description": "Place debug types in their own section (ELF Only)"
+    },
+    {
+      "name": "-fdeclspec",
+      "description": "Allow __declspec as a keyword"
+    },
+    {
+      "name": "-fdefine-target-os-macros",
+      "description": "Enable predefined target OS macros"
+    },
+    {
+      "name": "-fdelayed-template-parsing",
+      "description": "Parse templated function definitions at the end of the translation unit"
+    },
+    {
+      "name": "-fdelete-null-pointer-checks",
+      "description": "Treat usage of null pointers as undefined behavior"
+    },
+    {
+      "name": "-fdiagnostics-absolute-paths",
+      "description": "Print absolute paths in diagnostics"
+    },
+    {
+      "name": "-fdiagnostics-color",
+      "description": "When to use colors in diagnostics",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fdiagnostics-hotness-threshold",
+      "description": "Prevent optimization remarks from being output if they do not have at least this profile count",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fdiagnostics-misexpect-tolerance",
+      "description": "Prevent misexpect diagnostics from being output if the profile counts are within N% of the expected",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fdiagnostics-parseable-fixits",
+      "description": "Print fix-its in machine parseable form"
+    },
+    {
+      "name": "-fdiagnostics-print-source-range-info",
+      "description": "Print source range spans in numeric form"
+    },
+    {
+      "name": "-fdiagnostics-show-hotness",
+      "description": "Enable profile hotness information in diagnostic line"
+    },
+    {
+      "name": "-fdiagnostics-show-note-include-stack",
+      "description": "Display include stacks for diagnostic notes"
+    },
+    {
+      "name": "-fdiagnostics-show-option",
+      "description": "Print option name with mappable diagnostics"
+    },
+    {
+      "name": "-fdiagnostics-show-template-tree",
+      "description": "Print a template comparison tree for differing templates"
+    },
+    {
+      "name": "-fdigraphs",
+      "description": "Enable alternative token representations '<:', ':>', '<%', '%>', '%:', '%:%:'"
+    },
+    {
+      "name": "-fdirect-access-external-data",
+      "description": "Don't use GOT indirection to reference external data symbols"
+    },
+    {
+      "name": "-fdisable-block-signature-string",
+      "description": "Disable block signature string)"
+    },
+    {
+      "name": "-fdiscard-value-names",
+      "description": "Discard value names in LLVM IR"
+    },
+    {
+      "name": "-fdollars-in-identifiers",
+      "description": "Allow '$' in identifiers"
+    },
+    {
+      "name": "-fdriver-only",
+      "description": "Only run the driver"
+    },
+    {
+      "name": "-fdwarf-exceptions",
+      "description": "Use DWARF style exceptions"
+    },
+    {
+      "name": "-feliminate-unused-debug-types",
+      "description": "Do not emit debug info for defined but unused types"
+    },
+    {
+      "name": "-fembed-bitcode-marker",
+      "description": "Embed placeholder LLVM IR data as a marker"
+    },
+    {
+      "name": "-fembed-bitcode",
+      "description": "Embed LLVM bitcode",
+      "args": {
+        "name": "option"
+      }
+    },
+    {
+      "name": "-fembed-offload-object",
+      "description": "Embed Offloading device-side binary into host object file as a section",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-femit-all-decls",
+      "description": "Emit all declarations, even if unused"
+    },
+    {
+      "name": "-femit-compact-unwind-non-canonical",
+      "description": "Try emitting Compact-Unwind for non-canonical entries"
+    },
+    {
+      "name": "-femit-dwarf-unwind",
+      "description": "When to emit DWARF unwind (EH frame) info",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-femulated-tls",
+      "description": "Use emutls functions to access thread_local variables"
+    },
+    {
+      "name": "-fenable-matrix",
+      "description": "Enable matrix data type and related builtin functions"
+    },
+    {
+      "name": "-fexceptions",
+      "description": "Enable support for exception handling"
+    },
+    {
+      "name": "-fexcess-precision",
+      "description": "Allows control over excess precision on targets where native support for the precision types is not available",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fexperimental-late-parse-attributes",
+      "description": "Enable experimental late parsing of attributes"
+    },
+    {
+      "name": "-fexperimental-library",
+      "description": "Control whether unstable and experimental library features are enabled"
+    },
+    {
+      "name": "-fexperimental-new-constant-interpreter",
+      "description": "Enable the experimental new constant interpreter"
+    },
+    {
+      "name": "-fexperimental-openacc-macro-override",
+      "description": "Overrides the _OPENACC macro value for experimental testing during OpenACC support development",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fexperimental-relative-c++-abi-vtables",
+      "description": "Use the experimental C++ class ABI for classes with virtual tables"
+    },
+    {
+      "name": "-fexperimental-sanitize-metadata-ignorelist",
+      "description": "Disable sanitizer metadata for modules and functions that match the provided special case list",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fexperimental-sanitize-metadata",
+      "description": "Specify the type of metadata to emit for binary analysis sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fexperimental-strict-floating-point",
+      "description": "Enables the use of non-default rounding modes and non-default exception handling on targets that are not currently ready"
+    },
+    {
+      "name": "-fextend-arguments",
+      "description": "Controls how scalar integer arguments are extended in calls to unprototyped and varargs functions",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fextend-variable-liveness",
+      "description": "Extend the liveness of user variables through optimizations to prevent stale or optimized-out variable values when debugging",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ffast-math",
+      "description": "Allow aggressive, lossy floating-point optimizations"
+    },
+    {
+      "name": "-ffat-lto-objects",
+      "description": "Enable fat LTO object support"
+    },
+    {
+      "name": "-ffile-compilation-dir",
+      "description": "The compilation directory to embed in the debug info and coverage mapping",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ffile-prefix-map",
+      "description": "Remap file source paths in debug info, coverage mapping, predefined preprocessor macros and __builtin_FILE()",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ffile-reproducible",
+      "description": "Use the target's platform-specific path separator character when expanding the __FILE__ macro"
+    },
+    {
+      "name": "-ffine-grained-bitfield-accesses",
+      "description": "Use separate accesses for consecutive bitfield runs with legal widths and alignments"
+    },
+    {
+      "name": "-ffinite-loops",
+      "description": "Assume all non-trivial loops are finite"
+    },
+    {
+      "name": "-ffinite-math-only",
+      "description": "Allow floating-point optimizations that assume arguments and results are not NaNs or +-inf"
+    },
+    {
+      "name": "-ffixed-a0",
+      "description": "Reserve the a0 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-a1",
+      "description": "Reserve the a1 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-a2",
+      "description": "Reserve the a2 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-a3",
+      "description": "Reserve the a3 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-a4",
+      "description": "Reserve the a4 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-a5",
+      "description": "Reserve the a5 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-a6",
+      "description": "Reserve the a6 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-d0",
+      "description": "Reserve the d0 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-d1",
+      "description": "Reserve the d1 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-d2",
+      "description": "Reserve the d2 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-d3",
+      "description": "Reserve the d3 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-d4",
+      "description": "Reserve the d4 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-d5",
+      "description": "Reserve the d5 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-d6",
+      "description": "Reserve the d6 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-d7",
+      "description": "Reserve the d7 register (M68k only)"
+    },
+    {
+      "name": "-ffixed-g1",
+      "description": "Reserve the G1 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-g2",
+      "description": "Reserve the G2 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-g3",
+      "description": "Reserve the G3 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-g4",
+      "description": "Reserve the G4 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-g5",
+      "description": "Reserve the G5 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-g6",
+      "description": "Reserve the G6 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-g7",
+      "description": "Reserve the G7 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-i0",
+      "description": "Reserve the I0 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-i1",
+      "description": "Reserve the I1 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-i2",
+      "description": "Reserve the I2 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-i3",
+      "description": "Reserve the I3 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-i4",
+      "description": "Reserve the I4 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-i5",
+      "description": "Reserve the I5 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-l0",
+      "description": "Reserve the L0 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-l1",
+      "description": "Reserve the L1 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-l2",
+      "description": "Reserve the L2 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-l3",
+      "description": "Reserve the L3 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-l4",
+      "description": "Reserve the L4 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-l5",
+      "description": "Reserve the L5 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-l6",
+      "description": "Reserve the L6 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-l7",
+      "description": "Reserve the L7 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-o0",
+      "description": "Reserve the O0 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-o1",
+      "description": "Reserve the O1 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-o2",
+      "description": "Reserve the O2 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-o3",
+      "description": "Reserve the O3 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-o4",
+      "description": "Reserve the O4 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-o5",
+      "description": "Reserve the O5 register (SPARC only)"
+    },
+    {
+      "name": "-ffixed-point",
+      "description": "Enable fixed point types"
+    },
+    {
+      "name": "-ffixed-r19",
+      "description": "Reserve register r19 (Hexagon only)"
+    },
+    {
+      "name": "-ffixed-r9",
+      "description": "Reserve the r9 register (ARM only)"
+    },
+    {
+      "name": "-ffixed-x10",
+      "description": "Reserve the x10 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x11",
+      "description": "Reserve the x11 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x12",
+      "description": "Reserve the x12 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x13",
+      "description": "Reserve the x13 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x14",
+      "description": "Reserve the x14 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x15",
+      "description": "Reserve the x15 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x16",
+      "description": "Reserve the x16 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x17",
+      "description": "Reserve the x17 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x18",
+      "description": "Reserve the x18 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x19",
+      "description": "Reserve the x19 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x1",
+      "description": "Reserve the x1 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x20",
+      "description": "Reserve the x20 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x21",
+      "description": "Reserve the x21 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x22",
+      "description": "Reserve the x22 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x23",
+      "description": "Reserve the x23 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x24",
+      "description": "Reserve the x24 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x25",
+      "description": "Reserve the x25 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x26",
+      "description": "Reserve the x26 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x27",
+      "description": "Reserve the x27 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x28",
+      "description": "Reserve the x28 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x29",
+      "description": "Reserve the x29 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x2",
+      "description": "Reserve the x2 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x30",
+      "description": "Reserve the x30 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x31",
+      "description": "Reserve the x31 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x3",
+      "description": "Reserve the x3 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x4",
+      "description": "Reserve the x4 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x5",
+      "description": "Reserve the x5 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x6",
+      "description": "Reserve the x6 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x7",
+      "description": "Reserve the x7 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x8",
+      "description": "Reserve the x8 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-ffixed-x9",
+      "description": "Reserve the x9 register (AArch64/RISC-V only)"
+    },
+    {
+      "name": "-fforce-check-cxx20-modules-input-files",
+      "description": "Check the input source files from C++20 modules explicitly"
+    },
+    {
+      "name": "-fforce-dwarf-frame",
+      "description": "Always emit a debug frame section"
+    },
+    {
+      "name": "-fforce-emit-vtables",
+      "description": "Emits more virtual tables to improve devirtualization"
+    },
+    {
+      "name": "-fforce-enable-int128",
+      "description": "Enable support for int128_t type"
+    },
+    {
+      "name": "-ffp-contract",
+      "description": "Form fused FP ops (e.g",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ffp-eval-method",
+      "description": "Specifies the evaluation method to use for floating-point arithmetic",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ffp-exception-behavior",
+      "description": "Specifies the exception behavior of floating-point operations",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ffp-model",
+      "description": "Controls the semantics of floating-point calculations",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ffreestanding",
+      "description": "Assert that the compilation takes place in a freestanding environment"
+    },
+    {
+      "name": "-ffuchsia-api-level",
+      "description": "Set Fuchsia API level",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ffunction-sections",
+      "description": "Place each function in its own section"
+    },
+    {
+      "name": "-fglobal-isel",
+      "description": "Enables the global instruction selector"
+    },
+    {
+      "name": "-fgnu-keywords",
+      "description": "Allow GNU-extension keywords regardless of language standard"
+    },
+    {
+      "name": "-fgnu-runtime",
+      "description": "Generate output compatible with the standard GNU Objective-C runtime"
+    },
+    {
+      "name": "-fgnu89-inline",
+      "description": "Use the gnu89 inline semantics"
+    },
+    {
+      "name": "-fgnuc-version",
+      "description": "Sets various macros to claim compatibility with the given GCC version (default is 4.2.1)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fgpu-allow-device-init",
+      "args": {
+        "name": "allow"
+      }
+    },
+    {
+      "name": "-fgpu-approx-transcendentals",
+      "description": "Use approximate transcendental functions"
+    },
+    {
+      "name": "-fgpu-default-stream",
+      "description": "Specify default stream",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fgpu-defer-diag",
+      "description": "Defer host/device related diagnostic messages for CUDA/HIP"
+    },
+    {
+      "name": "-fgpu-flush-denormals-to-zero",
+      "description": "Flush denormal floating point values to zero in CUDA/HIP device mode"
+    },
+    {
+      "name": "-fgpu-rdc",
+      "description": "Generate relocatable device code, also known as separate compilation mode"
+    },
+    {
+      "name": "-fgpu-sanitize",
+      "description": "Enable sanitizer for supported offloading devices"
+    },
+    {
+      "name": "-fheinous-gnu-extensions",
+      "description": "(Deprecated) Controls whether '-Winvalid-gnu-asm-cast' defaults to an error or a warning"
+    },
+    {
+      "name": "-fhip-emit-relocatable",
+      "description": "Compile HIP source to relocatable"
+    },
+    {
+      "name": "-fhip-fp32-correctly-rounded-divide-sqrt",
+      "description": "Specify that single precision floating-point divide and sqrt used in the program source are correctly rounded (HIP device compilation only)"
+    },
+    {
+      "name": "-fhip-kernel-arg-name",
+      "description": "Specify that kernel argument names are preserved (HIP only)"
+    },
+    {
+      "name": "-fhip-new-launch-api",
+      "description": "Use new kernel launching API for HIP"
+    },
+    {
+      "name": "-fhlsl-strict-availability",
+      "description": "Enables strict availability diagnostic mode for HLSL built-in functions"
+    },
+    {
+      "name": "-fhonor-infinities",
+      "description": "Specify that floating-point optimizations are not allowed that assume arguments and results are not +-inf"
+    },
+    {
+      "name": "-fhonor-nans",
+      "description": "Specify that floating-point optimizations are not allowed that assume arguments and results are not NANs"
+    },
+    {
+      "name": "-fignore-exceptions",
+      "description": "Enable support for ignoring exception handling constructs"
+    },
+    {
+      "name": "-fimplicit-module-maps",
+      "description": "Implicitly search the file system for module map files"
+    },
+    {
+      "name": "-fincremental-extensions",
+      "description": "Enable incremental processing extensions such as processing statements on the global scope"
+    },
+    {
+      "name": "-finit-global-zero",
+      "description": "Zero initialize globals without default initialization"
+    },
+    {
+      "name": "-finline-functions",
+      "description": "Inline suitable functions"
+    },
+    {
+      "name": "-finline-hint-functions",
+      "args": {
+        "name": "inline"
+      }
+    },
+    {
+      "name": "-finline-max-stacksize",
+      "description": "Suppress inlining of functions whose stack size exceeds the given value",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-finput-charset",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-finstrument-function-entry-bare",
+      "description": "Instrument function entry only, after inlining, without arguments to the instrumentation call"
+    },
+    {
+      "name": "-finstrument-functions-after-inlining",
+      "description": "Like -finstrument-functions, but insert the calls after inlining"
+    },
+    {
+      "name": "-finstrument-functions",
+      "description": "Generate calls to instrument function entry and exit"
+    },
+    {
+      "name": "-fintegrated-as",
+      "description": "Enable the integrated assembler"
+    },
+    {
+      "name": "-fintegrated-cc1",
+      "description": "Run cc1 in-process"
+    },
+    {
+      "name": "-fintegrated-objemitter",
+      "args": {
+        "name": "use"
+      }
+    },
+    {
+      "name": "-fjmc",
+      "description": "Enable just-my-code debugging"
+    },
+    {
+      "name": "-fjump-tables",
+      "description": "Use jump tables for lowering switches"
+    },
+    {
+      "name": "-fkeep-persistent-storage-variables",
+      "description": "Enable keeping all variables that have a persistent storage duration, including global, static and thread-local variables, to guarantee that they can be directly addressed"
+    },
+    {
+      "name": "-fkeep-static-consts",
+      "description": "Keep static const variables even if unused"
+    },
+    {
+      "name": "-fkeep-system-includes",
+      "description": "Instead of expanding system headers when emitting preprocessor output, preserve the #include directive"
+    },
+    {
+      "name": "-flax-vector-conversions",
+      "description": "Enable implicit vector bit-casts",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-floop-interchange",
+      "description": "Enable the loop interchange pass"
+    },
+    {
+      "name": "-flto-jobs",
+      "description": "Controls the backend parallelism of -flto=thin (default of 0 means the number of threads will be derived from the number of CPUs detected)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-flto-partitions",
+      "description": "Number of partitions to use for parallel full LTO codegen, ld.lld only",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-flto",
+      "description": "Enable LTO in 'full' mode",
+      "args": {
+        "name": "auto"
+      }
+    },
+    {
+      "name": "-fmacro-backtrace-limit",
+      "description": "Set the maximum number of entries to print in a macro expansion backtrace (0 = no limit)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fmacro-prefix-map",
+      "description": "Remap file source paths in predefined preprocessor macros and __builtin_FILE()",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fmath-errno",
+      "description": "Require math functions to indicate errors by setting errno"
+    },
+    {
+      "name": "-fmax-tokens",
+      "description": "Max total number of preprocessed tokens for -Wmax-tokens",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fmax-type-align",
+      "description": "Specify the maximum alignment to enforce on pointers lacking an explicit alignment",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fmemory-profile-use",
+      "description": "Use memory profile for profile-guided memory optimization",
+      "args": {
+        "name": "pathname"
+      }
+    },
+    {
+      "name": "-fmemory-profile",
+      "description": "Enable heap memory profiling and dump results into <directory>",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-fmerge-all-constants",
+      "description": "Allow merging of constants"
+    },
+    {
+      "name": "-fmessage-length",
+      "description": "Format message diagnostics so that they fit within N columns",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fminimize-whitespace",
+      "description": "Ignore the whitespace from the input file when emitting preprocessor output"
+    },
+    {
+      "name": "-fmodule-file",
+      "description": "Specify the mapping of module name to precompiled module file, or load a module file if name is omitted",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "-fmodule-header",
+      "description": "Build a C++20 Header Unit from a header that should be found in the user (fmodule-header=user) or system (fmodule-header=system) search path",
+      "args": {
+        "name": "kind"
+      }
+    },
+    {
+      "name": "-fmodule-map-file",
+      "description": "Load this module map file",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-fmodule-name",
+      "description": "Specify the name of the module to build",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "-fmodule-output",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fmodulemap-allow-subdirectory-search",
+      "description": "Allow to search for module maps in subdirectories of search paths"
+    },
+    {
+      "name": "-fmodules-cache-path",
+      "description": "Specify the module cache path",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-fmodules-decluse",
+      "description": "Require declaration of modules used within a module"
+    },
+    {
+      "name": "-fmodules-disable-diagnostic-validation",
+      "description": "Disable validation of the diagnostic options when loading the module"
+    },
+    {
+      "name": "-fmodules-embed-all-files",
+      "description": "Embed the contents of all files read by this compilation into the produced module file",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fmodules-force-validate-user-headers",
+      "description": "Force validation of user headers when repeatedly loading a module file within single build session"
+    },
+    {
+      "name": "-fmodules-ignore-macro",
+      "description": "Ignore the definition of the given macro when building and loading modules",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fmodules-prune-after",
+      "description": "Specify the interval (in seconds) after which a module file will be considered unused",
+      "args": {
+        "name": "seconds"
+      }
+    },
+    {
+      "name": "-fmodules-prune-interval",
+      "description": "Specify the interval (in seconds) between attempts to prune the module cache",
+      "args": {
+        "name": "seconds"
+      }
+    },
+    {
+      "name": "-fmodules-reduced-bmi",
+      "description": "Generate the reduced BMI"
+    },
+    {
+      "name": "-fmodules-search-all",
+      "description": "Search even non-imported modules to resolve references"
+    },
+    {
+      "name": "-fmodules-strict-decluse",
+      "description": "Like -fmodules-decluse but requires all headers to be in modules"
+    },
+    {
+      "name": "-fmodules-user-build-path",
+      "description": "Specify the module user build path",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-fmodules-validate-input-files-content",
+      "description": "Validate PCM input files based on content if mtime differs"
+    },
+    {
+      "name": "-fmodules-validate-once-per-build-session",
+      "description": "Don't verify input files for the modules if the module has been successfully validated or loaded during this build session"
+    },
+    {
+      "name": "-fmodules-validate-system-headers",
+      "description": "Validate the system headers that a module depends on when loading the module"
+    },
+    {
+      "name": "-fmodules",
+      "description": "Enable the 'modules' language feature"
+    },
+    {
+      "name": "-fms-compatibility-version",
+      "description": "Dot-separated value representing the Microsoft compiler version number to report in _MSC_VER (0 = don't define it (default))",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fms-compatibility",
+      "description": "Enable full Microsoft Visual C++ compatibility"
+    },
+    {
+      "name": "-fms-define-stdc",
+      "description": "Define '__STDC__' to '1' in MSVC Compatibility mode"
+    },
+    {
+      "name": "-fms-extensions",
+      "description": "Accept some non-standard constructs supported by the Microsoft compiler"
+    },
+    {
+      "name": "-fms-hotpatch",
+      "description": "Ensure that all functions can be hotpatched at runtime"
+    },
+    {
+      "name": "-fms-runtime-lib",
+      "description": "Select Windows run-time library",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fms-secure-hotpatch-functions-file",
+      "description": "Path to a file that contains a list of mangled names of functions that should be hot-patched for Windows Secure Hot-Patching",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fms-secure-hotpatch-functions-list",
+      "description": "List of mangled symbol names of functions that should be hot-patched for Windows Secure Hot-Patching",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fms-volatile",
+      "description": "Volatile loads and stores have acquire and release semantics"
+    },
+    {
+      "name": "-fmsc-version",
+      "description": "Microsoft compiler version number to report in _MSC_VER (0 = don't define it (default))",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fnew-alignment",
+      "args": {
+        "name": "align"
+      }
+    },
+    {
+      "name": "-fnew-infallible",
+      "description": "Enable treating throwing global C++ operator new as always returning valid memory (annotates with __attribute__((returns_nonnull)) and throw())"
+    },
+    {
+      "name": "-fno-aapcs-bitfield-width",
+      "description": "Do not follow the AAPCS standard requirement stating that volatile bit-field width is dictated by the field container type. (ARM only)"
+    },
+    {
+      "name": "-fno-access-control",
+      "description": "Disable C++ access control"
+    },
+    {
+      "name": "-fno-addrsig",
+      "description": "Don't emit an address-significance table"
+    },
+    {
+      "name": "-fno-apinotes-modules",
+      "description": "Disable module-based external API notes support"
+    },
+    {
+      "name": "-fno-apinotes",
+      "description": "Disable external API notes support"
+    },
+    {
+      "name": "-fno-assume-sane-operator-new",
+      "description": "Don't assume that C++'s global operator new can't alias any pointer"
+    },
+    {
+      "name": "-fno-assume-unique-vtables",
+      "description": "Disable optimizations based on vtable pointer identity"
+    },
+    {
+      "name": "-fno-assumptions",
+      "description": "Disable codegen and compile-time checks for C++23's [[assume]] attribute"
+    },
+    {
+      "name": "-fno-atomic-fine-grained-memory",
+      "description": "Assume no atomic operations on fine-grained memory"
+    },
+    {
+      "name": "-fno-atomic-ignore-denormal-mode",
+      "description": "Disallow atomic operations to ignore denormal mode"
+    },
+    {
+      "name": "-fno-atomic-remote-memory",
+      "description": "Assume no atomic operations on remote memory"
+    },
+    {
+      "name": "-fno-auto-import",
+      "description": "MinGW specific"
+    },
+    {
+      "name": "-fno-autolink",
+      "description": "Disable generation of linker directives for automatic library linking"
+    },
+    {
+      "name": "-fno-builtin-",
+      "description": "Disable implicit builtin knowledge of a specific function",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fno-builtin",
+      "description": "Disable implicit builtin knowledge of functions"
+    },
+    {
+      "name": "-fno-c++-static-destructors",
+      "description": "Disable C++ static destructor registration"
+    },
+    {
+      "name": "-fno-char8_t",
+      "description": "Disable C++ builtin type char8_t"
+    },
+    {
+      "name": "-fno-clangir",
+      "description": "Use the AST -> LLVM pipeline to compile"
+    },
+    {
+      "name": "-fno-color-diagnostics",
+      "description": "Disable colors in diagnostics"
+    },
+    {
+      "name": "-fno-common",
+      "description": "Compile common globals like normal definitions"
+    },
+    {
+      "name": "-fno-complete-member-pointers",
+      "description": "Do not require member pointer base types to be complete if they would be significant under the Microsoft ABI"
+    },
+    {
+      "name": [
+        "-fno-constant-cfstrings",
+        "-type"
+      ],
+      "args": {
+        "name": "disable"
+      }
+    },
+    {
+      "name": "-fno-coverage-mapping",
+      "description": "Disable code coverage analysis"
+    },
+    {
+      "name": "-fno-coverage-mcdc",
+      "description": "Disable MC/DC coverage criteria"
+    },
+    {
+      "name": "-fno-crash-diagnostics",
+      "description": "Disable auto-generation of preprocessed source files and a script for reproduction during a clang crash"
+    },
+    {
+      "name": "-fno-cx-fortran-rules",
+      "description": "Range reduction is disabled for complex arithmetic operations"
+    },
+    {
+      "name": "-fno-cx-limited-range",
+      "description": "Basic algebraic expansions of complex arithmetic operations involving are disabled"
+    },
+    {
+      "name": "-fno-cxx-modules",
+      "description": "Disable modules for C++"
+    },
+    {
+      "name": "-fno-debug-macro",
+      "description": "Do not emit macro debug information"
+    },
+    {
+      "name": "-fno-declspec",
+      "description": "Disallow __declspec as a keyword"
+    },
+    {
+      "name": "-fno-define-target-os-macros",
+      "description": "Disable predefined target OS macros"
+    },
+    {
+      "name": "-fno-delayed-template-parsing",
+      "description": "Disable delayed template parsing"
+    },
+    {
+      "name": "-fno-delete-null-pointer-checks",
+      "description": "Do not treat usage of null pointers as undefined behavior"
+    },
+    {
+      "name": "-fno-diagnostics-fixit-info",
+      "description": "Do not include fixit information in diagnostics"
+    },
+    {
+      "name": "-fno-diagnostics-show-line-numbers",
+      "description": "Show line numbers in diagnostic code snippets"
+    },
+    {
+      "name": "-fno-digraphs",
+      "description": "Disallow alternative token representations '<:', ':>', '<%', '%>', '%:', '%:%:'"
+    },
+    {
+      "name": "-fno-direct-access-external-data",
+      "description": "Use GOT indirection to reference external data symbols"
+    },
+    {
+      "name": "-fno-disable-block-signature-string",
+      "description": "Don't disable block signature string)"
+    },
+    {
+      "name": "-fno-discard-value-names",
+      "description": "Do not discard value names in LLVM IR"
+    },
+    {
+      "name": "-fno-dollars-in-identifiers",
+      "description": "Disallow '$' in identifiers"
+    },
+    {
+      "name": "-fno-elide-constructors",
+      "args": {
+        "name": "disable"
+      }
+    },
+    {
+      "name": "-fno-elide-type",
+      "description": "Do not elide types when printing diagnostics"
+    },
+    {
+      "name": "-fno-eliminate-unused-debug-types",
+      "description": "Emit debug info for defined but unused types"
+    },
+    {
+      "name": "-fno-exceptions",
+      "description": "Disable support for exception handling"
+    },
+    {
+      "name": "-fno-experimental-late-parse-attributes",
+      "description": "Disable experimental late parsing of attributes"
+    },
+    {
+      "name": "-fno-experimental-relative-c++-abi-vtables",
+      "description": "Do not use the experimental C++ class ABI for classes with virtual tables"
+    },
+    {
+      "name": "-fno-experimental-sanitize-metadata",
+      "description": "Disable emitting metadata for binary analysis sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fno-fat-lto-objects",
+      "description": "Disable fat LTO object support"
+    },
+    {
+      "name": "-fno-file-reproducible",
+      "description": "Use the host's platform-specific path separator character when expanding the __FILE__ macro"
+    },
+    {
+      "name": "-fno-fine-grained-bitfield-accesses",
+      "description": "Use large-integer access for consecutive bitfield runs"
+    },
+    {
+      "name": "-fno-finite-loops",
+      "description": "Do not assume that any loop is finite"
+    },
+    {
+      "name": "-fno-fixed-point",
+      "description": "Disable fixed point types"
+    },
+    {
+      "name": "-fno-force-enable-int128",
+      "description": "Disable support for int128_t type"
+    },
+    {
+      "name": "-fno-global-isel",
+      "description": "Disables the global instruction selector"
+    },
+    {
+      "name": "-fno-gnu-inline-asm",
+      "description": "Disable GNU style inline asm"
+    },
+    {
+      "name": "-fno-gpu-allow-device-init",
+      "description": "Don't allow device side init function in HIP (experimental)"
+    },
+    {
+      "name": "-fno-gpu-approx-transcendentals",
+      "description": "Don't use approximate transcendental functions"
+    },
+    {
+      "name": "-fno-gpu-defer-diag",
+      "description": "Don't defer host/device related diagnostic messages for CUDA/HIP"
+    },
+    {
+      "name": "-fno-hip-emit-relocatable",
+      "description": "Do not override toolchain to compile HIP source to relocatable"
+    },
+    {
+      "name": "-fno-hip-fp32-correctly-rounded-divide-sqrt",
+      "description": "Don't specify that single precision floating-point divide and sqrt used in the program source are correctly rounded (HIP device compilation only)"
+    },
+    {
+      "name": "-fno-hip-kernel-arg-name",
+      "description": "Don't specify that kernel argument names are preserved (HIP only)"
+    },
+    {
+      "name": "-fno-hip-new-launch-api",
+      "args": {
+        "name": "don"
+      }
+    },
+    {
+      "name": "-fno-init-global-zero",
+      "description": "Do not zero initialize globals without default initialization"
+    },
+    {
+      "name": "-fno-integrated-as",
+      "description": "Disable the integrated assembler"
+    },
+    {
+      "name": "-fno-integrated-cc1",
+      "description": "Spawn a separate process for each cc1"
+    },
+    {
+      "name": "-fno-integrated-objemitter",
+      "description": "Use external machine object code emitter"
+    },
+    {
+      "name": "-fno-jump-tables",
+      "description": "Do not use jump tables for lowering switches"
+    },
+    {
+      "name": "-fno-keep-persistent-storage-variables",
+      "description": "Disable keeping all variables that have a persistent storage duration, including global, static and thread-local variables, to guarantee that they can be directly addressed"
+    },
+    {
+      "name": "-fno-keep-static-consts",
+      "args": {
+        "name": "don"
+      }
+    },
+    {
+      "name": "-fno-knr-functions",
+      "description": "Disable support for K&R C function declarations"
+    },
+    {
+      "name": "-fno-loop-interchange",
+      "description": "Disable the loop interchange pass"
+    },
+    {
+      "name": "-fno-lto",
+      "description": "Disable LTO mode"
+    },
+    {
+      "name": "-fno-memory-profile",
+      "description": "Disable heap memory profiling"
+    },
+    {
+      "name": "-fno-merge-all-constants",
+      "description": "Disallow merging of constants"
+    },
+    {
+      "name": "-fno-modules-check-relocated",
+      "description": "Skip checks for relocated modules when loading PCM files",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fno-modules-force-validate-user-headers",
+      "description": "Do not force validation of user headers when repeatedly loading a module file within single build session"
+    },
+    {
+      "name": "-fno-modules-validate-textual-header-includes",
+      "description": "Do not enforce -fmodules-decluse and private header restrictions for textual headers"
+    },
+    {
+      "name": "-fno-ms-tls-guards",
+      "description": "Do not emit code to perform on-demand initialization of thread-local variables"
+    },
+    {
+      "name": "-fno-new-infallible",
+      "description": "Disable treating throwing global C++ operator new as always returning valid memory (annotates with __attribute__((returns_nonnull)) and throw())"
+    },
+    {
+      "name": "-fno-objc-avoid-heapify-local-blocks",
+      "description": "Don't try to avoid heapifying local blocks"
+    },
+    {
+      "name": "-fno-objc-infer-related-result-type",
+      "description": "Do not infer Objective-C related result type based on method family"
+    },
+    {
+      "name": "-fno-offload-lto",
+      "description": "Disable LTO mode for offload compilation"
+    },
+    {
+      "name": "-fno-offload-uniform-block",
+      "description": "Don't assume that kernels are launched with uniform block sizes (default true for CUDA/HIP and false otherwise)"
+    },
+    {
+      "name": "-fno-offload-via-llvm",
+      "description": "Don't use LLVM/Offload as portable offloading runtime"
+    },
+    {
+      "name": "-fno-openmp-extensions",
+      "description": "Disable all Clang extensions for OpenMP directives and clauses"
+    },
+    {
+      "name": "-fno-operator-names",
+      "description": "Do not treat C++ operator name keywords as synonyms for operators"
+    },
+    {
+      "name": "-fno-optimize-sibling-calls",
+      "description": "Disable tail call optimization, keeping the call stack accurate"
+    },
+    {
+      "name": "-fno-pch-codegen",
+      "description": "Do not generate code for uses of this PCH that assumes an explicit object file will be built for the PCH"
+    },
+    {
+      "name": "-fno-pch-debuginfo",
+      "description": "Do not generate debug info for types in an object file built from this PCH and do not generate them elsewhere"
+    },
+    {
+      "name": "-fno-plt",
+      "description": "Use GOT indirection instead of PLT to make external function calls (x86 only)"
+    },
+    {
+      "name": "-fno-preserve-as-comments",
+      "description": "Do not preserve comments in inline assembly"
+    },
+    {
+      "name": "-fno-profile-generate",
+      "description": "Disable generation of profile instrumentation"
+    },
+    {
+      "name": "-fno-profile-instr-generate",
+      "description": "Disable generation of profile instrumentation"
+    },
+    {
+      "name": "-fno-profile-instr-use",
+      "description": "Disable using instrumentation data for profile-guided optimization"
+    },
+    {
+      "name": "-fno-pseudo-probe-for-profiling",
+      "description": "Do not emit pseudo probes for sample profiling"
+    },
+    {
+      "name": "-fno-raw-string-literals",
+      "description": "Disable raw string literals"
+    },
+    {
+      "name": "-fno-register-global-dtors-with-atexit",
+      "description": "Don't use atexit or __cxa_atexit to register global destructors"
+    },
+    {
+      "name": "-fno-rtlib-add-rpath",
+      "description": "Do not add -rpath with architecture-specific resource directory to the linker flags"
+    },
+    {
+      "name": "-fno-rtlib-defaultlib",
+      "description": "On Windows, do not emit /defaultlib: directives to link compiler-rt libraries"
+    },
+    {
+      "name": "-fno-rtti-data",
+      "description": "Disable generation of RTTI data"
+    },
+    {
+      "name": "-fno-rtti",
+      "description": "Disable generation of rtti information"
+    },
+    {
+      "name": "-fno-sanitize-address-globals-dead-stripping",
+      "description": "Disable linker dead stripping of globals in AddressSanitizer"
+    },
+    {
+      "name": "-fno-sanitize-address-outline-instrumentation",
+      "description": "Use default code inlining logic for the address sanitizer"
+    },
+    {
+      "name": "-fno-sanitize-address-poison-custom-array-cookie",
+      "description": "Disable poisoning array cookies when using custom operator new[] in AddressSanitizer"
+    },
+    {
+      "name": "-fno-sanitize-address-use-after-scope",
+      "description": "Disable use-after-scope detection in AddressSanitizer"
+    },
+    {
+      "name": "-fno-sanitize-address-use-odr-indicator",
+      "description": "Disable ODR indicator globals"
+    },
+    {
+      "name": "-fno-sanitize-annotate-debug-info",
+      "description": "Do not allow compiler to annotate sanitizer instrumentation with extra debug info for the specified sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fno-sanitize-cfi-canonical-jump-tables",
+      "description": "Do not make the jump table addresses canonical in the symbol table"
+    },
+    {
+      "name": "-fno-sanitize-cfi-cross-dso",
+      "description": "Disable control flow integrity (CFI) checks for cross-DSO calls"
+    },
+    {
+      "name": "-fno-sanitize-coverage",
+      "description": "Disable features of coverage instrumentation for Sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fno-sanitize-hwaddress-experimental-aliasing",
+      "description": "Disable aliasing mode in HWAddressSanitizer"
+    },
+    {
+      "name": "-fno-sanitize-ignorelist",
+      "description": "Don't use ignorelist file for sanitizers"
+    },
+    {
+      "name": "-fno-sanitize-memory-param-retval",
+      "description": "Disable detection of uninitialized parameters and return values"
+    },
+    {
+      "name": "-fno-sanitize-memory-track-origins",
+      "description": "Disable origins tracking in MemorySanitizer"
+    },
+    {
+      "name": "-fno-sanitize-memory-use-after-dtor",
+      "description": "Disable use-after-destroy detection in MemorySanitizer"
+    },
+    {
+      "name": "-fno-sanitize-merge",
+      "description": "Do not allow compiler to merge handlers for specified sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fno-sanitize-recover",
+      "description": "Disable recovery for specified sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fno-sanitize-stable-abi",
+      "description": "Conventional ABI instrumentation for sanitizer runtime"
+    },
+    {
+      "name": "-fno-sanitize-stats",
+      "description": "Disable sanitizer statistics gathering"
+    },
+    {
+      "name": "-fno-sanitize-thread-atomics",
+      "description": "Disable atomic operations instrumentation in ThreadSanitizer"
+    },
+    {
+      "name": "-fno-sanitize-thread-func-entry-exit",
+      "description": "Disable function entry/exit instrumentation in ThreadSanitizer"
+    },
+    {
+      "name": "-fno-sanitize-thread-memory-access",
+      "description": "Disable memory access instrumentation in ThreadSanitizer"
+    },
+    {
+      "name": "-fno-sanitize-trap",
+      "description": "Disable trapping for specified sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fno-short-wchar",
+      "description": "Force wchar_t to be an unsigned int"
+    },
+    {
+      "name": "-fno-show-column",
+      "description": "Do not include column number on diagnostics"
+    },
+    {
+      "name": "-fno-show-source-location",
+      "description": "Do not include source location information with diagnostics"
+    },
+    {
+      "name": "-fno-signed-char",
+      "description": "Char is unsigned"
+    },
+    {
+      "name": "-fno-signed-zeros",
+      "description": "Allow optimizations that ignore the sign of floating point zeros"
+    },
+    {
+      "name": "-fno-skip-odr-check-in-gmf",
+      "description": "Perform ODR checks for decls in the global module fragment"
+    },
+    {
+      "name": "-fno-spell-checking",
+      "description": "Disable spell-checking"
+    },
+    {
+      "name": "-fno-split-machine-functions",
+      "description": "Disable late function splitting using profile information (x86 and aarch64 ELF)"
+    },
+    {
+      "name": "-fno-split-stack",
+      "description": "Wouldn't use segmented stack"
+    },
+    {
+      "name": "-fno-stack-clash-protection",
+      "description": "Disable stack clash protection"
+    },
+    {
+      "name": "-fno-stack-protector",
+      "description": "Disable the use of stack protectors"
+    },
+    {
+      "name": "-fno-standalone-debug",
+      "description": "Limit debug information produced to reduce size of debug binary"
+    },
+    {
+      "name": "-fno-strict-aliasing",
+      "description": "Disable optimizations based on strict aliasing rules"
+    },
+    {
+      "name": "-fno-strict-float-cast-overflow",
+      "description": "Relax language rules and try to match the behavior of the target's native float-to-int conversion instructions"
+    },
+    {
+      "name": "-fno-strict-return",
+      "description": "Don't treat control flow paths that fall off the end of a non-void function as unreachable"
+    },
+    {
+      "name": "-fno-swift-version-independent-apinotes",
+      "description": "Disable version-independent external API notes support"
+    },
+    {
+      "name": "-fno-sycl",
+      "description": "Disable SYCL C++ extensions"
+    },
+    {
+      "name": "-fno-temp-file",
+      "description": "Directly create compilation output files"
+    },
+    {
+      "name": "-fno-threadsafe-statics",
+      "args": {
+        "name": "do"
+      }
+    },
+    {
+      "name": "-fno-trigraphs",
+      "description": "Do not process trigraph sequences"
+    },
+    {
+      "name": "-fno-unified-lto",
+      "description": "Use distinct LTO pipelines"
+    },
+    {
+      "name": "-fno-unique-section-names",
+      "description": "Don't use unique names for text and data sections"
+    },
+    {
+      "name": "-fno-unroll-loops",
+      "description": "Turn off loop unroller"
+    },
+    {
+      "name": "-fno-use-cxa-atexit",
+      "description": "Don't use __cxa_atexit for calling destructors"
+    },
+    {
+      "name": "-fno-use-init-array",
+      "description": "Use .ctors/.dtors instead of .init_array/.fini_array"
+    },
+    {
+      "name": "-fno-verify-intermediate-code",
+      "description": "Disable verification of LLVM IR"
+    },
+    {
+      "name": "-fno-visibility-inlines-hidden-static-local-var",
+      "description": "Disables -fvisibility-inlines-hidden-static-local-var (this is the default on non-darwin targets)"
+    },
+    {
+      "name": "-fno-xray-function-index",
+      "description": "Omit function index section at the expense of single-function patching performance"
+    },
+    {
+      "name": "-fno-zero-initialized-in-bss",
+      "description": "Don't place zero initialized data in BSS"
+    },
+    {
+      "name": "-fno-zos-extensions",
+      "description": "Do not accept non-standard constructs supported by the z/OS compiler"
+    },
+    {
+      "name": "-fobjc-arc-exceptions",
+      "description": "Use EH-safe code when synthesizing retains and releases in -fobjc-arc"
+    },
+    {
+      "name": "-fobjc-arc",
+      "description": "Synthesize retain and release calls for Objective-C pointers"
+    },
+    {
+      "name": "-fobjc-avoid-heapify-local-blocks",
+      "description": "Try to avoid heapifying local blocks"
+    },
+    {
+      "name": "-fobjc-disable-direct-methods-for-testing",
+      "description": "Ignore attribute objc_direct so that direct methods can be tested"
+    },
+    {
+      "name": "-fobjc-encode-cxx-class-template-spec",
+      "description": "Fully encode c++ class template specialization"
+    },
+    {
+      "name": "-fobjc-exceptions",
+      "description": "Enable Objective-C exceptions"
+    },
+    {
+      "name": "-fobjc-runtime",
+      "description": "Specify the target Objective-C runtime kind and version",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fobjc-weak",
+      "description": "Enable ARC-style weak references in Objective-C"
+    },
+    {
+      "name": "-foffload-implicit-host-device-templates",
+      "description": "Template functions or specializations without host, device and global attributes have implicit host device attributes (CUDA/HIP only)"
+    },
+    {
+      "name": "-foffload-lto",
+      "description": "Set LTO mode for offload compilation",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-foffload-uniform-block",
+      "args": {
+        "name": "assume"
+      }
+    },
+    {
+      "name": "-foffload-via-llvm",
+      "description": "Use LLVM/Offload as portable offloading runtime"
+    },
+    {
+      "name": "-fomit-frame-pointer",
+      "description": "Omit the frame pointer from functions that don't need it"
+    },
+    {
+      "name": "-fopenacc",
+      "description": "Enable OpenACC"
+    },
+    {
+      "name": "-fopenmp-extensions",
+      "description": "Enable all Clang extensions for OpenMP directives and clauses"
+    },
+    {
+      "name": "-fopenmp-force-usm",
+      "description": "Force behavior as if the user specified pragma omp requires unified_shared_memory"
+    },
+    {
+      "name": "-fopenmp-offload-mandatory",
+      "description": "Do not create a host fallback if offloading to the device fails"
+    },
+    {
+      "name": "-fopenmp-simd",
+      "description": "Emit OpenMP code only for SIMD-based constructs"
+    },
+    {
+      "name": "-fopenmp-target-debug",
+      "description": "Enable debugging in the OpenMP offloading device RTL"
+    },
+    {
+      "name": "-fopenmp-target-jit",
+      "description": "Emit code that can be JIT compiled for OpenMP offloading"
+    },
+    {
+      "name": "-fopenmp-targets",
+      "description": "Specify comma-separated list of triples OpenMP offloading targets to be supported",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fopenmp-version",
+      "description": "Set OpenMP version (e.g. 45 for OpenMP 4.5, 51 for OpenMP 5.1)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fopenmp",
+      "description": "Parse OpenMP pragmas and generate parallel code"
+    },
+    {
+      "name": "-foperator-arrow-depth",
+      "description": "Maximum number of 'operator->'s to call for a member access",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-foptimization-record-file",
+      "description": "Specify the output name of the file containing the optimization remarks",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-foptimization-record-passes",
+      "description": "Only include passes which match a specified regular expression in the generated optimization record (by default, include all passes)",
+      "args": {
+        "name": "regex"
+      }
+    },
+    {
+      "name": "-fpack-struct",
+      "description": "Specify the default maximum struct packing alignment",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fpascal-strings",
+      "description": "Recognize and construct Pascal-style string literals"
+    },
+    {
+      "name": "-fpass-plugin",
+      "args": {
+        "name": "dsopath"
+      }
+    },
+    {
+      "name": "-fpatchable-function-entry",
+      "description": "Generate M NOPs before function entry and N-M NOPs after function entry",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "-fpcc-struct-return",
+      "description": "Override the default ABI to return all structs on the stack"
+    },
+    {
+      "name": "-fpch-codegen",
+      "description": "Generate code for uses of this PCH that assumes an explicit object file will be built for the PCH"
+    },
+    {
+      "name": "-fpch-debuginfo",
+      "description": "Generate debug info for types in an object file built from this PCH and do not generate them elsewhere"
+    },
+    {
+      "name": "-fpch-instantiate-templates",
+      "description": "Instantiate templates already while building a PCH"
+    },
+    {
+      "name": "-fpch-validate-input-files-content",
+      "description": "Validate PCH input files based on content if mtime differs"
+    },
+    {
+      "name": "-fplugin-arg-",
+      "description": "Pass <arg> to plugin <name>",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "-fplugin",
+      "description": "Load the named plugin (dynamic shared object)",
+      "args": {
+        "name": "dsopath"
+      }
+    },
+    {
+      "name": "-fprebuilt-implicit-modules",
+      "description": "Look up implicit modules in the prebuilt module path"
+    },
+    {
+      "name": "-fprebuilt-module-path",
+      "description": "Specify the prebuilt module path",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-fproc-stat-report",
+      "description": "Save subprocess statistics to the given file",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fprofile-arcs",
+      "description": "Instrument code to produce gcov data files (*.gcda)"
+    },
+    {
+      "name": "-fprofile-continuous",
+      "description": "Enable continuous instrumentation profiling mode"
+    },
+    {
+      "name": "-fprofile-exclude-files",
+      "description": "Instrument only functions from files where names don't match all the regexes separated by a semi-colon",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fprofile-filter-files",
+      "description": "Instrument only functions from files where names match any regex separated by a semi-colon",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fprofile-function-groups",
+      "description": "Partition functions into N groups and select only functions in group i to be instrumented using -fprofile-selected-function-group",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "-fprofile-generate-cold-function-coverage",
+      "description": "Generate instrumented code to collect coverage info for cold functions into <directory>/default.profraw (overridden by LLVM_PROFILE_FILE env var)",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-fprofile-generate",
+      "description": "Generate instrumented code to collect execution counts into <directory>/default.profraw (overridden by LLVM_PROFILE_FILE env var)",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-fprofile-instr-generate",
+      "description": "Generate instrumented code to collect execution counts into <file> (overridden by LLVM_PROFILE_FILE env var)",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-fprofile-instr-use",
+      "description": "Use instrumentation data for profile-guided optimization",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fprofile-list",
+      "description": "Filename defining the list of functions/files to instrument",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fprofile-remapping-file",
+      "description": "Use the remappings described in <file> to match the profile data against names in the program",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-fprofile-sample-accurate",
+      "description": "Specifies that the sample profile is accurate"
+    },
+    {
+      "name": "-fprofile-sample-use",
+      "description": "Enable sample-based profile guided optimizations",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fprofile-selected-function-group",
+      "description": "Partition functions into N groups using -fprofile-function-groups and select only functions in group i to be instrumented",
+      "args": {
+        "name": "i"
+      }
+    },
+    {
+      "name": "-fprofile-update",
+      "description": "Set update method of profile counters",
+      "args": {
+        "name": "method"
+      }
+    },
+    {
+      "name": "-fprofile-use",
+      "description": "Use instrumentation data for profile-guided optimization",
+      "args": {
+        "name": "pathname"
+      }
+    },
+    {
+      "name": "-fprotect-parens",
+      "description": "Determines whether the optimizer honors parentheses when floating-point expressions are evaluated"
+    },
+    {
+      "name": "-fpseudo-probe-for-profiling",
+      "description": "Emit pseudo probes for sample profiling"
+    },
+    {
+      "name": "-fptrauth-auth-traps",
+      "description": "Enable traps on authentication failures"
+    },
+    {
+      "name": "-fptrauth-block-descriptor-pointers",
+      "description": "Enable signing and authentication of block descriptors"
+    },
+    {
+      "name": "-fptrauth-calls",
+      "description": "Enable signing and authentication of all indirect calls"
+    },
+    {
+      "name": "-fptrauth-elf-got",
+      "description": "Enable authentication of pointers from GOT (ELF only)"
+    },
+    {
+      "name": "-fptrauth-function-pointer-type-discrimination",
+      "description": "Enable type discrimination on C function pointers"
+    },
+    {
+      "name": "-fptrauth-indirect-gotos",
+      "description": "Enable signing and authentication of indirect goto targets"
+    },
+    {
+      "name": "-fptrauth-init-fini-address-discrimination",
+      "description": "Enable address discrimination of function pointers in init/fini arrays"
+    },
+    {
+      "name": "-fptrauth-init-fini",
+      "description": "Enable signing of function pointers in init/fini arrays"
+    },
+    {
+      "name": "-fptrauth-intrinsics",
+      "description": "Enable pointer authentication intrinsics"
+    },
+    {
+      "name": "-fptrauth-objc-class-ro",
+      "args": {
+        "name": "enable"
+      }
+    },
+    {
+      "name": "-fptrauth-objc-interface-sel",
+      "description": "Enable signing and authentication of Objective-C object's 'SEL' fields"
+    },
+    {
+      "name": "-fptrauth-objc-isa",
+      "description": "Enable signing and authentication of Objective-C object's 'isa' field"
+    },
+    {
+      "name": "-fptrauth-returns",
+      "description": "Enable signing and authentication of return addresses"
+    },
+    {
+      "name": "-fptrauth-type-info-vtable-pointer-discrimination",
+      "description": "Enable type and address discrimination of vtable pointer of std::type_info"
+    },
+    {
+      "name": "-fptrauth-vtable-pointer-address-discrimination",
+      "description": "Enable address discrimination of vtable pointers"
+    },
+    {
+      "name": "-fptrauth-vtable-pointer-type-discrimination",
+      "description": "Enable type discrimination of vtable pointers"
+    },
+    {
+      "name": "-frandomize-layout-seed-file",
+      "description": "File holding the seed used by the randomize structure layout feature",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-frandomize-layout-seed",
+      "description": "The seed used by the randomize structure layout feature",
+      "args": {
+        "name": "seed"
+      }
+    },
+    {
+      "name": "-fraw-string-literals",
+      "description": "Enable raw string literals"
+    },
+    {
+      "name": "-freciprocal-math",
+      "description": "Allow division operations to be reassociated"
+    },
+    {
+      "name": "-freg-struct-return",
+      "description": "Override the default ABI to return small structs in registers"
+    },
+    {
+      "name": "-fregister-global-dtors-with-atexit",
+      "description": "Use atexit or __cxa_atexit to register global destructors"
+    },
+    {
+      "name": "-fropi",
+      "description": "Generate read-only position independent code (ARM only)"
+    },
+    {
+      "name": "-frtlib-add-rpath",
+      "description": "Add -rpath with architecture-specific resource directory to the linker flags"
+    },
+    {
+      "name": "-frtlib-defaultlib",
+      "description": "On Windows, emit /defaultlib: directives to link compiler-rt libraries"
+    },
+    {
+      "name": "-frwpi",
+      "description": "Generate read-write position independent code (ARM only)"
+    },
+    {
+      "name": "-fsafe-buffer-usage-suggestions",
+      "description": "Display suggestions to update code associated with -Wunsafe-buffer-usage warnings"
+    },
+    {
+      "name": "-fsample-profile-use-profi",
+      "description": "Use profi to infer block and edge counts"
+    },
+    {
+      "name": "-fsanitize-address-destructor",
+      "description": "Set the kind of module destructors emitted by AddressSanitizer instrumentation",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-address-field-padding",
+      "description": "Level of field padding for AddressSanitizer",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-address-globals-dead-stripping",
+      "description": "Enable linker dead stripping of globals in AddressSanitizer"
+    },
+    {
+      "name": "-fsanitize-address-outline-instrumentation",
+      "description": "Always generate function calls for address sanitizer instrumentation"
+    },
+    {
+      "name": "-fsanitize-address-poison-custom-array-cookie",
+      "description": "Enable poisoning array cookies when using custom operator new[] in AddressSanitizer"
+    },
+    {
+      "name": "-fsanitize-address-use-after-return",
+      "description": "Select the mode of detecting stack use-after-return in AddressSanitizer",
+      "args": {
+        "name": "mode"
+      }
+    },
+    {
+      "name": "-fsanitize-address-use-after-scope",
+      "description": "Enable use-after-scope detection in AddressSanitizer"
+    },
+    {
+      "name": "-fsanitize-address-use-odr-indicator",
+      "description": "Enable ODR indicator globals to avoid false ODR violation reports in partially sanitized programs at the cost of an increase in binary size"
+    },
+    {
+      "name": "-fsanitize-annotate-debug-info",
+      "description": "Annotate sanitizer instrumentation with extra debug info for the specified sanitizers, if supported",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-cfi-canonical-jump-tables",
+      "description": "Make the jump table addresses canonical in the symbol table"
+    },
+    {
+      "name": "-fsanitize-cfi-cross-dso",
+      "description": "Enable control flow integrity (CFI) checks for cross-DSO calls"
+    },
+    {
+      "name": "-fsanitize-cfi-icall-experimental-normalize-integers",
+      "description": "Normalize integers in CFI indirect call type signature checks"
+    },
+    {
+      "name": "-fsanitize-cfi-icall-generalize-pointers",
+      "description": "Generalize pointers in CFI indirect call type signature checks"
+    },
+    {
+      "name": "-fsanitize-coverage-allowlist",
+      "description": "Restrict sanitizer coverage instrumentation exclusively to modules and functions that match the provided special case list, except the blocked ones",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-coverage-ignorelist",
+      "description": "Disable sanitizer coverage instrumentation for modules and functions that match the provided special case list, even the allowed ones",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-coverage-stack-depth-callback-min",
+      "description": "Use callback for max stack depth tracing with minimum stack depth M",
+      "args": {
+        "name": "m"
+      }
+    },
+    {
+      "name": "-fsanitize-coverage",
+      "description": "Specify the type of coverage instrumentation for Sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-hwaddress-abi",
+      "description": "Select the HWAddressSanitizer ABI to target (interceptor or platform, default interceptor)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-hwaddress-experimental-aliasing",
+      "description": "Enable aliasing mode in HWAddressSanitizer"
+    },
+    {
+      "name": "-fsanitize-ignorelist",
+      "description": "Path to ignorelist file for sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-kcfi-arity",
+      "description": "Embed function arity information into the KCFI patchable function prefix"
+    },
+    {
+      "name": "-fsanitize-memory-param-retval",
+      "description": "Enable detection of uninitialized parameters and return values"
+    },
+    {
+      "name": "-fsanitize-memory-track-origins",
+      "description": "Enable origins tracking in MemorySanitizer",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-memory-use-after-dtor",
+      "description": "Enable use-after-destroy detection in MemorySanitizer"
+    },
+    {
+      "name": "-fsanitize-memtag-mode",
+      "description": "Set default MTE mode to 'sync' or 'async'",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-merge",
+      "description": "Allow compiler to merge handlers for specified sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-recover",
+      "description": "Enable recovery for specified sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-skip-hot-cutoff",
+      "description": "Exclude sanitization for the top hottest code responsible for the given fraction of PGO counters (0.0 [default] = skip none",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-stable-abi",
+      "description": "Stable ABI instrumentation for sanitizer runtime"
+    },
+    {
+      "name": "-fsanitize-stats",
+      "description": "Enable sanitizer statistics gathering"
+    },
+    {
+      "name": "-fsanitize-system-ignorelist",
+      "description": "Path to system ignorelist file for sanitizers",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-thread-atomics",
+      "description": "Enable atomic operations instrumentation in ThreadSanitizer"
+    },
+    {
+      "name": "-fsanitize-thread-func-entry-exit",
+      "description": "Enable function entry/exit instrumentation in ThreadSanitizer"
+    },
+    {
+      "name": "-fsanitize-thread-memory-access",
+      "description": "Enable memory access instrumentation in ThreadSanitizer"
+    },
+    {
+      "name": "-fsanitize-trap",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-undefined-ignore-overflow-pattern",
+      "description": "Specify the overflow patterns to exclude from arithmetic sanitizer instrumentation",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsanitize-undefined-strip-path-components",
+      "description": "Strip (or keep only, if negative) a given number of path components when emitting check metadata",
+      "args": {
+        "name": "number"
+      }
+    },
+    {
+      "name": "-fsanitize",
+      "description": "Turn on runtime checks for various forms of undefined or suspicious behavior",
+      "args": {
+        "name": "check"
+      }
+    },
+    {
+      "name": "-fsave-optimization-record",
+      "description": "Generate an optimization record file in a specific format",
+      "args": {
+        "name": "format"
+      }
+    },
+    {
+      "name": "-fseh-exceptions",
+      "description": "Use SEH style exceptions"
+    },
+    {
+      "name": "-fseparate-named-sections",
+      "description": "Use separate unique sections for named sections (ELF Only)"
+    },
+    {
+      "name": "-fshort-enums",
+      "description": "Allocate to an enum type only as many bytes as it needs for the declared range of possible values"
+    },
+    {
+      "name": "-fshort-wchar",
+      "description": "Force wchar_t to be a short unsigned int"
+    },
+    {
+      "name": "-fshow-overloads",
+      "description": "Which overload candidates to show when overload resolution fails",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": [
+        "-fshow-skipped-includes",
+        "-H"
+      ],
+      "args": {
+        "name": "show"
+      }
+    },
+    {
+      "name": "-fsigned-char",
+      "description": "Char is signed"
+    },
+    {
+      "name": "-fsized-deallocation",
+      "description": "Enable C++14 sized global deallocation functions"
+    },
+    {
+      "name": "-fsjlj-exceptions",
+      "description": "Use SjLj style exceptions"
+    },
+    {
+      "name": "-fskip-odr-check-in-gmf",
+      "args": {
+        "name": "skip"
+      }
+    },
+    {
+      "name": "-fslp-vectorize",
+      "description": "Enable the superword-level parallelism vectorization passes"
+    },
+    {
+      "name": "-fspell-checking-limit",
+      "description": "Set the maximum number of times to perform spell checking on unrecognized identifiers (0 = no limit)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fsplit-dwarf-inlining",
+      "description": "Provide minimal debug info in the object/executable to facilitate online symbolication/stack traces in the absence of .dwo/.dwp files when using Split DWARF"
+    },
+    {
+      "name": "-fsplit-lto-unit",
+      "description": "Enables splitting of the LTO unit"
+    },
+    {
+      "name": "-fsplit-machine-functions",
+      "description": "Enable late function splitting using profile information (x86 and aarch64 ELF)"
+    },
+    {
+      "name": "-fsplit-stack",
+      "description": "Use segmented stack"
+    },
+    {
+      "name": "-fstack-clash-protection",
+      "description": "Enable stack clash protection"
+    },
+    {
+      "name": "-fstack-protector-all",
+      "description": "Enable stack protectors for all functions"
+    },
+    {
+      "name": "-fstack-protector-strong",
+      "description": "Enable stack protectors for some functions vulnerable to stack smashing"
+    },
+    {
+      "name": "-fstack-protector",
+      "description": "Enable stack protectors for some functions vulnerable to stack smashing"
+    },
+    {
+      "name": "-fstack-size-section",
+      "description": "Emit section containing metadata on function stack sizes"
+    },
+    {
+      "name": "-fstack-usage",
+      "description": "Emit .su file containing information on function stack sizes"
+    },
+    {
+      "name": "-fstandalone-debug",
+      "description": "Emit full debug info for all types used by the program"
+    },
+    {
+      "name": "-fstrict-aliasing",
+      "description": "Enable optimizations based on strict aliasing rules"
+    },
+    {
+      "name": "-fstrict-enums",
+      "description": "Enable optimizations based on the strict definition of an enum's value range"
+    },
+    {
+      "name": "-fstrict-flex-arrays",
+      "description": "Enable optimizations based on the strict definition of flexible arrays",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "-fstrict-float-cast-overflow",
+      "description": "Assume that overflowing float-to-int casts are undefined"
+    },
+    {
+      "name": "-fstrict-vtable-pointers",
+      "description": "Enable optimizations based on the strict rules for overwriting polymorphic C++ objects"
+    },
+    {
+      "name": "-fswift-async-fp",
+      "description": "Control emission of Swift async extended frame info",
+      "args": {
+        "name": "option"
+      }
+    },
+    {
+      "name": "-fswift-version-independent-apinotes",
+      "description": "Enable version-independent external API notes support"
+    },
+    {
+      "name": "-fsycl-device-only",
+      "description": "Compile SYCL code for device only"
+    },
+    {
+      "name": "-fsycl-host-only",
+      "description": "Compile SYCL code for host only"
+    },
+    {
+      "name": "-fsycl",
+      "description": "Enable SYCL C++ extensions"
+    },
+    {
+      "name": "-fsyntax-only",
+      "description": "Run the preprocessor, parser and semantic analysis stages"
+    },
+    {
+      "name": "-fsystem-module",
+      "description": "Build this module as a system module"
+    },
+    {
+      "name": "-ftemplate-backtrace-limit",
+      "description": "Set the maximum number of entries to print in a template instantiation backtrace (0 = no limit)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ftemplate-depth",
+      "description": "Set the maximum depth of recursive template instantiation",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ftemporal-profile",
+      "description": "Generate instrumented code to collect temporal information"
+    },
+    {
+      "name": "-ftest-coverage",
+      "description": "Produce gcov notes files (*.gcno)"
+    },
+    {
+      "name": "-fthin-link-bitcode",
+      "description": "Write minimized bitcode to <file> for the ThinLTO thin link only",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fthinlto-distributor",
+      "description": "Path to the ThinLTO distributor process",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-fthinlto-index",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ftime-report",
+      "description": "(For new pass manager) 'per-pass': one report for each pass",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ftime-trace-granularity",
+      "description": "Minimum time granularity (in microseconds) traced by time profiler",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ftime-trace-verbose",
+      "description": "Make time trace capture verbose event details (e.g. source filenames)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ftime-trace",
+      "description": "Similar to -ftime-trace",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ftrap-function",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ftrapv-handler",
+      "description": "Specify the function to be called on overflow",
+      "args": {
+        "name": "function"
+      }
+    },
+    {
+      "name": "-ftrapv",
+      "description": "Trap on integer overflow"
+    },
+    {
+      "name": "-ftrigraphs",
+      "description": "Process trigraph sequences"
+    },
+    {
+      "name": "-ftrivial-auto-var-init-max-size",
+      "description": "Stop initializing trivial automatic stack variables if var size exceeds the specified number of instances (in bytes)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ftrivial-auto-var-init-stop-after",
+      "description": "Stop initializing trivial automatic stack variables after the specified number of instances",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ftrivial-auto-var-init",
+      "description": "Initialize trivial automatic stack variables",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-funified-lto",
+      "description": "Use the unified LTO pipeline"
+    },
+    {
+      "name": "-funique-basic-block-section-names",
+      "description": "Use unique names for basic block sections (ELF Only)"
+    },
+    {
+      "name": "-funique-internal-linkage-names",
+      "description": "Uniqueify Internal Linkage Symbol Names by appending the MD5 hash of the module path"
+    },
+    {
+      "name": "-funique-source-file-identifier",
+      "description": "Specify the source file identifier for -funique-source-file-names",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-funique-source-file-names",
+      "description": "Allow the compiler to assume that each translation unit has a unique source file identifier (see -funique-source-file-identifier) at link time"
+    },
+    {
+      "name": "-funroll-loops",
+      "description": "Turn on loop unroller"
+    },
+    {
+      "name": "-funsafe-math-optimizations",
+      "description": "Allow unsafe floating-point math optimizations which may decrease precision"
+    },
+    {
+      "name": "-fuse-cuid",
+      "description": "Method to generate ID's for compilation units for single source offloading languages CUDA and HIP: 'hash' (ID's generated by hashing file path and command line options) | 'random' (ID's generated as random numbers) | 'none' (disabled)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fuse-line-directives",
+      "description": "Use #line in preprocessed output"
+    },
+    {
+      "name": "-fvalidate-ast-input-files-content",
+      "description": "Compute and store the hash of input files used to build an AST"
+    },
+    {
+      "name": "-fveclib",
+      "description": "Use the given vector functions library",
+      "args": {
+        "name": "value",
+        "suggestions": [
+          "ArmPL",
+          "SLEEF",
+          "libmvec"
+        ]
+      }
+    },
+    {
+      "name": "-fvectorize",
+      "description": "Enable the loop vectorization passes"
+    },
+    {
+      "name": "-fverbose-asm",
+      "description": "Generate verbose assembly output"
+    },
+    {
+      "name": "-fverify-intermediate-code",
+      "description": "Enable verification of LLVM IR"
+    },
+    {
+      "name": "-fvirtual-function-elimination",
+      "description": "Enables dead virtual function elimination optimization"
+    },
+    {
+      "name": "-fvisibility-dllexport",
+      "description": "The visibility for dllexport definitions",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fvisibility-externs-dllimport",
+      "description": "The visibility for dllimport external declarations",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fvisibility-externs-nodllstorageclass",
+      "description": "The visibility for external declarations without an explicit DLL storage class",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fvisibility-from-dllstorageclass",
+      "description": "Override the visibility of globals based on their final DLL storage class"
+    },
+    {
+      "name": "-fvisibility-global-new-delete-hidden",
+      "description": "Give global C++ operator new and delete declarations hidden visibility"
+    },
+    {
+      "name": "-fvisibility-global-new-delete",
+      "description": "The visibility for global C++ operator new and delete declarations",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fvisibility-inlines-hidden-static-local-var",
+      "description": "When -fvisibility-inlines-hidden is enabled, static variables in inline C++ member functions will also be given hidden visibility by default"
+    },
+    {
+      "name": "-fvisibility-inlines-hidden",
+      "description": "Give inline C++ member functions hidden visibility by default"
+    },
+    {
+      "name": "-fvisibility-ms-compat",
+      "description": "Give global types 'default' visibility and global functions and variables 'hidden' visibility by default"
+    },
+    {
+      "name": "-fvisibility-nodllstorageclass",
+      "description": "The visibility for definitions without an explicit DLL storage class",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fvisibility",
+      "description": "Set the default symbol visibility for all global definitions",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fwasm-exceptions",
+      "description": "Use WebAssembly style exceptions"
+    },
+    {
+      "name": [
+        "-fwhole-program-vtables",
+        "-program",
+        "-flto"
+      ],
+      "args": {
+        "name": "enables"
+      }
+    },
+    {
+      "name": "-fwinx64-eh-unwindv2",
+      "description": "Generate unwind v2 (epilog) information for x64 Windows",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fwrapv-pointer",
+      "description": "Treat pointer overflow as two's complement"
+    },
+    {
+      "name": "-fwrapv",
+      "description": "Treat signed integer overflow as two's complement"
+    },
+    {
+      "name": "-fwritable-strings",
+      "description": "Store string literals as writable data"
+    },
+    {
+      "name": "-fxl-pragma-pack",
+      "description": "Enable IBM XL #pragma pack handling"
+    },
+    {
+      "name": "-fxray-always-emit-customevents",
+      "description": "Always emit __xray_customevent(...) calls even if the containing function is not always instrumented"
+    },
+    {
+      "name": "-fxray-always-emit-typedevents",
+      "description": "Always emit __xray_typedevent(...) calls even if the containing function is not always instrumented"
+    },
+    {
+      "name": "-fxray-always-instrument",
+      "description": "DEPRECATED: Filename defining the whitelist for imbuing the 'always instrument' XRay attribute",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fxray-attr-list",
+      "description": "Filename defining the list of functions/types for imbuing XRay attributes",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fxray-function-groups",
+      "description": "Only instrument 1 of N groups",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fxray-ignore-loops",
+      "description": "Don't instrument functions with loops unless they also meet the minimum function size"
+    },
+    {
+      "name": "-fxray-instruction-threshold",
+      "description": "Sets the minimum function size to instrument with XRay",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fxray-instrumentation-bundle",
+      "description": "Select which XRay instrumentation points to emit",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fxray-instrument",
+      "description": "Generate XRay instrumentation sleds on function entry and exit"
+    },
+    {
+      "name": "-fxray-link-deps",
+      "description": "Link XRay runtime library when -fxray-instrument is specified"
+    },
+    {
+      "name": "-fxray-modes",
+      "description": "List of modes to link in by default into XRay instrumented binaries",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fxray-never-instrument",
+      "description": "DEPRECATED: Filename defining the whitelist for imbuing the 'never instrument' XRay attribute",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fxray-selected-function-group",
+      "description": "When using -fxray-function-groups, select which group of functions to instrument",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fxray-shared",
+      "description": "Enable shared library instrumentation with XRay"
+    },
+    {
+      "name": "-fzero-call-used-regs",
+      "description": "Clear call-used registers upon function return (AArch64/x86 only)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fzos-extensions",
+      "description": "Accept some non-standard constructs supported by the z/OS compiler"
+    },
+    {
+      "name": "-fzvector",
+      "description": "Enable System z vector language extension"
+    },
+    {
+      "name": "-F",
+      "description": "Add directory to framework include search path",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--gcc-install-dir",
+      "description": "Use GCC installation in the specified directory",
+      "args": {
+        "name": "value",
+        "suggestions": [
+          "32",
+          "64"
+        ]
+      }
+    },
+    {
+      "name": [
+        "--gcc-toolchain",
+        "-cross"
+      ],
+      "args": {
+        "name": "value",
+        "suggestions": [
+          "32",
+          "64"
+        ]
+      }
+    },
+    {
+      "name": "--gcc-triple",
+      "description": "Search for the GCC installation with the specified triple",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-gcodeview-command-line",
+      "args": {
+        "name": "emit"
+      }
+    },
+    {
+      "name": "-gcodeview-ghash",
+      "description": "Emit type record hashes in a .debug$H section"
+    },
+    {
+      "name": "-gcodeview",
+      "description": "Generate CodeView debug information"
+    },
+    {
+      "name": "-gdwarf-2",
+      "description": "Generate source-level debug information with dwarf version 2"
+    },
+    {
+      "name": "-gdwarf-3",
+      "description": "Generate source-level debug information with dwarf version 3"
+    },
+    {
+      "name": "-gdwarf-4",
+      "description": "Generate source-level debug information with dwarf version 4"
+    },
+    {
+      "name": "-gdwarf-5",
+      "description": "Generate source-level debug information with dwarf version 5"
+    },
+    {
+      "name": "-gdwarf32",
+      "description": "Enables DWARF32 format for ELF binaries, if debug information emission is enabled"
+    },
+    {
+      "name": "-gdwarf64",
+      "description": "Enables DWARF64 format for ELF binaries, if debug information emission is enabled"
+    },
+    {
+      "name": "-gdwarf",
+      "description": "Generate source-level debug information with the default dwarf version"
+    },
+    {
+      "name": "-gembed-source",
+      "description": "Embed source text in DWARF debug sections"
+    },
+    {
+      "name": "-gen-reproducer",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-gkey-instructions",
+      "description": "Enable Key Instructions, which reduces the jumpiness of debug stepping in optimized C/C++ code in some debuggers"
+    },
+    {
+      "name": "-gline-directives-only",
+      "description": "Emit debug line info directives only"
+    },
+    {
+      "name": "-gline-tables-only",
+      "description": "Emit debug line number tables only"
+    },
+    {
+      "name": "-gmodules",
+      "description": "Generate debug info with external references to clang modules or precompiled headers"
+    },
+    {
+      "name": "-gno-codeview-command-line",
+      "description": "Don't emit compiler path and command line into CodeView debug information"
+    },
+    {
+      "name": "-gno-embed-source",
+      "description": "Restore the default behavior of not embedding source text in DWARF debug sections"
+    },
+    {
+      "name": "-gno-inline-line-tables",
+      "args": {
+        "name": "don"
+      }
+    },
+    {
+      "name": "--gpu-bundle-output",
+      "description": "Bundle output files of HIP device compilation"
+    },
+    {
+      "name": "--gpu-instrument-lib",
+      "description": "Instrument device library for HIP, which is a LLVM bitcode containing __cyg_profile_func_enter and __cyg_profile_func_exit",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--gpu-max-threads-per-block",
+      "description": "Default max threads per block for kernel launch bounds for HIP",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-gpulibc",
+      "description": "Link the LLVM C Library for GPUs"
+    },
+    {
+      "name": "-gsplit-dwarf",
+      "description": "Set DWARF fission mode",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-gstrict-dwarf",
+      "description": "Restrict DWARF features to those defined in the specified version, avoiding features from later versions"
+    },
+    {
+      "name": "-gz",
+      "description": "DWARF debug sections compression type",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-G",
+      "description": "Put objects of at most <size> bytes into small data section (MIPS / Hexagon)",
+      "args": {
+        "name": "size"
+      }
+    },
+    {
+      "name": "-g",
+      "description": "Generate source-level debug information"
+    },
+    {
+      "name": "--help-hidden",
+      "description": "Display help for hidden options"
+    },
+    {
+      "name": "-help",
+      "description": "Display available options"
+    },
+    {
+      "name": "--hip-device-lib",
+      "description": "HIP device library",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--hip-link",
+      "description": "Link clang-offload-bundler bundles for HIP"
+    },
+    {
+      "name": "--hip-path",
+      "description": "HIP runtime installation path, used for finding HIP version and adding HIP include path",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--hip-version",
+      "description": "HIP version in the format of major.minor.patch",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--hipspv-pass-plugin",
+      "description": "Path to a pass plugin for HIP to SPIR-V passes",
+      "args": {
+        "name": "dsopath"
+      }
+    },
+    {
+      "name": "--hipstdpar-interpose-alloc",
+      "description": "Replace all memory allocation / deallocation calls with hipManagedMalloc / hipFree equivalents"
+    },
+    {
+      "name": "--hipstdpar-path",
+      "description": "HIP Standard Parallel Algorithm Acceleration library path, used for finding and implicitly including the library header",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--hipstdpar-prim-path",
+      "description": "RocPrim path, required by the HIP Standard Parallel Algorithm Acceleration library, used to implicitly include the rocPrim library",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--hipstdpar-thrust-path",
+      "description": "RocThrust path, required by the HIP Standard Parallel Algorithm Acceleration library, used to implicitly include the rocThrust library",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--hipstdpar",
+      "description": "Enable HIP acceleration for standard parallel algorithms"
+    },
+    {
+      "name": "-I-",
+      "description": "Restrict all prior -I flags to double-quoted inclusion and remove current directory from include path"
+    },
+    {
+      "name": "-iapinotes-modules",
+      "description": "Add directory to the API notes search path referenced by module name",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-ibuiltininc",
+      "description": "Enable builtin #include directories even when -nostdinc is used before or after -ibuiltininc"
+    },
+    {
+      "name": "-idirafter",
+      "description": "Add directory to AFTER include search path",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-iframeworkwithsysroot",
+      "description": "Add directory to SYSTEM framework search path, absolute paths are relative to -isysroot",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-iframework",
+      "description": "Add directory to SYSTEM framework search path",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-ignore-pch",
+      "description": "Disable precompiled headers, overrides -emit-pch and -include-pch"
+    },
+    {
+      "name": "-imacros",
+      "description": "Include macros from file before parsing",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-include-pch",
+      "description": "Include precompiled header file",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-include",
+      "description": "Include file before parsing",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-iprefix",
+      "description": "Set the -iwithprefix/-iwithprefixbefore prefix",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-iquote",
+      "description": "Add directory to QUOTE include search path",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-isysroot",
+      "description": "Set the system root directory (usually /)",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-isystem-after",
+      "description": "Add directory to end of the SYSTEM include search path",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-isystem",
+      "description": "Add directory to SYSTEM include search path",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-ivfsoverlay",
+      "description": "Overlay the virtual filesystem described by file over the real file system",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-iwithprefixbefore",
+      "description": "Set directory to include search path with prefix",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-iwithprefix",
+      "description": "Set directory to SYSTEM include search path with prefix",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-iwithsysroot",
+      "description": "Add directory to SYSTEM include search path, absolute paths are relative to -isysroot",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-I",
+      "description": "Add directory to the end of the list of include search paths",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--libomptarget-amdgcn-bc-path",
+      "description": "Path to libomptarget-amdgcn bitcode library",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--libomptarget-amdgpu-bc-path",
+      "description": "Path to libomptarget-amdgcn bitcode library",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--libomptarget-nvptx-bc-path",
+      "description": "Path to libomptarget-nvptx bitcode library",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--libomptarget-spirv-bc-path",
+      "description": "Path to libomptarget-spirv bitcode library",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-L",
+      "description": "Add directory to library search path",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-mabi",
+      "description": "Enable quadword atomics ABI on AIX (AIX PPC64 only)",
+      "args": {
+        "name": "quadword-atomics"
+      }
+    },
+    {
+      "name": "-mabicalls",
+      "description": "Enable SVR4-style position-independent code (Mips only)"
+    },
+    {
+      "name": "-maix-shared-lib-tls-model-opt",
+      "description": "For shared library loaded with the main program, change local-dynamic access(es) to initial-exec access(es) at the function level (AIX 64-bit only)"
+    },
+    {
+      "name": "-maix-small-local-dynamic-tls",
+      "description": "Produce a faster access sequence for local-dynamic TLS variables where the offset from the TLS base is encoded as an immediate operand (AIX 64-bit only)"
+    },
+    {
+      "name": "-maix-small-local-exec-tls",
+      "description": "Produce a faster access sequence for local-exec TLS variables where the offset from the TLS base is encoded as an immediate operand (AIX 64-bit only)"
+    },
+    {
+      "name": "-maix-struct-return",
+      "description": "Return all structs in memory (PPC32 only)"
+    },
+    {
+      "name": "-malign-branch-boundary",
+      "description": "Specify the boundary's size to align branches",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-malign-branch",
+      "description": "Specify types of branches to align",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-malign-double",
+      "description": "Align doubles to two words in structs (x86 only)"
+    },
+    {
+      "name": "-maltivec",
+      "description": "Enable AltiVec vector initializer syntax"
+    },
+    {
+      "name": "-mamdgpu-ieee",
+      "description": "Sets the IEEE bit in the expected default floating point mode register"
+    },
+    {
+      "name": "-mamdgpu-precise-memory-op",
+      "description": "Enable precise memory mode (AMDGPU only)"
+    },
+    {
+      "name": "-mannotate-tablejump",
+      "description": "Enable annotate table jump instruction to correlate it with the jump table"
+    },
+    {
+      "name": "-mapx-features",
+      "description": "Enable features of APX",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mapx-inline-asm-use-gpr32",
+      "description": "Enable use of GPR32 in inline assembly for APX"
+    },
+    {
+      "name": "-march",
+      "description": "For a list of available architectures for the target use '-mcpu=help'",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-marm64x",
+      "description": "Link as a hybrid ARM64X image",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mbackchain",
+      "description": "Link stack frames through backchain on System Z"
+    },
+    {
+      "name": "-mbranch-protection",
+      "description": "Enforce targets of indirect branches and function returns",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mbranches-within-32B-boundaries",
+      "description": "Align selected branches (fused, jcc, jmp) within 32-byte boundary"
+    },
+    {
+      "name": "-mcabac",
+      "description": "Enable CABAC instructions"
+    },
+    {
+      "name": "-mcf-branch-label-scheme",
+      "description": "Select label scheme for branch control-flow architecture protection",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mcmse",
+      "description": "Allow use of CMSE (Armv8-M Security Extensions)"
+    },
+    {
+      "name": "-mcode-object-version",
+      "description": "Specify code object ABI version",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mconstructor-aliases",
+      "description": "Enable emitting complete constructors and destructors as aliases when possible"
+    },
+    {
+      "name": "-mcpu",
+      "description": "For a list of available CPUs for the target use '-mcpu=help'",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mcrbits",
+      "description": "Control the CR-bit tracking feature on PowerPC. ``-mcrbits`` (the enablement of CR-bit tracking support) is the default for POWER8 and above, as well as for all other CPUs when optimization is applied (-O2 and above)"
+    },
+    {
+      "name": "-mcrc",
+      "description": "Allow use of CRC instructions (ARM/Mips only)"
+    },
+    {
+      "name": "-mcumode",
+      "description": "Specify CU wavefront execution mode (AMDGPU only)"
+    },
+    {
+      "name": "-mdaz-ftz",
+      "description": "Globally set the denormals-are-zero (DAZ) and flush-to-zero (FTZ) bits in the floating-point control register on program startup"
+    },
+    {
+      "name": "-mdefault-visibility-export-mapping",
+      "description": "Mapping between default visibility and export",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mdiv32",
+      "description": "Use div.w[u] and mod.w[u] instructions with input not sign-extended"
+    },
+    {
+      "name": "-mdouble",
+      "description": "Force double to be <n> bits",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "-MD",
+      "description": "Write a depfile containing user and system headers"
+    },
+    {
+      "name": "-meabi",
+      "description": "Set EABI type",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-membedded-data",
+      "description": "Place constants in the .rodata section instead of the .sdata section even if they meet the -G <size> threshold (MIPS)"
+    },
+    {
+      "name": "-menable-experimental-extensions",
+      "description": "Enable use of experimental RISC-V extensions"
+    },
+    {
+      "name": "-mexec-model",
+      "description": "Execution model (WebAssembly only)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mexecute-only",
+      "description": "Disallow generation of data access to code sections (AArch64/ARM only)"
+    },
+    {
+      "name": "-mextern-sdata",
+      "description": "Assume that externally defined data is in the small data if it meets the -G <size> threshold (MIPS)"
+    },
+    {
+      "name": "-mfentry",
+      "description": "Insert calls to fentry at function entry (x86/SystemZ only)"
+    },
+    {
+      "name": "-mfix-cmse-cve-2021-35465",
+      "description": "Work around VLLDM erratum CVE-2021-35465 (ARM only)"
+    },
+    {
+      "name": [
+        "-mfix-cortex-a53-835769",
+        "-A53"
+      ],
+      "args": {
+        "name": "work"
+      }
+    },
+    {
+      "name": [
+        "-mfix-cortex-a53-843419",
+        "-A53"
+      ],
+      "args": {
+        "name": "work"
+      }
+    },
+    {
+      "name": "-mfix-cortex-a57-aes-1742098",
+      "description": "Work around Cortex-A57 Erratum 1742098 (ARM only)"
+    },
+    {
+      "name": "-mfix-cortex-a72-aes-1655431",
+      "description": "Work around Cortex-A72 Erratum 1655431 (ARM only)"
+    },
+    {
+      "name": "-mfix-gr712rc",
+      "description": "Enable workarounds for GR712RC errata"
+    },
+    {
+      "name": "-mfix-ut700",
+      "description": "Enable workarounds for UT700 errata"
+    },
+    {
+      "name": "-mfp32",
+      "description": "Use 32-bit floating point registers (MIPS only)"
+    },
+    {
+      "name": "-mfp64",
+      "description": "Use 64-bit floating point registers (MIPS only)"
+    },
+    {
+      "name": "-mframe-chain",
+      "description": "Select the frame chain model used to emit frame records (Arm only)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mfrecipe",
+      "description": "Enable frecipe.{s/d} and frsqrte.{s/d}"
+    },
+    {
+      "name": "-mfunction-return",
+      "description": "Replace returns with jumps to ``__x86_return_thunk`` (x86 only, error otherwise)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-MF",
+      "description": "Write depfile output from -MMD, -MD, -MM, or -M to <file>",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-mgeneral-regs-only",
+      "description": "Generate code which only uses the general purpose registers (AArch64/x86 only)"
+    },
+    {
+      "name": "-mglobal-merge",
+      "description": "Enable merging of globals"
+    },
+    {
+      "name": "-mgpopt",
+      "description": "Use GP relative accesses for symbols known to be in a small data section (MIPS)"
+    },
+    {
+      "name": "-mguard",
+      "description": "Enable or disable Control Flow Guard checks and guard tables emission",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-MG",
+      "description": "Add missing headers to depfile"
+    },
+    {
+      "name": "-mharden-sls",
+      "description": "Select straight-line speculation hardening scope (ARM/AArch64/X86 only). <arg> must be: all, none, retbr(ARM/AArch64), blr(ARM/AArch64), comdat(ARM/AArch64), nocomdat(ARM/AArch64), return(X86), indirect-jmp(X86)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mhvx-ieee-fp",
+      "description": "Enable Hexagon HVX IEEE floating-point"
+    },
+    {
+      "name": "-mhvx-length",
+      "description": "Set Hexagon Vector Length",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mhvx-qfloat",
+      "description": "Enable Hexagon HVX QFloat instructions"
+    },
+    {
+      "name": "-mhvx",
+      "description": "Enable Hexagon Vector eXtensions",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-miamcu",
+      "description": "Use Intel MCU ABI"
+    },
+    {
+      "name": "-mignore-xcoff-visibility",
+      "description": "Not emit the visibility attribute for asm in AIX OS or give all symbols 'unspecified' visibility in XCOFF object file"
+    },
+    {
+      "name": "-mincremental-linker-compatible",
+      "description": "(integrated-as) Emit an object file which can be used with an incremental linker"
+    },
+    {
+      "name": "-mindirect-branch-cs-prefix",
+      "description": "Add cs prefix to call and jmp to indirect thunk"
+    },
+    {
+      "name": "-mindirect-jump",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mios-version-min",
+      "description": "Set iOS deployment target",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-MJ",
+      "description": "Write a compilation database entry per input",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mlam-bh",
+      "description": "Enable amswap[_db].{b/h} and amadd[_db].{b/h}"
+    },
+    {
+      "name": "-mlamcas",
+      "description": "Enable amcas[_db].{b/h/w/d}"
+    },
+    {
+      "name": "-mlasx",
+      "description": "Enable Loongson Advanced SIMD Extension (LASX)"
+    },
+    {
+      "name": "-mld-seq-sa",
+      "description": "Do not generate same-address load-load barrier instructions (dbar 0x700)"
+    },
+    {
+      "name": "-mlink-builtin-bitcode-postopt",
+      "description": "Link builtin bitcodes after the optimization pipeline"
+    },
+    {
+      "name": "-mllvm",
+      "description": "Alias for -mllvm",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-mlocal-sdata",
+      "description": "Extend the -G behaviour to object local data (MIPS)"
+    },
+    {
+      "name": "-mlong-calls",
+      "description": "Generate branches with extended addressability, usually via indirect jumps"
+    },
+    {
+      "name": "-mlong-double-128",
+      "description": "Force long double to be 128 bits"
+    },
+    {
+      "name": "-mlong-double-64",
+      "description": "Force long double to be 64 bits"
+    },
+    {
+      "name": "-mlong-double-80",
+      "description": "Force long double to be 80 bits, padded to 128 bits for storage"
+    },
+    {
+      "name": "-mlr-for-calls-only",
+      "description": "Do not allocate the LR register for general purpose usage, only for calls. (AArch64 only)"
+    },
+    {
+      "name": "-mlsx",
+      "description": "Enable Loongson SIMD Extension (LSX)"
+    },
+    {
+      "name": "-mlvi-cfi",
+      "description": "Enable only control-flow mitigations for Load Value Injection (LVI)"
+    },
+    {
+      "name": "-mlvi-hardening",
+      "description": "Enable all mitigations for Load Value Injection (LVI)"
+    },
+    {
+      "name": "-mmacos-version-min",
+      "description": "Set macOS deployment target",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mmadd4",
+      "description": "Enable the generation of 4-operand madd.s, madd.d and related instructions"
+    },
+    {
+      "name": "-mmark-bti-property",
+      "description": "Add .note.gnu.property with BTI to assembly files (AArch64 only)"
+    },
+    {
+      "name": "-MMD",
+      "description": "Write a depfile containing user headers"
+    },
+    {
+      "name": "-mmemops",
+      "description": "Enable generation of memop instructions"
+    },
+    {
+      "name": "-mmlir",
+      "description": "Additional arguments to forward to MLIR's option processing",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mms-bitfields",
+      "description": "Set the default structure layout to be compatible with the Microsoft compiler standard"
+    },
+    {
+      "name": "-mmsa",
+      "description": "Enable MSA ASE (MIPS only)"
+    },
+    {
+      "name": "-mmt",
+      "description": "Enable MT ASE (MIPS only)"
+    },
+    {
+      "name": "-MM",
+      "description": "Like -MMD, but also implies -E and writes to stdout by default"
+    },
+    {
+      "name": "-mno-abicalls",
+      "description": "Disable SVR4-style position-independent code (Mips only)"
+    },
+    {
+      "name": "-mno-amdgpu-precise-memory-op",
+      "description": "Disable precise memory mode (AMDGPU only)"
+    },
+    {
+      "name": "-mno-annotate-tablejump",
+      "args": {
+        "name": "disable"
+      }
+    },
+    {
+      "name": "-mno-apx-features",
+      "description": "Disable features of APX",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mno-bti-at-return-twice",
+      "description": "Do not add a BTI instruction after a setjmp or other return-twice construct (Arm/AArch64 only)"
+    },
+    {
+      "name": "-mno-constructor-aliases",
+      "description": "Disable emitting complete constructors and destructors as aliases when possible"
+    },
+    {
+      "name": "-mno-crc",
+      "description": "Disallow use of CRC instructions (Mips only)"
+    },
+    {
+      "name": "-mno-cumode",
+      "description": "Specify WGP wavefront execution mode (AMDGPU only)"
+    },
+    {
+      "name": "-mno-daz-ftz",
+      "description": "Do not globally set the denormals-are-zero (DAZ) and flush-to-zero (FTZ) bits in the floating-point control register on program startup"
+    },
+    {
+      "name": "-mno-div32",
+      "description": "Do not use div.w[u] and mod.w[u] instructions with input not sign-extended"
+    },
+    {
+      "name": "-mno-embedded-data",
+      "description": "Do not place constants in the .rodata section instead of the .sdata if they meet the -G <size> threshold (MIPS)"
+    },
+    {
+      "name": "-mno-execute-only",
+      "description": "Allow generation of data access to code sections (AArch64/ARM only)"
+    },
+    {
+      "name": "-mno-extern-sdata",
+      "description": "Do not assume that externally defined data is in the small data if it meets the -G <size> threshold (MIPS)"
+    },
+    {
+      "name": "-mno-fix-cmse-cve-2021-35465",
+      "description": "Don't work around VLLDM erratum CVE-2021-35465 (ARM only)"
+    },
+    {
+      "name": "-mno-fix-cortex-a53-835769",
+      "description": "Don't work around Cortex-A53 erratum 835769 (AArch64 only)"
+    },
+    {
+      "name": "-mno-fix-cortex-a53-843419",
+      "description": "Don't work around Cortex-A53 erratum 843419 (AArch64 only)"
+    },
+    {
+      "name": "-mno-fix-cortex-a57-aes-1742098",
+      "description": "Don't work around Cortex-A57 Erratum 1742098 (ARM only)"
+    },
+    {
+      "name": "-mno-fix-cortex-a72-aes-1655431",
+      "description": "Don't work around Cortex-A72 Erratum 1655431 (ARM only)"
+    },
+    {
+      "name": "-mno-fmv",
+      "description": "Disable function multiversioning"
+    },
+    {
+      "name": "-mno-frecipe",
+      "description": "Disable frecipe.{s/d} and frsqrte.{s/d}"
+    },
+    {
+      "name": "-mno-gather",
+      "description": "Disable generation of gather instructions in auto-vectorization(x86 only)"
+    },
+    {
+      "name": "-mno-global-merge",
+      "description": "Disable merging of globals"
+    },
+    {
+      "name": "-mno-gpopt",
+      "description": "Do not use GP relative accesses for symbols known to be in a small data section (MIPS)"
+    },
+    {
+      "name": "-mno-hvx-ieee-fp",
+      "description": "Disable Hexagon HVX IEEE floating-point"
+    },
+    {
+      "name": "-mno-hvx-qfloat",
+      "description": "Disable Hexagon HVX QFloat instructions"
+    },
+    {
+      "name": "-mno-hvx",
+      "description": "Disable Hexagon Vector eXtensions"
+    },
+    {
+      "name": "-mno-implicit-float",
+      "description": "Don't generate implicit floating point or vector instructions"
+    },
+    {
+      "name": "-mno-incremental-linker-compatible",
+      "description": "(integrated-as) Emit an object file which cannot be used with an incremental linker"
+    },
+    {
+      "name": "-mno-lam-bh",
+      "description": "Disable amswap[_db].{b/h} and amadd[_db].{b/h}"
+    },
+    {
+      "name": "-mno-lamcas",
+      "description": "Disable amcas[_db].{b/h/w/d}"
+    },
+    {
+      "name": "-mno-lasx",
+      "description": "Disable Loongson Advanced SIMD Extension (LASX)"
+    },
+    {
+      "name": "-mno-ld-seq-sa",
+      "description": "Generate same-address load-load barrier instructions (dbar 0x700)"
+    },
+    {
+      "name": "-mno-local-sdata",
+      "description": "Do not extend the -G behaviour to object local data (MIPS)"
+    },
+    {
+      "name": "-mno-long-calls",
+      "description": "Restore the default behaviour of not generating long calls"
+    },
+    {
+      "name": "-mno-lsx",
+      "description": "Disable Loongson SIMD Extension (LSX)"
+    },
+    {
+      "name": "-mno-lvi-cfi",
+      "description": "Disable control-flow mitigations for Load Value Injection (LVI)"
+    },
+    {
+      "name": "-mno-lvi-hardening",
+      "description": "Disable mitigations for Load Value Injection (LVI)"
+    },
+    {
+      "name": "-mno-madd4",
+      "description": "Disable the generation of 4-operand madd.s, madd.d and related instructions"
+    },
+    {
+      "name": "-mno-memops",
+      "description": "Disable generation of memop instructions"
+    },
+    {
+      "name": "-mno-movt",
+      "description": "Disallow use of movt/movw pairs (ARM only)"
+    },
+    {
+      "name": "-mno-ms-bitfields",
+      "description": "Do not set the default structure layout to be compatible with the Microsoft compiler standard"
+    },
+    {
+      "name": "-mno-msa",
+      "description": "Disable MSA ASE (MIPS only)"
+    },
+    {
+      "name": "-mno-mt",
+      "description": "Disable MT ASE (MIPS only)"
+    },
+    {
+      "name": "-mno-neg-immediates",
+      "description": "Disallow converting instructions with negative immediates to their negation or inversion"
+    },
+    {
+      "name": "-mno-nvj",
+      "description": "Disable generation of new-value jumps"
+    },
+    {
+      "name": "-mno-nvs",
+      "description": "Disable generation of new-value stores"
+    },
+    {
+      "name": "-mno-outline-atomics",
+      "description": "Don't generate local calls to out-of-line atomic operations"
+    },
+    {
+      "name": "-mno-outline",
+      "description": "Disable function outlining (AArch64 only)"
+    },
+    {
+      "name": "-mno-packets",
+      "description": "Disable generation of instruction packets"
+    },
+    {
+      "name": "-mno-pic-data-is-text-relative",
+      "description": "Don't assume data segments are relative to text segment"
+    },
+    {
+      "name": "-mno-regnames",
+      "description": "Use only register numbers when writing assembly output"
+    },
+    {
+      "name": "-mno-relax",
+      "description": "Disable linker relaxation"
+    },
+    {
+      "name": "-mno-restrict-it",
+      "description": "Allow generation of complex IT blocks"
+    },
+    {
+      "name": "-mno-save-restore",
+      "description": "Disable using library calls for save and restore"
+    },
+    {
+      "name": "-mno-scalar-strict-align",
+      "description": "Allow scalar memory accesses to be unaligned (RISC-V only)"
+    },
+    {
+      "name": "-mno-scatter",
+      "description": "Disable generation of scatter instructions in auto-vectorization(x86 only)"
+    },
+    {
+      "name": "-mno-scq",
+      "description": "Disable sc.q instruction"
+    },
+    {
+      "name": "-mno-seses",
+      "description": "Disable speculative execution side effect suppression (SESES)"
+    },
+    {
+      "name": "-mno-stack-arg-probe",
+      "description": "Disable stack probes which are enabled by default"
+    },
+    {
+      "name": "-mno-strict-align",
+      "description": "Allow memory accesses to be unaligned (AArch64/LoongArch/RISC-V only)"
+    },
+    {
+      "name": "-mno-tgsplit",
+      "description": "Disable threadgroup split execution mode (AMDGPU only)"
+    },
+    {
+      "name": "-mno-tls-direct-seg-refs",
+      "description": "Disable direct TLS access through segment registers"
+    },
+    {
+      "name": "-mno-tocdata",
+      "description": "Specifies a list of variables to be exempt from the TOC data transformation",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mno-unaligned-access",
+      "description": "Force all memory accesses to be aligned (AArch32/MIPSr6 only)"
+    },
+    {
+      "name": "-mno-unaligned-symbols",
+      "description": "Expect external char-aligned symbols to be without ABI alignment (SystemZ only)"
+    },
+    {
+      "name": "-mno-v8plus",
+      "description": "Disable V8+ mode"
+    },
+    {
+      "name": "-mno-vector-strict-align",
+      "description": "Allow vector memory accesses to be unaligned (RISC-V only)"
+    },
+    {
+      "name": "-mno-wavefrontsize64",
+      "description": "Specify wavefront size 32 mode (AMDGPU only)"
+    },
+    {
+      "name": "-mnocrc",
+      "description": "Disallow use of CRC instructions (ARM only)"
+    },
+    {
+      "name": "-mnop-mcount",
+      "description": "Generate mcount/__fentry__ calls as nops"
+    },
+    {
+      "name": "-mnvj",
+      "description": "Enable generation of new-value jumps"
+    },
+    {
+      "name": "-mnvs",
+      "description": "Enable generation of new-value stores"
+    },
+    {
+      "name": "-module-dependency-dir",
+      "description": "Directory to dump module dependencies to",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-module-file-info",
+      "description": "Provide information about a particular module file"
+    },
+    {
+      "name": "-momit-leaf-frame-pointer",
+      "description": "Omit frame pointer setup for leaf functions"
+    },
+    {
+      "name": "-moutline-atomics",
+      "description": "Generate local calls to out-of-line atomic operations"
+    },
+    {
+      "name": "-moutline",
+      "description": "Enable function outlining (AArch64 only)"
+    },
+    {
+      "name": "-mpacked-stack",
+      "description": "Use packed stack layout (SystemZ only)"
+    },
+    {
+      "name": "-mpackets",
+      "description": "Enable generation of instruction packets"
+    },
+    {
+      "name": "-mpad-max-prefix-size",
+      "description": "Specify maximum number of prefixes to use for padding",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mpic-data-is-text-relative",
+      "description": "Assume data segments are relative to text segment"
+    },
+    {
+      "name": "-mprefer-vector-width",
+      "description": "Specifies preferred vector width for auto-vectorization",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mprintf-kind",
+      "description": "Specify the printf lowering scheme (AMDGPU only), allowed values are \"hostcall\"(printing happens during kernel execution, this scheme relies on hostcalls which require system to support pcie atomics) and \"buffered\"(printing happens after all kernel threads exit, this uses a printf buffer and does not rely on pcie atomic support)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-MP",
+      "description": "Create phony target for each dependency (other than main file)"
+    },
+    {
+      "name": "-mqdsp6-compat",
+      "description": "Enable hexagon-qdsp6 backward compatibility"
+    },
+    {
+      "name": "-MQ",
+      "description": "Specify name of main file output to quote in depfile",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mrecip",
+      "description": "Control use of approximate reciprocal and reciprocal square root instructions followed by <n> iterations of Newton-Raphson refinement. <value> = ( ['!'] ['vec-'] ('rcp'|'sqrt') [('h'|'s'|'d')] [':'<n>] ) | 'all' | 'default' | 'none'",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mrecord-mcount",
+      "description": "Generate a __mcount_loc section entry for each __fentry__ call"
+    },
+    {
+      "name": "-mregnames",
+      "description": "Use full register names when writing assembly output"
+    },
+    {
+      "name": "-mrelax-all",
+      "description": "(integrated-as) Relax all machine instructions"
+    },
+    {
+      "name": "-mrelax",
+      "description": "Enable linker relaxation"
+    },
+    {
+      "name": "-mrestrict-it",
+      "description": "Disallow generation of complex IT blocks"
+    },
+    {
+      "name": "-mrtd",
+      "description": "Make StdCall calling convention the default"
+    },
+    {
+      "name": "-mrvv-vector-bits",
+      "description": "Specify the size in bits of an RVV vector register",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-msave-reg-params",
+      "description": "Save arguments passed by registers to ABI-defined stack positions"
+    },
+    {
+      "name": "-msave-restore",
+      "description": "Enable using library calls for save and restore"
+    },
+    {
+      "name": "-mscalar-strict-align",
+      "description": "Force all scalar memory accesses to be aligned (RISC-V only)"
+    },
+    {
+      "name": "-mscq",
+      "description": "Enable sc.q instruction"
+    },
+    {
+      "name": "-mseses",
+      "description": "Enable speculative execution side effect suppression (SESES)"
+    },
+    {
+      "name": "-msign-return-address",
+      "description": "Select return address signing scope",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-msimd",
+      "description": "Select the SIMD extension(s) to be enabled in LoongArch either 'none', 'lsx', 'lasx'",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mskip-rax-setup",
+      "description": "Skip setting up RAX register when passing variable arguments (x86 only)"
+    },
+    {
+      "name": "-msmall-data-limit",
+      "description": "Put global and static data smaller than the limit into a special section",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-msoft-float",
+      "description": "Use software floating point"
+    },
+    {
+      "name": "-msse2avx",
+      "description": "Specify that the assembler should encode SSE instructions with VEX prefix"
+    },
+    {
+      "name": "-mstack-alignment",
+      "description": "Set the stack alignment",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mstack-arg-probe",
+      "description": "Enable stack probes"
+    },
+    {
+      "name": "-mstack-probe-size",
+      "description": "Set the stack probe size",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mstack-protector-guard-offset",
+      "description": "Use the given offset for addressing the stack-protector guard",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mstack-protector-guard-reg",
+      "description": "Use the given reg for addressing the stack-protector guard",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mstack-protector-guard-symbol",
+      "description": "Use the given symbol for addressing the stack-protector guard",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mstack-protector-guard",
+      "description": "Use the given guard (global, tls) for addressing the stack-protector guard",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mstackrealign",
+      "description": "Force realign the stack at entry to every function"
+    },
+    {
+      "name": "-mstrict-align",
+      "description": "Force all memory accesses to be aligned (AArch64/LoongArch/RISC-V only)"
+    },
+    {
+      "name": "-msve-streaming-vector-bits",
+      "description": "Specify the size in bits of an SVE vector register in streaming mode",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-msve-vector-bits",
+      "description": "Specify the size in bits of an SVE vector register",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-msvr4-struct-return",
+      "description": "Return small structs in registers (PPC32 only)"
+    },
+    {
+      "name": "-mtargetos",
+      "description": "Set the deployment target to be the specified OS and OS version",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mtgsplit",
+      "description": "Enable threadgroup split execution mode (AMDGPU only)"
+    },
+    {
+      "name": "-mthread-model",
+      "description": "The thread model to use",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mtls-dialect",
+      "description": "Which thread-local storage dialect to use for dynamic accesses of TLS variables",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mtls-direct-seg-refs",
+      "description": "Enable direct TLS access through segment registers"
+    },
+    {
+      "name": "-mtls-size",
+      "description": "Specify bit size of immediate TLS offsets (AArch64 ELF only): 12 (for 4KB) | 24 (for 16MB, default) | 32 (for 4GB) | 48 (for 256TB, needs -mcmodel=large)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mtocdata",
+      "description": "Specifies a list of variables to which the TOC data transformation will be applied",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mtp",
+      "description": "Thread pointer access method",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mtune",
+      "description": "Only supported on AArch64, PowerPC, RISC-V, SPARC, SystemZ, and X86",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-MT",
+      "description": "Specify name of main file output in depfile",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-multi-lib-config",
+      "description": "Path to the YAML configuration file to be used for multilib selection",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-munaligned-access",
+      "description": "Allow memory accesses to be unaligned (AArch32/MIPSr6 only)"
+    },
+    {
+      "name": "-munaligned-symbols",
+      "description": "Expect external char-aligned symbols to be without ABI alignment (SystemZ only)"
+    },
+    {
+      "name": "-mv8plus",
+      "description": "Enable V8+ mode, allowing use of 64-bit V9 instructions in 32-bit code"
+    },
+    {
+      "name": "-mvector-strict-align",
+      "description": "Force all vector memory accesses to be aligned (RISC-V only)"
+    },
+    {
+      "name": "-mvevpu",
+      "description": "Emit VPU instructions for VE"
+    },
+    {
+      "name": "-MV",
+      "description": "Use NMake/Jom format for the depfile"
+    },
+    {
+      "name": "-mwavefrontsize64",
+      "description": "Specify wavefront size 64 mode (AMDGPU only)"
+    },
+    {
+      "name": "-mxcoff-build-id",
+      "description": "On AIX, request creation of a build-id string, \"0xHEXSTRING\", in the string table of the loader section inside the linked binary",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-mxcoff-roptr",
+      "description": "Place constant objects with relocatable address values in the RO data section and add -bforceimprw to the linker flags (AIX only)"
+    },
+    {
+      "name": "-mzos-hlq-clang",
+      "description": "High level qualifier for z/OS C++RT side deck datasets",
+      "args": {
+        "name": "clanghlq"
+      }
+    },
+    {
+      "name": "-mzos-hlq-csslib",
+      "description": "High level qualifier for z/OS CSSLIB dataset",
+      "args": {
+        "name": "csslibhlq"
+      }
+    },
+    {
+      "name": "-mzos-hlq-le",
+      "description": "High level qualifier for z/OS Language Environment datasets",
+      "args": {
+        "name": "lehlq"
+      }
+    },
+    {
+      "name": "-mzos-sys-include",
+      "description": "Path to system headers on z/OS",
+      "args": {
+        "name": "sysinclude"
+      }
+    },
+    {
+      "name": "-mzos-target",
+      "description": "Set the z/OS release of the runtime environment",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-M",
+      "description": "Like -MD, but also implies -E and writes to stdout by default"
+    },
+    {
+      "name": "--no-cuda-include-ptx",
+      "description": "Do not include PTX for the following GPU architecture (e.g. sm_35) or 'all'",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--no-cuda-version-check",
+      "args": {
+        "name": "don"
+      }
+    },
+    {
+      "name": "--no-default-config",
+      "description": "Disable loading default configuration files"
+    },
+    {
+      "name": "--no-gpu-bundle-output",
+      "description": "Do not bundle output files of HIP device compilation"
+    },
+    {
+      "name": "-no-hip-rt",
+      "description": "Do not link against HIP runtime libraries"
+    },
+    {
+      "name": "--no-offload-arch",
+      "description": "Remove CUDA/HIP offloading device architecture (e.g. sm_35, gfx906) from the list of devices to compile for. 'all' resets the list to its default value",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--no-offload-inc",
+      "description": "Do not add include paths for CUDA/HIP and include the default CUDA/HIP wrapper headers"
+    },
+    {
+      "name": "--no-offload-new-driver",
+      "args": {
+        "name": "don"
+      }
+    },
+    {
+      "name": "--no-offloadlib",
+      "description": "Do not link device library for CUDA/HIP device compilation"
+    },
+    {
+      "name": "--no-system-header-prefix",
+      "description": "Treat all #include paths starting with <prefix> as not including a system header",
+      "args": {
+        "name": "prefix"
+      }
+    },
+    {
+      "name": "--no-wasm-opt",
+      "description": "Disable the wasm-opt optimizer"
+    },
+    {
+      "name": "-nobuiltininc",
+      "description": "Disable builtin #include directories only"
+    },
+    {
+      "name": "-nohipwrapperinc",
+      "description": "Do not include the default HIP wrapper headers and include paths"
+    },
+    {
+      "name": "-nostdinc++",
+      "description": "Disable standard #include directories for the C++ standard library"
+    },
+    {
+      "name": "-nostdinc",
+      "description": "Disable both standard system #include directories and builtin #include directories"
+    },
+    {
+      "name": "-nostdlibinc",
+      "description": "Disable standard system #include directories only"
+    },
+    {
+      "name": "-ObjC++",
+      "description": "Treat source input files as Objective-C++ inputs"
+    },
+    {
+      "name": "-ObjC",
+      "description": "Treat source input files as Objective-C inputs"
+    },
+    {
+      "name": "-object-file-name",
+      "description": "Set the output <file> for debug infos",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-Ofast",
+      "description": "Deprecated",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--offload-arch-tool",
+      "description": "Tool used for detecting offloading architectures in the system",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--offload-arch",
+      "description": "Specify an offloading device architecture for CUDA, HIP, or OpenMP. (e.g. sm_35)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--offload-compress",
+      "description": "Compress offload device binaries (HIP only)"
+    },
+    {
+      "name": "--offload-device-only",
+      "description": "Only compile for the offloading device"
+    },
+    {
+      "name": "--offload-host-device",
+      "description": "Compile for both the offloading host and device"
+    },
+    {
+      "name": "--offload-host-only",
+      "description": "Only compile for the offloading host"
+    },
+    {
+      "name": "--offload-inc",
+      "description": "Add include paths for CUDA/HIP and include the default CUDA/HIP wrapper headers"
+    },
+    {
+      "name": "--offload-jobs",
+      "description": "Specify the number of threads to use for device offloading tasks during compilation",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--offload-link",
+      "description": "Use the new offloading linker to perform the link job"
+    },
+    {
+      "name": "--offload-new-driver",
+      "description": "Use the new driver for offloading compilation"
+    },
+    {
+      "name": "--offload-targets",
+      "description": "Specify a list of target architectures to use for offloading",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--offload",
+      "description": "Specify comma-separated list of offloading target triples (CUDA and HIP only)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--offloadlib",
+      "description": "Link device libraries for GPU device compilation"
+    },
+    {
+      "name": "-o",
+      "description": "Write output to <file>",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-pedantic",
+      "description": "Warn on language extensions"
+    },
+    {
+      "name": "-pg",
+      "description": "Enable mcount instrumentation"
+    },
+    {
+      "name": "-pipe",
+      "description": "Use pipes between commands, when possible"
+    },
+    {
+      "name": "--precompile",
+      "description": "Only precompile the input"
+    },
+    {
+      "name": "--pretty-sgf",
+      "description": "Emit pretty printed symbol graphs"
+    },
+    {
+      "name": "-print-diagnostic-options",
+      "description": "Print all of Clang's warning options"
+    },
+    {
+      "name": "-print-effective-triple",
+      "args": {
+        "name": "print"
+      }
+    },
+    {
+      "name": "-print-enabled-extensions",
+      "description": "Print the extensions enabled by the given target and -march/-mcpu options. (AArch64 and RISC-V only)"
+    },
+    {
+      "name": "-print-file-name",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-print-ivar-layout",
+      "description": "Enable Objective-C Ivar layout bitmap print trace"
+    },
+    {
+      "name": "-print-libgcc-file-name",
+      "args": {
+        "name": "print"
+      }
+    },
+    {
+      "name": "-print-library-module-manifest-path",
+      "description": "Print the path for the C++ Standard library module manifest"
+    },
+    {
+      "name": "-print-multi-flags-experimental",
+      "description": "Print the flags used for selecting multilibs (experimental)"
+    },
+    {
+      "name": "-print-prog-name",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": "-print-resource-dir",
+      "description": "Print the resource directory pathname"
+    },
+    {
+      "name": "-print-rocm-search-dirs",
+      "args": {
+        "name": "print"
+      }
+    },
+    {
+      "name": "-print-runtime-dir",
+      "description": "Print the directory pathname containing Clang's runtime libraries"
+    },
+    {
+      "name": "-print-search-dirs",
+      "description": "Print the paths used for finding libraries and programs"
+    },
+    {
+      "name": "-print-supported-cpus",
+      "description": "Print supported cpu models for the given target (if target is not specified,it will print the supported cpus for the default target)"
+    },
+    {
+      "name": "-print-supported-extensions",
+      "description": "Print supported -march extensions (RISC-V, AArch64 and ARM only)"
+    },
+    {
+      "name": "-print-target-triple",
+      "description": "Print the normalized target triple"
+    },
+    {
+      "name": "-print-targets",
+      "description": "Print the registered targets"
+    },
+    {
+      "name": "-pthread",
+      "description": "Support POSIX threads in generated code"
+    },
+    {
+      "name": "--ptxas-path",
+      "description": "Path to ptxas (used for compiling CUDA code)",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-P",
+      "description": "Disable linemarker output in -E mode"
+    },
+    {
+      "name": "-p",
+      "description": "Enable mcount instrumentation with prof"
+    },
+    {
+      "name": "-Qn",
+      "description": "Do not emit metadata containing compiler name and version"
+    },
+    {
+      "name": "-Qunused-arguments",
+      "description": "Don't emit warning for unused driver arguments"
+    },
+    {
+      "name": "-Qy",
+      "description": "Emit metadata containing compiler name and version"
+    },
+    {
+      "name": "-regcall4",
+      "description": "Set __regcall4 as a default calling convention to respect __regcall ABI v.4"
+    },
+    {
+      "name": "-relocatable-pch",
+      "description": "Whether to build a relocatable precompiled header"
+    },
+    {
+      "name": "-rewrite-legacy-objc",
+      "description": "Rewrite Legacy Objective-C source to C++"
+    },
+    {
+      "name": "-rewrite-objc",
+      "description": "Rewrite Objective-C source to C++"
+    },
+    {
+      "name": "--rocm-device-lib-path",
+      "description": "ROCm device library path",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--rocm-path",
+      "description": "ROCm installation path, used for finding and automatically linking required bitcode libraries",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-Rpass-analysis",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-Rpass-missed",
+      "description": "Report missed transformations by optimization passes whose name matches the given POSIX regular expression",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-Rpass",
+      "description": "Report transformations performed by optimization passes whose name matches the given POSIX regular expression",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-rtlib",
+      "description": "Compiler runtime library to use",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-R",
+      "description": "Enable the specified remark",
+      "args": {
+        "name": "remark"
+      }
+    },
+    {
+      "name": "-save-stats",
+      "description": "Save llvm statistics",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-save-temps",
+      "description": "Save intermediate compilation results. <arg> can be set to 'cwd' for current working directory, or 'obj' which will save temporary files in the same directory as the final output file",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-serialize-diagnostics",
+      "description": "Serialize compiler diagnostics to a file",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-shared-libsan",
+      "description": "Dynamically link the sanitizer runtime"
+    },
+    {
+      "name": "--start-no-unused-arguments",
+      "description": "Don't emit warnings about unused arguments for the following arguments"
+    },
+    {
+      "name": "-static-libclosure",
+      "description": "Generate code for statically linking libclosure (BlocksRuntime)"
+    },
+    {
+      "name": "-static-libsan",
+      "description": "Statically link the sanitizer runtime (Not supported for ASan, TSan or UBSan on darwin)"
+    },
+    {
+      "name": "-static-openmp",
+      "description": "Use the static host OpenMP runtime while linking"
+    },
+    {
+      "name": "-std",
+      "description": "Language standard to compile for",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-stdlib++-isystem",
+      "description": "Use directory as the C++ standard library include path",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-stdlib",
+      "description": "C++ standard library to use",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-sycl-std",
+      "description": "SYCL language standard to compile for",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--symbol-graph-dir",
+      "description": "Directory in which to emit symbol graphs",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--system-header-prefix",
+      "description": "Treat all #include paths starting with <prefix> as including a system header",
+      "args": {
+        "name": "prefix"
+      }
+    },
+    {
+      "name": "-S",
+      "description": "Only run preprocess and compilation steps"
+    },
+    {
+      "name": "--target",
+      "description": "Generate code for the given target",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-time",
+      "description": "Time individual commands"
+    },
+    {
+      "name": "-traditional-cpp",
+      "description": "Enable some traditional CPP emulation"
+    },
+    {
+      "name": "-trigraphs",
+      "description": "Process trigraph sequences"
+    },
+    {
+      "name": "-T",
+      "description": "Specify <script> as linker script",
+      "args": {
+        "name": "script"
+      }
+    },
+    {
+      "name": "-undef",
+      "description": "Undef all system defines"
+    },
+    {
+      "name": "-unwindlib",
+      "description": "Unwind library to use",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-U",
+      "description": "Undefine macro <macro>",
+      "args": {
+        "name": "macro"
+      }
+    },
+    {
+      "name": "--verify-debug-info",
+      "description": "Verify the binary representation of debug output"
+    },
+    {
+      "name": "-verify-pch",
+      "description": "Load and verify that a pre-compiled header file is not stale"
+    },
+    {
+      "name": "--version",
+      "description": "Print version information"
+    },
+    {
+      "name": "-vfsoverlay",
+      "description": "Overlay the virtual filesystem described by file over the real file system",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-v",
+      "description": "Show commands to run and use verbose output"
+    },
+    {
+      "name": "-Wa",
+      "description": "Pass the comma separated arguments in <arg> to the assembler"
+    },
+    {
+      "name": "--warning-suppression-mappings",
+      "description": "File containing diagnostic suppression mappings",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "--wasm-opt",
+      "description": "Enable the wasm-opt optimizer"
+    },
+    {
+      "name": "-Wl",
+      "description": "Pass the comma separated arguments in <arg> to the linker"
+    },
+    {
+      "name": "-working-directory",
+      "description": "Resolve file paths relative to the specified directory",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-Wp",
+      "description": "Pass the comma separated arguments in <arg> to the preprocessor"
+    },
+    {
+      "name": "-W",
+      "description": "Enable the specified warning",
+      "args": {
+        "name": "warning"
+      }
+    },
+    {
+      "name": "-w",
+      "description": "Suppress all warnings"
+    },
+    {
+      "name": "-Xanalyzer",
+      "description": "Pass <arg> to the static analyzer",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xarch_device",
+      "description": "Pass <arg> to the CUDA/HIP device compilation",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xarch_host",
+      "description": "Pass <arg> to the CUDA/HIP host compilation",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xarch_",
+      "description": "Pass <arg> to the compilation if the target matches <arch>",
+      "args": {
+        "name": "arch"
+      }
+    },
+    {
+      "name": "-Xassembler",
+      "description": "Pass <arg> to the assembler",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xclang",
+      "description": "Alias for -Xclang",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xclangas",
+      "description": "Alias for -Xclangas",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xcuda-fatbinary",
+      "description": "Pass <arg> to fatbinary invocation",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xcuda-ptxas",
+      "description": "Pass <arg> to the ptxas assembler",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xlinker",
+      "description": "Pass <arg> to the linker",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xoffload-linker",
+      "description": "Pass <arg> to the offload linkers or the ones identified by -<triple>",
+      "args": {
+        "name": "triple"
+      }
+    },
+    {
+      "name": "-Xopenmp-target",
+      "description": "Pass <arg> to the target offloading toolchain identified by <triple>",
+      "args": {
+        "name": "triple"
+      }
+    },
+    {
+      "name": "-Xpreprocessor",
+      "description": "Pass <arg> to the preprocessor",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xthinlto-distributor",
+      "description": "Pass <arg> to the ThinLTO distributor process",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-x",
+      "description": "Treat subsequent input files as having type <language>",
+      "args": {
+        "name": "language"
+      }
+    },
+    {
+      "name": "-z",
+      "description": "Pass -z <arg> to the linker",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "--dxv-path",
+      "description": "DXIL validator installation path",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fdx-rootsignature-version",
+      "description": "Root Signature Version",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": [
+        "-fspv-extension",
+        "-V"
+      ],
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-fspv-target-env",
+      "description": "Specify the target environment",
+      "args": {
+        "name": "value"
+      }
+    },
+    {
+      "name": "-hlsl-entry",
+      "description": "Entry point name for hlsl",
+      "args": {
+        "name": "value"
+      }
+    }
+  ],
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

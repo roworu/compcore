@@ -1,0 +1,13 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "clang"
+  ],
+  "description": "C, C++ and Objective-C compiler",
+  "depth": 0,
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

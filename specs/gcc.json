@@ -1,0 +1,219 @@
+{
+  "name": "gcc",
+  "description": "GNU C compiler",
+  "options": [
+    {
+      "name": "-pass-exit-codes",
+      "description": "Exit with highest error code from a phase"
+    },
+    {
+      "name": "--help",
+      "description": "Display this information"
+    },
+    {
+      "name": "--target-help",
+      "description": "Display target specific command line options (including assembler and linker options)"
+    },
+    {
+      "name": "--version",
+      "description": "Display compiler version information"
+    },
+    {
+      "name": "-dumpspecs",
+      "description": "Display all of the built in spec strings"
+    },
+    {
+      "name": "-dumpversion",
+      "description": "Display the version of the compiler"
+    },
+    {
+      "name": "-dumpmachine",
+      "description": "Display the compiler's target processor"
+    },
+    {
+      "name": "-foffload",
+      "description": "Specify offloading targets",
+      "args": {
+        "name": "targets"
+      }
+    },
+    {
+      "name": "-print-search-dirs",
+      "description": "Display the directories in the compiler's search path"
+    },
+    {
+      "name": "-print-libgcc-file-name",
+      "description": "Display the name of the compiler's companion library"
+    },
+    {
+      "name": "-print-file-name",
+      "description": "Display the full path to library <lib>",
+      "args": {
+        "name": "lib"
+      }
+    },
+    {
+      "name": "-print-prog-name",
+      "description": "Display the full path to compiler component <prog>",
+      "args": {
+        "name": "prog"
+      }
+    },
+    {
+      "name": "-print-multiarch",
+      "description": "Display the target's normalized GNU triplet, used as a component in the library path"
+    },
+    {
+      "name": "-print-multi-directory",
+      "description": "Display the root directory for versions of libgcc"
+    },
+    {
+      "name": "-print-multi-lib",
+      "description": "Display the mapping between command line options and multiple library search directories"
+    },
+    {
+      "name": "-print-multi-os-directory",
+      "args": {
+        "name": "display"
+      }
+    },
+    {
+      "name": "-print-sysroot",
+      "description": "Display the target libraries directory"
+    },
+    {
+      "name": "-print-sysroot-headers-suffix",
+      "args": {
+        "name": "display"
+      }
+    },
+    {
+      "name": "-Wa",
+      "description": "Pass comma-separated <options> on to the assembler"
+    },
+    {
+      "name": "-Wp",
+      "description": "Pass comma-separated <options> on to the preprocessor"
+    },
+    {
+      "name": "-Wl",
+      "description": "Pass comma-separated <options> on to the linker"
+    },
+    {
+      "name": "-Xassembler",
+      "description": "Pass <arg> on to the assembler",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xpreprocessor",
+      "description": "Pass <arg> on to the preprocessor",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-Xlinker",
+      "description": "Pass <arg> on to the linker",
+      "args": {
+        "name": "arg"
+      }
+    },
+    {
+      "name": "-save-temps",
+      "description": "Do not delete intermediate files"
+    },
+    {
+      "name": "-no-canonical-prefixes",
+      "description": "Do not canonicalize paths when building relative prefixes to other gcc components"
+    },
+    {
+      "name": "-pipe",
+      "description": "Use pipes rather than intermediate files"
+    },
+    {
+      "name": "-time",
+      "description": "Time the execution of each subprocess"
+    },
+    {
+      "name": "-specs",
+      "description": "Override built-in specs with the contents of <file>",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-std",
+      "description": "Assume that the input sources are for <standard>",
+      "args": {
+        "name": "standard"
+      }
+    },
+    {
+      "name": "--sysroot",
+      "description": "Use <directory> as the root directory for headers and libraries",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-B",
+      "description": "Add <directory> to the compiler's search paths",
+      "args": {
+        "name": "directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-v",
+      "description": "Display the programs invoked by the compiler"
+    },
+    {
+      "name": "-###",
+      "description": "Like -v but options quoted and commands not executed"
+    },
+    {
+      "name": "-E",
+      "description": "Preprocess only"
+    },
+    {
+      "name": "-S",
+      "description": "Compile only"
+    },
+    {
+      "name": "-c",
+      "description": "Compile and assemble, but do not link"
+    },
+    {
+      "name": "-o",
+      "description": "Place the output into <file>",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-pie",
+      "description": "Create a dynamically linked position independent executable"
+    },
+    {
+      "name": "-shared",
+      "description": "Create a shared library"
+    },
+    {
+      "name": "-x",
+      "description": "Specify the language of the following input files",
+      "args": {
+        "name": "language"
+      }
+    }
+  ],
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isVariadic": true
+  }
+}

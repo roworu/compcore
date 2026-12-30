@@ -160,7 +160,7 @@ gen. runtime probing covers any other program the user has, see part 2.
 specs`: removed options are fine when the program dropped them, a spec that
 shrank a lot means the help format changed and the parser or the gen needs a fix.
 
-### aws
+### aws, gcloud and az
 
 aws prints no parseable help, it has command tables instead: its gen's `script` walks them in
 the installed aws cli (`tools/generator/aws.py`): every
@@ -168,6 +168,9 @@ service, its operations with their first help sentence, their options, and fixed
 up to 20 choices. option descriptions are only kept for the global options, they would
 triple the size. the json is gzipped to `specs/aws.json.gz`, which is a few
 hundred kilobytes instead of megabytes; the engine decompresses it when aws is first completed.
+
+gcloud and az work the same way: `gcloud.py` converts the command tree that gcloud writes about
+itself, `az.py` reads the command table and help of the azure cli.
 
 
 ## part 2: the engine
@@ -183,10 +186,10 @@ node for it would add a runtime for little gain.
 fig's specs (MIT) are typescript modules. the engine reads their json form, the subset in part 1;
 `generators`, `script` and other code are ignored.
 
-about 200 commands are bundled: core tools (ls, cp, grep, find, tar, curl, ssh, rsync, ps,
+about 230 commands are bundled: core tools (ls, cp, grep, find, tar, curl, ssh, rsync, ps,
 systemctl, journalctl, ...), package managers (apt, apt-get, apt-cache, dpkg, dnf, yum, rpm,
 pacman, zypper, apk, brew, snap, flatpak, pip), git, gh, cargo, rustup, go, docker, podman,
-buildah, kubectl, helm, terraform, node, npm, pnpm, yarn, bun, deno, python, tmux, aws with all
+buildah, kubectl, helm, terraform, node, npm, pnpm, yarn, bun, deno, python, tmux, ansible, psql, gcloud, az, aws with all
 its services and operations, and the llama.cpp tools. each spec is embedded in the binary but only parsed
 when its command is completed. a `<command>.json` in the specs folder the frontend passes
 (`Specs::load(Some(dir), ..)`, `compcore --specs DIR`) replaces the bundled one.

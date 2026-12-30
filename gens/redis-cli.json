@@ -1,0 +1,8 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "redis-tools"
+  ],
+  "description": "Redis command-line client",
+  "depth": 0
+}

@@ -1,0 +1,133 @@
+{
+  "name": "ansible-doc",
+  "description": "Show the documentation of Ansible plugins",
+  "options": [
+    {
+      "name": "--metadata-dump",
+      "description": "**For internal use only** Dump json metadata for all entries, ignores other options"
+    },
+    {
+      "name": "--no-fail-on-errors",
+      "description": "**For internal use only** Only used for --metadata-dump"
+    },
+    {
+      "name": "--playbook-dir",
+      "description": "Since this tool does not use playbooks, use this as a substitute playbook directory",
+      "args": {
+        "name": "basedir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--version",
+      "description": "Show program's version number, config file location, configured module search path, module location, executable location and exit"
+    },
+    {
+      "name": [
+        "-F",
+        "--list_files"
+      ],
+      "description": "Show plugin names and their source files without summaries (implies --list)"
+    },
+    {
+      "name": [
+        "-M",
+        "--module-path"
+      ],
+      "description": "Prepend colon-separated path(s) to module library (default={{ ANSIBLE_HOME ~ \"/plugins/modules:/usr/share/ansible/plugins/modules\" }})",
+      "args": {
+        "name": "module_path"
+      }
+    },
+    {
+      "name": [
+        "-e",
+        "--entry-point"
+      ],
+      "description": "Select the entry point for role(s)",
+      "args": {
+        "name": "entry_point"
+      }
+    },
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Show this help message and exit"
+    },
+    {
+      "name": [
+        "-j",
+        "--json"
+      ],
+      "description": "Change output into json format"
+    },
+    {
+      "name": [
+        "-l",
+        "--list"
+      ],
+      "description": "List available plugins"
+    },
+    {
+      "name": [
+        "-r",
+        "--roles-path"
+      ],
+      "description": "The path to the directory containing your roles",
+      "args": {
+        "name": "roles_path"
+      }
+    },
+    {
+      "name": [
+        "-s",
+        "--snippet"
+      ],
+      "description": "Show playbook snippet for these plugin types: inventory, lookup, module"
+    },
+    {
+      "name": [
+        "-t",
+        "--type"
+      ],
+      "description": "Choose which plugin type (defaults to \"module\")",
+      "args": {
+        "name": "become",
+        "suggestions": [
+          "become",
+          "cache",
+          "callback",
+          "cliconf",
+          "connection",
+          "httpapi",
+          "inventory",
+          "lookup",
+          "netconf",
+          "shell",
+          "vars",
+          "module",
+          "strategy",
+          "test",
+          "filter",
+          "role",
+          "keyword"
+        ]
+      }
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Causes Ansible to print more debug messages"
+    }
+  ],
+  "args": [
+    {
+      "name": "plugin",
+      "description": "Plugin"
+    }
+  ]
+}

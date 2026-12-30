@@ -278,6 +278,10 @@ fn serve_answers_each_request_until_its_input_ends() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
+/// lines of the other big specs. only one of these stays in memory, so changing between them
+/// loads one again: that has to fit the budget of a first answer, not of typing
+const OTHER_CLOUDS: &[&str] = &["gcloud compute instances cre", "az vm cre"];
+
 /// command lines across the bundled specs, files, PATH and the project's git and make
 const WORKLOAD: &[&str] = &[
     "gi",
@@ -316,7 +320,7 @@ fn latency_and_memory_stay_in_budget() {
     let mut server = Server::start(&dir);
     // the first answer of each line loads its spec, later ones are what typing feels like
     let mut first = Vec::new();
-    for (seq, line) in WORKLOAD.iter().enumerate() {
+    for (seq, line) in OTHER_CLOUDS.iter().chain(WORKLOAD).enumerate() {
         let started = Instant::now();
         server.ask(seq as u64, line);
         first.push((started.elapsed(), *line));

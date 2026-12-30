@@ -1,0 +1,9 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ansible-core"
+  ],
+  "description": "Show the documentation of Ansible plugins",
+  "depth": 0,
+  "install": "printf '#!/bin/sh\\nLC_ALL=C.UTF-8 exec /usr/bin/%s \"$@\"\\n' ansible-doc > /usr/local/bin/ansible-doc && chmod +x /usr/local/bin/ansible-doc"
+}

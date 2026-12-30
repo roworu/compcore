@@ -1,0 +1,308 @@
+{
+  "name": "psql",
+  "description": "PostgreSQL interactive terminal",
+  "options": [
+    {
+      "name": [
+        "-c",
+        "--command"
+      ],
+      "description": "Run only single command (SQL or internal) and exit",
+      "args": {
+        "name": "command"
+      }
+    },
+    {
+      "name": [
+        "-d",
+        "--dbname"
+      ],
+      "description": "Database name to connect to",
+      "args": {
+        "name": "dbname"
+      }
+    },
+    {
+      "name": [
+        "-f",
+        "--file"
+      ],
+      "description": "Execute commands from file, then exit",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-l",
+        "--list"
+      ],
+      "description": "List available databases, then exit"
+    },
+    {
+      "name": [
+        "-v",
+        "--set",
+        "--variable"
+      ],
+      "description": "Set psql variable NAME to VALUE (e.g., -v ON_ERROR_STOP=1)",
+      "args": {
+        "name": "name"
+      }
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Output version information, then exit"
+    },
+    {
+      "name": [
+        "-X",
+        "--no-psqlrc"
+      ],
+      "description": "Do not read startup file (~/.psqlrc)"
+    },
+    {
+      "name": [
+        "-1",
+        "--single-transaction"
+      ],
+      "description": "Execute as a single transaction (if non-interactive)",
+      "args": {
+        "name": "one"
+      }
+    },
+    {
+      "name": [
+        "-?",
+        "--help"
+      ],
+      "description": "Show this help, then exit",
+      "args": {
+        "name": "options",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
+        "-a",
+        "--echo-all"
+      ],
+      "description": "Echo all input from script"
+    },
+    {
+      "name": [
+        "-b",
+        "--echo-errors"
+      ],
+      "description": "Echo failed commands"
+    },
+    {
+      "name": [
+        "-e",
+        "--echo-queries"
+      ],
+      "description": "Echo commands sent to server"
+    },
+    {
+      "name": [
+        "-E",
+        "--echo-hidden"
+      ],
+      "description": "Display queries that internal commands generate"
+    },
+    {
+      "name": [
+        "-L",
+        "--log-file"
+      ],
+      "description": "Send session log to file",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-n",
+        "--no-readline"
+      ],
+      "description": "Disable enhanced command line editing (readline)"
+    },
+    {
+      "name": [
+        "-o",
+        "--output"
+      ],
+      "description": "Send query results to file (or |pipe)",
+      "args": {
+        "name": "filename",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-q",
+        "--quiet"
+      ],
+      "description": "Run quietly (no messages, only query output)"
+    },
+    {
+      "name": [
+        "-s",
+        "--single-step"
+      ],
+      "description": "Single-step mode (confirm each query)"
+    },
+    {
+      "name": [
+        "-S",
+        "--single-line"
+      ],
+      "description": "Single-line mode (end of line terminates SQL command)"
+    },
+    {
+      "name": [
+        "-A",
+        "--no-align"
+      ],
+      "description": "Unaligned table output mode"
+    },
+    {
+      "name": "--csv",
+      "description": "CSV (Comma-Separated Values) table output mode"
+    },
+    {
+      "name": [
+        "-F",
+        "--field-separator"
+      ],
+      "description": "Field separator for unaligned output",
+      "args": {
+        "name": "string"
+      }
+    },
+    {
+      "name": [
+        "-H",
+        "--html"
+      ],
+      "description": "HTML table output mode"
+    },
+    {
+      "name": [
+        "-P",
+        "--pset"
+      ],
+      "description": "Set printing option VAR to ARG (see \\pset command)",
+      "args": {
+        "name": "var"
+      }
+    },
+    {
+      "name": [
+        "-R",
+        "--record-separator"
+      ],
+      "description": "Record separator for unaligned output",
+      "args": {
+        "name": "string"
+      }
+    },
+    {
+      "name": [
+        "-t",
+        "--tuples-only"
+      ],
+      "description": "Print rows only"
+    },
+    {
+      "name": [
+        "-T",
+        "--table-attr"
+      ],
+      "description": "Set HTML table tag attributes (e.g., width, border)",
+      "args": {
+        "name": "text"
+      }
+    },
+    {
+      "name": [
+        "-x",
+        "--expanded"
+      ],
+      "description": "Turn on expanded table output"
+    },
+    {
+      "name": [
+        "-z",
+        "--field-separator-zero"
+      ],
+      "description": "Set field separator for unaligned output to zero byte"
+    },
+    {
+      "name": [
+        "-0",
+        "--record-separator-zero"
+      ],
+      "description": "Set record separator for unaligned output to zero byte"
+    },
+    {
+      "name": [
+        "-h",
+        "--host"
+      ],
+      "description": "Database server host or socket directory",
+      "args": {
+        "name": "hostname"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--port"
+      ],
+      "description": "Database server port",
+      "args": {
+        "name": "port"
+      }
+    },
+    {
+      "name": [
+        "-U",
+        "--username"
+      ],
+      "description": "Database user name",
+      "args": {
+        "name": "username"
+      }
+    },
+    {
+      "name": [
+        "-w",
+        "--no-password"
+      ],
+      "description": "Never prompt for password"
+    },
+    {
+      "name": [
+        "-W",
+        "--password"
+      ],
+      "description": "Force password prompt (should happen automatically)"
+    }
+  ],
+  "args": [
+    {
+      "name": "dbname",
+      "isOptional": true
+    },
+    {
+      "name": "username",
+      "isOptional": true
+    }
+  ]
+}

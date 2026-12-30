@@ -1,0 +1,9 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ansible-core"
+  ],
+  "description": "Run a module on a group of hosts",
+  "depth": 0,
+  "install": "printf '#!/bin/sh\\nLC_ALL=C.UTF-8 exec /usr/bin/%s \"$@\"\\n' ansible > /usr/local/bin/ansible && chmod +x /usr/local/bin/ansible"
+}

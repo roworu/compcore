@@ -1,0 +1,8 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "ansible-core"
+  ],
+  "description": "Show and create the Ansible configuration",
+  "install": "printf '#!/bin/sh\\nLC_ALL=C.UTF-8 exec /usr/bin/%s \"$@\"\\n' ansible-config > /usr/local/bin/ansible-config && chmod +x /usr/local/bin/ansible-config"
+}

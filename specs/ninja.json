@@ -1,0 +1,90 @@
+{
+  "name": "ninja",
+  "description": "Small build system with a focus on speed",
+  "options": [
+    {
+      "name": "--version",
+      "description": "Print ninja version (\"1.13.2\")"
+    },
+    {
+      "name": [
+        "-v",
+        "--verbose"
+      ],
+      "description": "Show all command lines while building"
+    },
+    {
+      "name": "--quiet",
+      "description": "Don't show progress status, just command output"
+    },
+    {
+      "name": "-C",
+      "description": "Change to DIR before doing anything else",
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "-f",
+      "description": "Specify input build file [default=build.ninja]",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-j",
+      "description": "Run N jobs in parallel (0 means infinity) [default=14 on this system]",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "-k",
+      "description": "Keep going until N jobs fail (0 means infinity) [default=1]",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "-l",
+      "description": "Do not start new jobs if the load average is greater than N",
+      "args": {
+        "name": "n"
+      }
+    },
+    {
+      "name": "-n",
+      "description": "Dry run (don't run commands but act like they succeeded)"
+    },
+    {
+      "name": "-d",
+      "description": "Enable debugging (use '-d list' to list modes)",
+      "args": {
+        "name": "mode"
+      }
+    },
+    {
+      "name": "-t",
+      "description": "Run a subtool (use '-t list' to list subtools)",
+      "args": {
+        "name": "tool"
+      }
+    },
+    {
+      "name": "-w",
+      "description": "Adjust warnings (use '-w list' to list warnings)",
+      "args": {
+        "name": "flag"
+      }
+    }
+  ],
+  "args": [
+    {
+      "name": "targets",
+      "isOptional": true,
+      "isVariadic": true
+    }
+  ]
+}

@@ -8,6 +8,8 @@
 - list what is run often and recently first, most of all in this folder or repository, the frontend sends the history (`history` record)
 - complete variables, `$HO` to `$HOME`, the frontend sends the unexported ones (`variables` record)
 - complete the scripts of `package.json` for npm, pnpm, yarn and bun
+- add 27 specs: gcloud, az, ansible, psql, pg_dump, mysql, sqlite3, redis-cli, ffmpeg, cmake, ninja, vim, nvim, gcc, clang, gdb, strace, just, poetry, pytest and more
+- read subcommands that argparse help lists as positional arguments
 
 ## 0.1.5 - 2026-12-22
 
