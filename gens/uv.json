@@ -133,6 +133,36 @@
       {
         "name": "python",
         "priority": 75
+      },
+      {
+        "name": "help",
+        "args": {
+          "name": "command",
+          "suggestions": [
+            "auth",
+            "run",
+            "init",
+            "add",
+            "remove",
+            "version",
+            "sync",
+            "lock",
+            "export",
+            "tree",
+            "format",
+            "check",
+            "audit",
+            "tool",
+            "python",
+            "pip",
+            "venv",
+            "build",
+            "publish",
+            "workspace",
+            "cache",
+            "self"
+          ]
+        }
       }
     ],
     "options": [

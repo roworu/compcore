@@ -17,7 +17,7 @@ use compcore_spec::{
 use serde::{Deserialize, Serialize};
 
 // bump when the help parser changes, old cache files then stop being read
-const VERSION: u32 = 4;
+const VERSION: u32 = 5;
 const TIMEOUT: Duration = Duration::from_millis(1000);
 const MAX_BYTES: usize = 256 * 1024;
 // a command with more subcommands than this gets help for the first few only

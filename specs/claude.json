@@ -1,1639 +1,2653 @@
 {
- "name": "claude",
- "description": "Anthropic's agentic coding tool",
- "subcommands": [
-  {
-   "name": "agents",
-   "description": "Manage background agents",
-   "priority": 76,
-   "options": [
+  "name": "claude",
+  "description": "Anthropic's agentic coding tool",
+  "subcommands": [
     {
-     "name": "--add-dir",
-     "description": "Additional directory to allow tool access to in dispatched sessions (repeatable)",
-     "args": {
-      "name": "directory",
-      "template": "folders"
-     }
-    },
-    {
-     "name": "--agent",
-     "description": "Default agent for sessions dispatched from agent view",
-     "args": {
-      "name": "agent"
-     }
-    },
-    {
-     "name": "--all",
-     "description": "With --json: also include completed background sessions"
-    },
-    {
-     "name": "--allow-dangerously-skip-permissions",
-     "description": "Make bypass-permissions mode available to dispatched sessions without defaulting to it"
-    },
-    {
-     "name": "--cwd",
-     "description": "Show only background sessions started under <path>",
-     "args": {
-      "name": "path",
-      "template": "filepaths"
-     }
-    },
-    {
-     "name": "--dangerously-skip-permissions",
-     "description": "Alias for --permission-mode bypassPermissions"
-    },
-    {
-     "name": "--effort",
-     "description": "Default effort level for sessions dispatched from agent view",
-     "args": {
-      "name": "level",
-      "suggestions": [
-       "low",
-       "medium",
-       "high",
-       "xhigh",
-       "max"
+      "name": "accept-program",
+      "description": "Let Claude Code run a moved or newly installed program, such as git or bwrap",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        }
+      ],
+      "args": [
+        {
+          "name": "accept-program"
+        },
+        {
+          "name": "path",
+          "template": "filepaths",
+          "isOptional": true
+        }
       ]
-     }
     },
     {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
+      "name": "agents",
+      "description": "Manage background agents",
+      "options": [
+        {
+          "name": "--add-dir",
+          "description": "Another directory Claude can access in dispatched sessions (repeatable)",
+          "args": {
+            "name": "directory",
+            "template": "folders"
+          }
+        },
+        {
+          "name": "--agent",
+          "description": "Default agent for sessions dispatched from agent view",
+          "args": {
+            "name": "agent"
+          }
+        },
+        {
+          "name": "--all",
+          "description": "With --json: also include completed background sessions"
+        },
+        {
+          "name": "--allow-dangerously-skip-permissions",
+          "description": "Make bypass-permissions mode available to dispatched sessions without defaulting to it"
+        },
+        {
+          "name": "--cwd",
+          "description": "Show only background sessions started under <path>",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--dangerously-skip-permissions",
+          "description": "Alias for --permission-mode bypassPermissions"
+        },
+        {
+          "name": "--effort",
+          "description": "Default effort level for sessions dispatched from agent view",
+          "args": {
+            "name": "level",
+            "suggestions": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        },
+        {
+          "name": "--json",
+          "description": "Print active sessions (interactive and background) as a JSON array and exit (for scripts"
+        },
+        {
+          "name": "--mcp-config",
+          "description": "MCP server configuration to apply to dispatched sessions (repeatable)",
+          "args": {
+            "name": "config",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--model",
+          "description": "Default model for sessions dispatched from agent view",
+          "args": {
+            "name": "model",
+            "suggestions": [
+              "fable",
+              "opus",
+              "sonnet",
+              "haiku"
+            ]
+          }
+        },
+        {
+          "name": "--permission-mode",
+          "description": "Default permission mode for sessions dispatched from agent view",
+          "args": {
+            "name": "mode",
+            "suggestions": [
+              "acceptEdits",
+              "auto",
+              "bypassPermissions",
+              "manual",
+              "dontAsk",
+              "plan"
+            ]
+          }
+        },
+        {
+          "name": "--plugin-dir",
+          "description": "Load plugins from this directory for the agent view and dispatched sessions",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": "--restricted",
+          "description": "Start dispatched sessions in restricted mode"
+        },
+        {
+          "name": "--setting-sources",
+          "description": "Comma-separated list of setting sources to load (user, project, local)",
+          "args": {
+            "name": "sources"
+          }
+        },
+        {
+          "name": "--settings",
+          "description": "Settings file or JSON string to apply to the agent view and dispatched sessions",
+          "args": {
+            "name": "file-or-json"
+          }
+        },
+        {
+          "name": "--strict-mcp-config",
+          "description": "Only use built-in MCP servers and those from --mcp-config in dispatched sessions"
+        }
+      ],
+      "args": [
+        {
+          "name": "agents"
+        }
+      ],
+      "priority": 76
     },
     {
-     "name": "--json",
-     "description": "Print active sessions (interactive and background) as a JSON array and exit (for scripting"
-    },
-    {
-     "name": "--mcp-config",
-     "description": "MCP server configuration to apply to dispatched sessions (repeatable)",
-     "args": {
-      "name": "config",
-      "template": "filepaths"
-     }
-    },
-    {
-     "name": "--model",
-     "description": "Default model for sessions dispatched from agent view",
-     "args": {
-      "name": "model",
-      "suggestions": [
-       "fable",
-       "opus",
-       "sonnet",
-       "haiku"
+      "name": "attach",
+      "description": "Open a background session in this terminal. <id> is the short id that `claude --bg` prints and `claude agents` lists",
+      "args": [
+        {
+          "name": "attach"
+        }
       ]
-     }
     },
     {
-     "name": "--permission-mode",
-     "description": "Default permission mode for sessions dispatched from agent view",
-     "args": {
-      "name": "mode",
-      "suggestions": [
-       "acceptEdits",
-       "auto",
-       "bypassPermissions",
-       "manual",
-       "dontAsk",
-       "plan"
+      "name": "auth",
+      "description": "Manage authentication",
+      "subcommands": [
+        {
+          "name": "help",
+          "description": "Display help for command",
+          "subcommands": [
+            {
+              "name": "help",
+              "description": "Display help for command"
+            },
+            {
+              "name": "login",
+              "description": "Sign in to your Anthropic account"
+            },
+            {
+              "name": "logout",
+              "description": "Log out from your Anthropic account"
+            },
+            {
+              "name": "status",
+              "description": "Show authentication status"
+            }
+          ],
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "auth"
+            }
+          ]
+        },
+        {
+          "name": "login",
+          "description": "Sign in to your Anthropic account",
+          "options": [
+            {
+              "name": "--claudeai",
+              "description": "Use Claude subscription"
+            },
+            {
+              "name": "--console",
+              "description": "Use Anthropic Console (API usage billing) instead of Claude subscription"
+            },
+            {
+              "name": "--email",
+              "description": "Fill in the email address on the login page",
+              "args": {
+                "name": "email"
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--sso",
+              "description": "Log in with SSO"
+            }
+          ],
+          "args": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "login"
+            }
+          ]
+        },
+        {
+          "name": "logout",
+          "description": "Log out from your Anthropic account",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "logout"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "description": "Show authentication status",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--json",
+              "description": "Output as JSON"
+            },
+            {
+              "name": "--text",
+              "description": "Output as plain text"
+            }
+          ],
+          "args": [
+            {
+              "name": "auth"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        }
+      ],
+      "args": [
+        {
+          "name": "auth"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "auto-mode",
+      "description": "Inspect or reset auto mode configuration",
+      "subcommands": [
+        {
+          "name": "config",
+          "description": "Print the auto mode config in use as JSON: your settings where set, defaults otherwise",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "auto-mode"
+            },
+            {
+              "name": "config",
+              "template": "filepaths"
+            }
+          ]
+        },
+        {
+          "name": "critique",
+          "description": "Get AI feedback on your custom auto mode rules",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--model",
+              "description": "Model to use",
+              "args": {
+                "name": "model",
+                "suggestions": [
+                  "fable",
+                  "opus",
+                  "sonnet",
+                  "haiku"
+                ]
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "auto-mode"
+            },
+            {
+              "name": "critique"
+            }
+          ]
+        },
+        {
+          "name": "defaults",
+          "description": "Print the default auto mode environment, allow, soft_deny, and hard_deny rules as JSON",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--label",
+              "description": "Show only rules whose label starts with this prefix (case-insensitive)",
+              "args": {
+                "name": "prefix"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "auto-mode"
+            },
+            {
+              "name": "defaults"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command",
+          "subcommands": [
+            {
+              "name": "config",
+              "description": "Print the auto mode config in use as JSON: your settings where set, defaults otherwise"
+            },
+            {
+              "name": "critique",
+              "description": "Get AI feedback on your custom auto mode rules"
+            },
+            {
+              "name": "defaults",
+              "description": "Print the default auto mode environment, allow, soft_deny, and hard_deny rules as JSON"
+            },
+            {
+              "name": "help",
+              "description": "Display help for command"
+            },
+            {
+              "name": "reset",
+              "description": "Reset auto mode to its defaults by removing the autoMode section from your user settings file"
+            }
+          ],
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "auto-mode"
+            }
+          ]
+        },
+        {
+          "name": "reset",
+          "description": "Reset auto mode to its defaults by removing the autoMode section from your user settings file",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": [
+                "-y",
+                "--yes"
+              ],
+              "description": "Skip the confirmation prompt"
+            }
+          ],
+          "args": [
+            {
+              "name": "auto-mode"
+            },
+            {
+              "name": "reset"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        }
+      ],
+      "args": [
+        {
+          "name": "auto-mode"
+        }
       ]
-     }
     },
     {
-     "name": "--plugin-dir",
-     "description": "Load plugins from specified directory for the agent view and dispatched sessions",
-     "args": {
-      "name": "path",
-      "template": "filepaths"
-     }
+      "name": "doctor",
+      "description": "Check the health of your Claude Code installation",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        }
+      ],
+      "args": [
+        {
+          "name": "doctor"
+        }
+      ],
+      "priority": 75
     },
     {
-     "name": "--restricted",
-     "description": "Start dispatched sessions in restricted mode"
+      "name": "gateway",
+      "description": "Run the enterprise auth/telemetry gateway",
+      "options": [
+        {
+          "name": "--check",
+          "description": "Run these checks (comma or space-separated) and exit without starting",
+          "args": {
+            "name": "checks",
+            "isVariadic": true
+          }
+        },
+        {
+          "name": "--config",
+          "description": "Path to gateway YAML config",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        }
+      ],
+      "args": [
+        {
+          "name": "gateway"
+        }
+      ]
     },
     {
-     "name": "--setting-sources",
-     "description": "Comma-separated list of setting sources to load (user, project, local)",
-     "args": {
-      "name": "sources"
-     }
+      "name": "import",
+      "description": "Import config from another AI coding agent into Claude Code",
+      "options": [
+        {
+          "name": "--dry-run",
+          "description": "Show what would be imported without writing anything"
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        },
+        {
+          "name": "--yes",
+          "description": "Skip the interactive picker"
+        }
+      ],
+      "args": [
+        {
+          "name": "source",
+          "description": "Which agent to import from (codex, gemini, cursor)",
+          "template": "filepaths"
+        }
+      ]
     },
     {
-     "name": "--settings",
-     "description": "Settings file or JSON string to apply to the agent view and dispatched sessions",
-     "args": {
-      "name": "file-or-json"
-     }
+      "name": "install",
+      "description": "Install the Claude Code native build",
+      "options": [
+        {
+          "name": "--force",
+          "description": "Install even if already installed"
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        }
+      ],
+      "args": [
+        {
+          "name": "install"
+        },
+        {
+          "name": "target",
+          "template": "filepaths",
+          "isOptional": true
+        }
+      ]
     },
     {
-     "name": "--strict-mcp-config",
-     "description": "Only use MCP servers from --mcp-config in dispatched sessions"
+      "name": "logs",
+      "description": "Print a background session's recent terminal output",
+      "args": [
+        {
+          "name": "logs"
+        }
+      ]
+    },
+    {
+      "name": "mcp",
+      "description": "Configure and manage MCP servers",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "Add an MCP server",
+          "options": [
+            {
+              "name": "--callback-port",
+              "description": "Fixed port for OAuth callback (for servers requiring pre-registered redirect URIs)",
+              "args": {
+                "name": "port"
+              }
+            },
+            {
+              "name": "--client-id",
+              "description": "OAuth client ID for HTTP/SSE servers",
+              "args": {
+                "name": "clientid"
+              }
+            },
+            {
+              "name": "--client-secret",
+              "description": "Prompt for OAuth client secret (or set MCP_CLIENT_SECRET env var)"
+            },
+            {
+              "name": [
+                "-e",
+                "--env"
+              ],
+              "description": "Set environment variables (e.g. -e KEY=value)",
+              "args": {
+                "name": "env",
+                "isVariadic": true
+              }
+            },
+            {
+              "name": [
+                "-H",
+                "--header"
+              ],
+              "description": "Set headers for HTTP/SSE servers, repeat for more (e.g. -H \"X-Api-Key: abc123\")",
+              "args": {
+                "name": "header",
+                "isVariadic": true
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": [
+                "-s",
+                "--scope"
+              ],
+              "description": "Configuration scope (local, user, or project)",
+              "args": {
+                "name": "scope"
+              }
+            },
+            {
+              "name": [
+                "-t",
+                "--transport"
+              ],
+              "description": "Transport type (stdio, sse, http)",
+              "args": {
+                "name": "transport"
+              }
+            },
+            {
+              "name": "--web",
+              "description": "Add the server to claude.ai as a connector, not to your Claude Code config (needs a claude.ai sign-in on a paid plan)"
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            },
+            {
+              "name": "add"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "commandorurl"
+            }
+          ]
+        },
+        {
+          "name": "add-from-claude-desktop",
+          "description": "Import MCP servers from Claude Desktop (Mac and WSL only)",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": [
+                "-s",
+                "--scope"
+              ],
+              "description": "Configuration scope (local, user, or project)",
+              "args": {
+                "name": "scope"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            },
+            {
+              "name": "add-from-claude-desktop"
+            }
+          ]
+        },
+        {
+          "name": "add-json",
+          "description": "Add an MCP server (stdio, SSE, HTTP, or WebSocket) with a JSON string, or - to read it from stdin",
+          "options": [
+            {
+              "name": "--client-secret",
+              "description": "Prompt for OAuth client secret (or set MCP_CLIENT_SECRET env var)"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": [
+                "-s",
+                "--scope"
+              ],
+              "description": "Configuration scope (local, user, or project)",
+              "args": {
+                "name": "scope"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            },
+            {
+              "name": "add-json"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "json"
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "Get details about an MCP server",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            },
+            {
+              "name": "get"
+            },
+            {
+              "name": "name"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command",
+          "subcommands": [
+            {
+              "name": "add",
+              "description": "Add an MCP server"
+            },
+            {
+              "name": "add-from-claude-desktop",
+              "description": "Import MCP servers from Claude Desktop (Mac and WSL only)"
+            },
+            {
+              "name": "add-json",
+              "description": "Add an MCP server (stdio, SSE, HTTP, or WebSocket) with a JSON string, or - to read it from stdin"
+            },
+            {
+              "name": "get",
+              "description": "Get details about an MCP server"
+            },
+            {
+              "name": "help",
+              "description": "Display help for command"
+            },
+            {
+              "name": "list",
+              "description": "List configured MCP servers"
+            },
+            {
+              "name": "login",
+              "description": "Authenticate with an MCP server (HTTP, SSE, or claude.ai connector)"
+            },
+            {
+              "name": "logout",
+              "description": "Clear stored OAuth credentials for an MCP server"
+            },
+            {
+              "name": "remove",
+              "description": "Remove an MCP server"
+            },
+            {
+              "name": "reset-project-choices",
+              "description": "Reset all approved and rejected project-scoped (.mcp.json) servers within this project"
+            },
+            {
+              "name": "serve",
+              "description": "Start the Claude Code MCP server"
+            }
+          ],
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "List configured MCP servers",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            },
+            {
+              "name": "list"
+            }
+          ]
+        },
+        {
+          "name": "login",
+          "description": "Authenticate with an MCP server (HTTP, SSE, or claude.ai connector)",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--no-browser",
+              "description": "Print the authorization URL instead of opening a browser (for SSH or no-browser sessions — paste the redirect URL back when prompted)"
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            },
+            {
+              "name": "login"
+            },
+            {
+              "name": "name"
+            }
+          ]
+        },
+        {
+          "name": "logout",
+          "description": "Clear stored OAuth credentials for an MCP server",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            },
+            {
+              "name": "logout"
+            },
+            {
+              "name": "name"
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "Remove an MCP server",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": [
+                "-s",
+                "--scope"
+              ],
+              "description": "Configuration scope (local, user, or project)",
+              "args": {
+                "name": "scope"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            },
+            {
+              "name": "remove"
+            },
+            {
+              "name": "name"
+            }
+          ]
+        },
+        {
+          "name": "reset-project-choices",
+          "description": "Reset all approved and rejected project-scoped (.mcp.json) servers within this project",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            },
+            {
+              "name": "reset-project-choices"
+            }
+          ]
+        },
+        {
+          "name": "serve",
+          "description": "Start the Claude Code MCP server",
+          "options": [
+            {
+              "name": [
+                "-d",
+                "--debug"
+              ],
+              "description": "Enable debug mode"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--verbose",
+              "description": "Override the verbose setting"
+            }
+          ],
+          "args": [
+            {
+              "name": "mcp"
+            },
+            {
+              "name": "serve"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        }
+      ],
+      "args": [
+        {
+          "name": "mcp"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": [
+        "plugin",
+        "plugins"
+      ],
+      "description": "Manage Claude Code plugins",
+      "subcommands": [
+        {
+          "name": "configure",
+          "description": "Show a plugin's options and which are unset, or save values from stdin with --values-stdin",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--json",
+              "description": "Output as JSON"
+            },
+            {
+              "name": "--values-stdin",
+              "description": "Read option values from stdin as a JSON object of single-line strings"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "configure"
+            },
+            {
+              "name": "plugin"
+            }
+          ]
+        },
+        {
+          "name": "details",
+          "description": "Show a plugin's component inventory and projected token cost",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "details"
+            },
+            {
+              "name": "name"
+            }
+          ]
+        },
+        {
+          "name": "disable",
+          "description": "Disable an enabled plugin",
+          "options": [
+            {
+              "name": [
+                "-a",
+                "--all"
+              ],
+              "description": "Disable all enabled plugins, except built-ins that are on by default"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--json",
+              "description": "Print one machine-readable result line on stdout instead of the human message (same exit codes)"
+            },
+            {
+              "name": [
+                "-s",
+                "--scope"
+              ],
+              "description": "Installation scope: user, project, local",
+              "args": {
+                "name": "scope"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "disable"
+            },
+            {
+              "name": "plugin",
+              "isOptional": true
+            }
+          ]
+        },
+        {
+          "name": "enable",
+          "description": "Enable a disabled plugin",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--json",
+              "description": "Print one machine-readable result line on stdout instead of the human message (same exit codes)"
+            },
+            {
+              "name": [
+                "-s",
+                "--scope"
+              ],
+              "description": "Installation scope: user, project, local",
+              "args": {
+                "name": "scope"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "enable"
+            },
+            {
+              "name": "plugin"
+            }
+          ]
+        },
+        {
+          "name": "eval",
+          "description": "Run eval cases (<eval dir>/**/case.yaml or prompt.md + graders/*.md",
+          "subcommands": [
+            {
+              "name": "init",
+              "description": "Author an eval suite under the eval dir (evals/ unless --eval-dir or the manifest says otherwise) via an interview that sources inputs and designs graders"
+            }
+          ],
+          "options": [
+            {
+              "name": "--ablation",
+              "description": "Run a no-plugin baseline arm and report the score delta (none | with-without",
+              "args": {
+                "name": "mode"
+              }
+            },
+            {
+              "name": "--allow-real-servers",
+              "description": "With --mocks record: also start the plugin's REAL MCP server processes for servers that have no mock (they run as you, outside the OS sandbox that confines shell tools"
+            },
+            {
+              "name": "--allow-tools",
+              "description": "Operator grant for gated tools (Bash, Write, Edit, WebFetch, mcp__*)",
+              "args": {
+                "name": "tools",
+                "isVariadic": true
+              }
+            },
+            {
+              "name": "--case",
+              "description": "Filter cases by name glob",
+              "args": {
+                "name": "glob"
+              }
+            },
+            {
+              "name": [
+                "-j",
+                "--concurrency"
+              ],
+              "description": "Run up to <n> agent runs at once (1-8",
+              "args": {
+                "name": "n"
+              }
+            },
+            {
+              "name": "--disallow-tools",
+              "description": "Built-in tools to keep from Claude in every case, even if granted (e.g",
+              "args": {
+                "name": "tools",
+                "isVariadic": true
+              }
+            },
+            {
+              "name": "--eval-dir",
+              "description": "Directory name (below the plugin) that holds the eval cases",
+              "args": {
+                "name": "dir",
+                "template": "folders"
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--json",
+              "description": "Print the full run result (prompts, graders, per-run scores) as JSON to stdout, or write it to this .json file",
+              "args": {
+                "name": "path",
+                "template": "filepaths",
+                "isOptional": true
+              }
+            },
+            {
+              "name": "--judge-model",
+              "description": "Override LLM-grader model",
+              "args": {
+                "name": "model"
+              }
+            },
+            {
+              "name": "--keep-temp",
+              "description": "Keep scaffold directories for debugging"
+            },
+            {
+              "name": "--max-cost-usd",
+              "description": "Optional hard cost ceiling",
+              "args": {
+                "name": "usd"
+              }
+            },
+            {
+              "name": "--mocks",
+              "description": "Mock stand-ins for MCP servers, from <eval dir>/mocks/ (record | off",
+              "args": {
+                "name": "mode"
+              }
+            },
+            {
+              "name": "--model",
+              "description": "Override model for all cases",
+              "args": {
+                "name": "model",
+                "suggestions": [
+                  "fable",
+                  "opus",
+                  "sonnet",
+                  "haiku"
+                ]
+              }
+            },
+            {
+              "name": "--no-publish",
+              "description": "Keep the HTML report local only"
+            },
+            {
+              "name": "--no-scaffold",
+              "description": "Explicitly skip scaffold_script"
+            },
+            {
+              "name": "--output-dir",
+              "description": "Directory for aggregate-result.json",
+              "args": {
+                "name": "dir",
+                "template": "folders"
+              }
+            },
+            {
+              "name": "--publish-report",
+              "description": "Also require publishing the report to claude.ai (already the default when your account supports it)"
+            },
+            {
+              "name": "--report",
+              "description": "Write the self-contained HTML report (scores, prompts, grader verdicts) to <path> instead of the results dir",
+              "args": {
+                "name": "path",
+                "template": "filepaths"
+              }
+            },
+            {
+              "name": "--runs",
+              "description": "Override per-case runs",
+              "args": {
+                "name": "n"
+              }
+            },
+            {
+              "name": "--scaffold",
+              "description": "Run each case's scaffold_script (runs author-supplied bash as you"
+            },
+            {
+              "name": "--tag",
+              "description": "Filter cases by tag (repeatable)",
+              "args": {
+                "name": "tag",
+                "isVariadic": true
+              }
+            },
+            {
+              "name": "--threshold",
+              "description": "Exit 1 if any case score is below this threshold",
+              "args": {
+                "name": "value"
+              }
+            },
+            {
+              "name": "--trust-plugin",
+              "description": "Assert that you trust this plugin's code and eval suite, and skip the first-run trust prompt (for CI"
+            },
+            {
+              "name": "--verbose",
+              "description": "Log per-message trace events to the debug log (use --debug-file to read them)"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "eval"
+            },
+            {
+              "name": "target",
+              "template": "filepaths",
+              "isOptional": true
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command",
+          "subcommands": [
+            {
+              "name": "configure",
+              "description": "Show a plugin's options and which are unset, or save values from stdin with --values-stdin"
+            },
+            {
+              "name": "details",
+              "description": "Show a plugin's component inventory and projected token cost"
+            },
+            {
+              "name": "disable",
+              "description": "Disable an enabled plugin"
+            },
+            {
+              "name": "enable",
+              "description": "Enable a disabled plugin"
+            },
+            {
+              "name": "eval",
+              "description": "Run eval cases (<eval dir>/**/case.yaml or prompt.md + graders/*.md"
+            },
+            {
+              "name": "help",
+              "description": "Display help for command"
+            },
+            {
+              "name": "init",
+              "description": "Scaffold a new plugin at ~/.claude/skills/<name>/ (auto-loads next session as <name>@skills-dir)"
+            },
+            {
+              "name": "install",
+              "description": "Install a plugin from available marketplaces (use plugin@marketplace for specific marketplace)"
+            },
+            {
+              "name": "list",
+              "description": "List installed plugins"
+            },
+            {
+              "name": "marketplace",
+              "description": "Manage Claude Code marketplaces"
+            },
+            {
+              "name": "prune",
+              "description": "Remove auto-installed dependencies that are no longer needed"
+            },
+            {
+              "name": "restore-set-aside",
+              "description": "Give a plugin id back the options and secrets set aside when a marketplace your organization declares replaced another source"
+            },
+            {
+              "name": "tag",
+              "description": "Create a {name}--v{version} git tag for a plugin release, validating that plugin.json and any enclosing marketplace entry agree"
+            },
+            {
+              "name": "test",
+              "description": "Run a mod's tests"
+            },
+            {
+              "name": "uninstall",
+              "description": "Uninstall an installed plugin"
+            },
+            {
+              "name": "update",
+              "description": "Update a plugin to the latest version (restart required to apply)"
+            },
+            {
+              "name": "validate",
+              "description": "Validate a plugin or marketplace manifest, or the skills, agents, and commands in a directory"
+            }
+          ],
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ]
+        },
+        {
+          "name": "init",
+          "description": "Scaffold a new plugin at ~/.claude/skills/<name>/ (auto-loads next session as <name>@skills-dir)",
+          "options": [
+            {
+              "name": "--author",
+              "description": "Author name",
+              "args": {
+                "name": "name"
+              }
+            },
+            {
+              "name": "--author-email",
+              "description": "Author email",
+              "args": {
+                "name": "email"
+              }
+            },
+            {
+              "name": "--description",
+              "description": "Manifest description",
+              "args": {
+                "name": "text"
+              }
+            },
+            {
+              "name": [
+                "-f",
+                "--force"
+              ],
+              "description": "Overwrite an existing .claude-plugin/ at the target"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--with",
+              "description": "Also scaffold: skills, agents, hooks, mcp, lsp, output-style, channel",
+              "args": {
+                "name": "components",
+                "isVariadic": true
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "name"
+            }
+          ]
+        },
+        {
+          "name": "install",
+          "description": "Install a plugin from available marketplaces (use plugin@marketplace for specific marketplace)",
+          "options": [
+            {
+              "name": "--accept-command",
+              "description": "Accept the marketplace-declared command (a command-source install, or the headersHelper that fetches the archive) whose sha256 a previous --json run reported as shownCommand.sha256",
+              "args": {
+                "name": "sha256"
+              }
+            },
+            {
+              "name": "--config",
+              "description": "Set a userConfig option declared in the plugin's manifest, or a bundled .mcpb server's own user_config field as <server>.<key>=<value> (a bare key works when only one bundled server declares it)",
+              "args": {
+                "name": "key"
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--json",
+              "description": "Print one machine-readable result line on stdout instead of the human message (same exit codes"
+            },
+            {
+              "name": "--marketplace",
+              "description": "Install <plugin> (its bare name) from the marketplace at this source: owner/repo, a git or https URL, or a path",
+              "args": {
+                "name": "source",
+                "template": "filepaths"
+              }
+            },
+            {
+              "name": [
+                "-s",
+                "--scope"
+              ],
+              "description": "Installation scope: user, project, or local",
+              "args": {
+                "name": "scope"
+              }
+            },
+            {
+              "name": [
+                "-y",
+                "--yes"
+              ],
+              "description": "Accept the displayed marketplace-declared command without the confirmation prompt — a plugin installed by running a command, or one whose archive is fetched through a headersHelper command (required when stdin or stdout is not a TTY)"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "plugin"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "List installed plugins",
+          "options": [
+            {
+              "name": "--available",
+              "description": "Include available plugins from marketplaces (requires --json)"
+            },
+            {
+              "name": "--data-size",
+              "description": "Measure each installed plugin's saved data directory, or only the named plugin's (requires --json)",
+              "args": {
+                "name": "plugin",
+                "isOptional": true
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--json",
+              "description": "Output as JSON"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "list"
+            }
+          ]
+        },
+        {
+          "name": "marketplace",
+          "description": "Manage Claude Code marketplaces",
+          "subcommands": [
+            {
+              "name": "add",
+              "description": "Add a marketplace from a URL, path, or GitHub repo"
+            },
+            {
+              "name": "help",
+              "description": "Display help for command"
+            },
+            {
+              "name": "list",
+              "description": "List all configured marketplaces"
+            },
+            {
+              "name": "remove",
+              "description": "Remove a configured marketplace"
+            },
+            {
+              "name": "update",
+              "description": "Update marketplace(s) from their source - updates all if no name specified"
+            }
+          ],
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "marketplace"
+            }
+          ]
+        },
+        {
+          "name": "prune",
+          "description": "Remove auto-installed dependencies that are no longer needed",
+          "options": [
+            {
+              "name": "--dry-run",
+              "description": "List what would be removed without removing"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": [
+                "-s",
+                "--scope"
+              ],
+              "description": "Prune at scope: user, project, or local",
+              "args": {
+                "name": "scope"
+              }
+            },
+            {
+              "name": [
+                "-y",
+                "--yes"
+              ],
+              "description": "Skip the confirmation prompt (required when input or output is piped or redirected)"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            }
+          ]
+        },
+        {
+          "name": "restore-set-aside",
+          "description": "Give a plugin id back the options and secrets set aside when a marketplace your organization declares replaced another source",
+          "options": [
+            {
+              "name": "--discard",
+              "description": "Delete what is set aside instead of restoring it"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "restore-set-aside"
+            },
+            {
+              "name": "plugin"
+            }
+          ]
+        },
+        {
+          "name": "tag",
+          "description": "Create a {name}--v{version} git tag for a plugin release, validating that plugin.json and any enclosing marketplace entry agree",
+          "options": [
+            {
+              "name": "--dry-run",
+              "description": "Print what would be tagged without creating it"
+            },
+            {
+              "name": [
+                "-f",
+                "--force"
+              ],
+              "description": "Skip the dirty-working-tree and tag-already-exists checks"
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": [
+                "-m",
+                "--message"
+              ],
+              "description": "Tag annotation message (use %s for the version)",
+              "args": {
+                "name": "msg"
+              }
+            },
+            {
+              "name": "--push",
+              "description": "Push the tag to --remote after creating it"
+            },
+            {
+              "name": "--remote",
+              "description": "Remote to push to with --push",
+              "args": {
+                "name": "name"
+              }
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "tag"
+            },
+            {
+              "name": "path",
+              "template": "filepaths",
+              "isOptional": true
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "description": "Run a mod's tests",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            }
+          ],
+          "args": [
+            {
+              "name": "dir",
+              "description": "The mod's folder",
+              "template": "folders"
+            }
+          ]
+        },
+        {
+          "name": "uninstall",
+          "description": "Uninstall an installed plugin",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--json",
+              "description": "Print one machine-readable result line on stdout instead of the human message (same exit codes"
+            },
+            {
+              "name": "--keep-data",
+              "description": "Preserve the plugin's persistent data directory (~/.claude/plugins/data/{id}/)"
+            },
+            {
+              "name": "--prune",
+              "description": "Also remove auto-installed dependencies that are no longer needed (requires -y in non-interactive contexts)"
+            },
+            {
+              "name": [
+                "-s",
+                "--scope"
+              ],
+              "description": "Uninstall from scope: user, project, or local",
+              "args": {
+                "name": "scope"
+              }
+            },
+            {
+              "name": [
+                "-y",
+                "--yes"
+              ],
+              "description": "Skip the --prune confirmation prompt (required when input or output is piped or redirected)"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "plugin"
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "Update a plugin to the latest version (restart required to apply)",
+          "options": [
+            {
+              "name": "--accept-command",
+              "description": "Accept the marketplace-declared command (a command-source install, or the headersHelper that fetches the archive) whose sha256 a previous --json run reported as shownCommand.sha256",
+              "args": {
+                "name": "sha256"
+              }
+            },
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--json",
+              "description": "Print one machine-readable result line on stdout instead of the human message (same exit codes"
+            },
+            {
+              "name": [
+                "-s",
+                "--scope"
+              ],
+              "description": "Installation scope: user, project, local, managed",
+              "args": {
+                "name": "scope"
+              }
+            },
+            {
+              "name": [
+                "-y",
+                "--yes"
+              ],
+              "description": "Accept the displayed marketplace-declared command without the confirmation prompt — a changed install command, or the headersHelper command that fetches its archive (required when stdin or stdout is not a TTY)"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "update"
+            },
+            {
+              "name": "plugin"
+            }
+          ]
+        },
+        {
+          "name": "validate",
+          "description": "Validate a plugin or marketplace manifest, or the skills, agents, and commands in a directory",
+          "options": [
+            {
+              "name": [
+                "-h",
+                "--help"
+              ],
+              "description": "Display help for command"
+            },
+            {
+              "name": "--json",
+              "description": "Output the validation report as JSON (same exit codes)"
+            },
+            {
+              "name": "--profile",
+              "description": "Also exit 1 when the plugin directory (the catalog that plugins are submitted to) would refuse a submission of the plugin on a check this command runs, such as a missing README, or when such a check could not be made: plugin.json lists more than 16 files for MCP servers or for hooks (16 of each are checked), or an MCP or hooks file is one these checks cannot use, such as one that is not valid JSON",
+              "args": {
+                "name": "name",
+                "suggestions": [
+                  "directory"
+                ]
+              }
+            },
+            {
+              "name": "--strict",
+              "description": "Treat warnings as errors (exit 1)"
+            }
+          ],
+          "args": [
+            {
+              "name": "plugin"
+            },
+            {
+              "name": "validate"
+            },
+            {
+              "name": "path",
+              "template": "filepaths"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "purge",
+      "description": "Delete a project's Claude Code data (transcripts, tasks, file history, and its entry in ~/.claude.json) from this computer only",
+      "options": [
+        {
+          "name": "--all",
+          "description": "Delete data for every project (can't be used with [path])"
+        },
+        {
+          "name": "--dry-run",
+          "description": "List what would be deleted without deleting anything"
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        },
+        {
+          "name": [
+            "-i",
+            "--interactive"
+          ],
+          "description": "Ask before deleting each item"
+        },
+        {
+          "name": [
+            "-y",
+            "--yes"
+          ],
+          "description": "Skip confirmation prompt"
+        }
+      ],
+      "args": [
+        {
+          "name": "purge"
+        },
+        {
+          "name": "path",
+          "template": "filepaths",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "respawn",
+      "description": "Restart a background session, or all of them with --all, so it runs the current Claude Code version",
+      "args": [
+        {
+          "name": "respawn"
+        }
+      ]
+    },
+    {
+      "name": "rm",
+      "description": "If it's safe, remove a background session from the list and delete its worktree",
+      "options": [
+        {
+          "name": "--discard-unpushed",
+          "description": "Also discard the worktree's unpushed commits (and any uncommitted changes) while it is still the same worktree at that commit — pass the value a previous 'claude rm <id>' reported",
+          "args": {
+            "name": "commit"
+          }
+        },
+        {
+          "name": "--force-remove-worktree",
+          "description": "Delete the worktree directory even though the WorktreeRemove hook or git couldn't remove it (its repository must list it as a worktree, or have dropped it in a removal that couldn't delete it",
+          "args": {
+            "name": "worktree-id"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "rm"
+        },
+        {
+          "name": "id"
+        },
+        {
+          "name": "commit"
+        },
+        {
+          "name": "worktree-id"
+        }
+      ]
+    },
+    {
+      "name": "setup-token",
+      "description": "Set up a long-lived authentication token (requires Claude subscription)",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        }
+      ],
+      "args": [
+        {
+          "name": "setup-token"
+        }
+      ]
+    },
+    {
+      "name": [
+        "stop",
+        "kill"
+      ],
+      "description": "Stop a background session",
+      "args": [
+        {
+          "name": "stop"
+        },
+        {
+          "name": "id"
+        }
+      ]
+    },
+    {
+      "name": "ultrareview",
+      "description": "Run a cloud-hosted multi-agent code review of the current branch (or a PR number / base branch) and print the findings",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        },
+        {
+          "name": "--json",
+          "description": "Print the raw bugs.json payload instead of formatted findings"
+        },
+        {
+          "name": "--no-post",
+          "description": "Don't post the findings to the PR (the default)"
+        },
+        {
+          "name": "--post",
+          "description": "Post the finished review's findings to the PR as you (PR targets only"
+        },
+        {
+          "name": "--timeout",
+          "description": "Maximum minutes to wait for the review to finish",
+          "args": {
+            "name": "minutes"
+          }
+        },
+        {
+          "name": "--trust-workspace",
+          "description": "Trust the current folder for this run only, without asking (for scripts and CI)"
+        }
+      ],
+      "args": [
+        {
+          "name": "ultrareview"
+        },
+        {
+          "name": "target",
+          "template": "filepaths",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": [
+        "update",
+        "upgrade"
+      ],
+      "description": "Check for updates and install if available",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Display help for command"
+        }
+      ],
+      "priority": 75
     }
-   ]
-  },
-  {
-   "name": "attach",
-   "description": "Open a background session in this terminal. <id> is the short id that `claude --bg` prints and `claude agents` lists"
-  },
-  {
-   "name": "auth",
-   "description": "Manage authentication",
-   "priority": 76,
-   "options": [
+  ],
+  "options": [
     {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    }
-   ],
-   "subcommands": [
-    {
-     "name": "login",
-     "description": "Sign in to your Anthropic account",
-     "options": [
-      {
-       "name": "--claudeai",
-       "description": "Use Claude subscription (default)"
-      },
-      {
-       "name": "--console",
-       "description": "Use Anthropic Console (API usage billing) instead of Claude subscription"
-      },
-      {
-       "name": "--email",
-       "description": "Pre-populate email address on the login page",
-       "args": {
-        "name": "email"
-       }
-      },
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--sso",
-       "description": "Force SSO login flow"
+      "name": "--add-dir",
+      "description": "More directories Claude can access",
+      "args": {
+        "name": "directories",
+        "isVariadic": true
       }
-     ]
     },
     {
-     "name": "logout",
-     "description": "Log out from your Anthropic account",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
+      "name": "--agent",
+      "description": "Agent for the current session",
+      "args": {
+        "name": "agent"
       }
-     ]
     },
     {
-     "name": "status",
-     "description": "Show authentication status",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--json",
-       "description": "Output as JSON (default)"
-      },
-      {
-       "name": "--text",
-       "description": "Output as human-readable text"
+      "name": "--agents",
+      "description": "JSON object defining custom agents, or with --print the path to a file that holds one (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer\"}}')",
+      "args": {
+        "name": "json-or-file",
+        "template": "filepaths"
       }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "auto-mode",
-   "description": "Inspect or reset auto mode classifier configuration",
-   "options": [
+    },
     {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    }
-   ],
-   "subcommands": [
+      "name": "--allow-account-switch",
+      "description": "When resuming, let your current sign-in continue a session that was started with another account or an API key (only works with --print)"
+    },
     {
-     "name": "config",
-     "description": "Print the effective auto mode config as JSON: your settings where set, defaults otherwise",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
+      "name": "--allow-dangerously-skip-permissions",
+      "description": "Enable bypassing all permission checks as an option, without it being enabled by default"
+    },
+    {
+      "name": [
+        "--allowedTools",
+        "--allowed-tools"
+      ],
+      "description": "Comma or space-separated list of tool names to allow (e.g. \"Bash(git *) Edit\")",
+      "args": {
+        "name": "tools",
+        "isVariadic": true
       }
-     ]
     },
     {
-     "name": "critique",
-     "description": "Get AI feedback on your custom auto mode rules",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--model",
-       "description": "Override which model is used",
-       "args": {
-        "name": "model"
-       }
+      "name": "--append-system-prompt",
+      "description": "Add text to the end of the default system prompt",
+      "args": {
+        "name": "prompt"
       }
-     ]
     },
     {
-     "name": "defaults",
-     "description": "Print the default auto mode environment, allow, soft_deny, and hard_deny rules as JSON",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--label",
-       "description": "Show only rules whose label starts with this prefix (case-insensitive)",
-       "args": {
-        "name": "prefix"
-       }
+      "name": "--autocompact",
+      "description": "Auto-compact window size (auto, or at least 100k tokens)",
+      "args": {
+        "name": "auto",
+        "suggestions": [
+          "auto",
+          "tokens"
+        ]
       }
-     ]
     },
     {
-     "name": "reset",
-     "description": "Reset auto mode configuration to the shipped defaults by removing the autoMode section from your user settings file",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": [
-        "-y",
-        "--yes"
-       ],
-       "description": "Skip the confirmation prompt"
+      "name": "--ax-screen-reader",
+      "description": "Render screen-reader friendly output (flat text, no decorative borders or animations)"
+    },
+    {
+      "name": [
+        "--bg",
+        "--background"
+      ],
+      "description": "Start the session in the background and return immediately"
+    },
+    {
+      "name": "--bare",
+      "description": "Minimal mode: skip hooks (those defined in settings and by installed plugins"
+    },
+    {
+      "name": "--betas",
+      "description": "Beta headers to include in API requests (API key users only)",
+      "args": {
+        "name": "betas",
+        "isVariadic": true
       }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "doctor",
-   "description": "Check the health of your Claude Code installation",
-   "priority": 75,
-   "options": [
-    {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    }
-   ]
-  },
-  {
-   "name": "gateway",
-   "description": "Run the enterprise auth/telemetry gateway",
-   "options": [
-    {
-     "name": "--config",
-     "description": "Path to gateway YAML config",
-     "args": {
-      "name": "path",
-      "template": "filepaths"
-     }
     },
     {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    }
-   ]
-  },
-  {
-   "name": "import",
-   "description": "Import config from another AI coding agent into Claude Code",
-   "options": [
-    {
-     "name": "--dry-run",
-     "description": "Show what would be imported without writing anything"
+      "name": "--brief",
+      "description": "Turn on the SendUserMessage tool, which Claude uses to message you"
     },
     {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
+      "name": "--chrome",
+      "description": "Turn on Claude in Chrome"
     },
     {
-     "name": "--yes",
-     "description": "Skip the interactive picker"
-    }
-   ]
-  },
-  {
-   "name": "install",
-   "description": "Install Claude Code native build",
-   "options": [
-    {
-     "name": "--force",
-     "description": "Force installation even if already installed"
-    },
-    {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    }
-   ]
-  },
-  {
-   "name": "logs",
-   "description": "Print a background session's recent terminal output"
-  },
-  {
-   "name": "mcp",
-   "description": "Configure and manage MCP servers",
-   "priority": 76,
-   "options": [
-    {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    }
-   ],
-   "subcommands": [
-    {
-     "name": "add",
-     "description": "Add an MCP server to Claude Code",
-     "options": [
-      {
-       "name": "--header"
-      },
-      {
-       "name": "--callback-port",
-       "description": "Fixed port for OAuth callback (for servers requiring pre-registered redirect URIs)",
-       "args": {
-        "name": "port"
-       }
-      },
-      {
-       "name": "--client-id",
-       "description": "OAuth client ID for HTTP/SSE servers",
-       "args": {
-        "name": "clientid"
-       }
-      },
-      {
-       "name": "--client-secret",
-       "description": "Prompt for OAuth client secret (or set MCP_CLIENT_SECRET env var)"
-      },
-      {
-       "name": [
-        "-e",
-        "--env"
-       ],
-       "description": "Set environment variables (e.g. -e KEY=value)",
-       "args": {
-        "name": "env"
-       }
-      },
-      {
-       "name": "-H",
-       "description": "Set headers for HTTP/SSE servers (e.g. -H \"X-Api-Key: abc123\" -H \"X-Custom: value\")",
-       "args": {
-        "name": "header"
-       }
-      },
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": [
-        "-s",
-        "--scope"
-       ],
-       "description": "Configuration scope (local, user, or project) (default: \"local\")",
-       "args": {
-        "name": "scope"
-       }
-      },
-      {
-       "name": [
-        "-t",
-        "--transport"
-       ],
-       "description": "Transport type (stdio, sse, http)",
-       "args": {
-        "name": "transport"
-       }
+      "name": "--cloud",
+      "description": "Create a cloud session with the given description, or attach to an existing one by session ID or claude.ai/code URL",
+      "args": {
+        "name": "description",
+        "suggestions": [
+          "description",
+          "session_id",
+          "url"
+        ]
       }
-     ]
     },
     {
-     "name": "add-from-claude-desktop",
-     "description": "Import MCP servers from Claude Desktop (Mac and WSL only)",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": [
-        "-s",
-        "--scope"
-       ],
-       "description": "Configuration scope (local, user, or project) (default: \"local\")",
-       "args": {
-        "name": "scope"
-       }
-      }
-     ]
+      "name": [
+        "-c",
+        "--continue"
+      ],
+      "description": "Continue the most recent conversation in the current directory"
     },
     {
-     "name": "add-json",
-     "description": "Add an MCP server (stdio, SSE, HTTP, or WebSocket) with a JSON string",
-     "options": [
-      {
-       "name": "--client-secret",
-       "description": "Prompt for OAuth client secret (or set MCP_CLIENT_SECRET env var)"
-      },
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": [
-        "-s",
-        "--scope"
-       ],
-       "description": "Configuration scope (local, user, or project) (default: \"local\")",
-       "args": {
-        "name": "scope"
-       }
-      }
-     ]
+      "name": "--dangerously-skip-permissions",
+      "description": "Bypass all permission checks"
     },
     {
-     "name": "get",
-     "description": "Get details about an MCP server",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      }
-     ]
-    },
-    {
-     "name": "list",
-     "description": "List configured MCP servers",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      }
-     ]
-    },
-    {
-     "name": "login",
-     "description": "Authenticate with an MCP server (HTTP, SSE, or claude.ai connector)",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--no-browser",
-       "description": "Print the authorization URL instead of opening a browser (for SSH/headless sessions — paste the redirect URL back when prompted)"
-      }
-     ]
-    },
-    {
-     "name": "logout",
-     "description": "Clear stored OAuth credentials for an MCP server",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      }
-     ]
-    },
-    {
-     "name": "remove",
-     "description": "Remove an MCP server",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": [
-        "-s",
-        "--scope"
-       ],
-       "description": "Configuration scope (local, user, or project) - if not specified, removes from whichever scope it exists in",
-       "args": {
-        "name": "scope"
-       }
-      }
-     ]
-    },
-    {
-     "name": "reset-project-choices",
-     "description": "Reset all approved and rejected project-scoped (.mcp.json) servers within this project",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      }
-     ]
-    },
-    {
-     "name": "serve",
-     "description": "Start the Claude Code MCP server",
-     "options": [
-      {
-       "name": [
+      "name": [
         "-d",
         "--debug"
-       ],
-       "description": "Enable debug mode"
-      },
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--verbose",
-       "description": "Override verbose mode setting from config"
+      ],
+      "description": "Enable debug mode with optional category filtering (e.g., --debug=hooks,mcp or --debug='!hooks,!mcp')",
+      "args": {
+        "name": "filter",
+        "isOptional": true
       }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "purge",
-   "description": "Delete all Claude Code state for a project (transcripts, tasks, file history, config entry)",
-   "options": [
-    {
-     "name": "--all",
-     "description": "Purge state for every project (mutually exclusive with [path])"
     },
     {
-     "name": "--dry-run",
-     "description": "List what would be deleted without deleting anything"
-    },
-    {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    },
-    {
-     "name": [
-      "-i",
-      "--interactive"
-     ],
-     "description": "Prompt for each item before deleting"
-    },
-    {
-     "name": [
-      "-y",
-      "--yes"
-     ],
-     "description": "Skip confirmation prompt"
-    }
-   ]
-  },
-  {
-   "name": "respawn",
-   "description": "Restart a background session, or all of them with --all, so it runs the current Claude Code version"
-  },
-  {
-   "name": "rm",
-   "description": "Delete a background session, and its worktree when that is safe",
-   "options": [
-    {
-     "name": "--discard-unpushed",
-     "description": "Also discard the worktree's unpushed commits (and any uncommitted changes) while it is still the same worktree at that commit — pass the value a previous 'claude rm <id>' reported",
-     "args": {
-      "name": "commit"
-     }
-    },
-    {
-     "name": "--force-remove-worktree",
-     "description": "Delete the worktree directory even though the WorktreeRemove hook or git couldn't remove it (its repository must list it as a worktree, or have dropped it in a removal that couldn't delete it",
-     "args": {
-      "name": "worktree-id"
-     }
-    }
-   ]
-  },
-  {
-   "name": "setup-token",
-   "description": "Set up a long-lived authentication token (requires Claude subscription)",
-   "options": [
-    {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    }
-   ]
-  },
-  {
-   "name": "ultrareview",
-   "description": "Run a cloud-hosted multi-agent code review of the current branch (or a PR number / base branch) and print the findings",
-   "options": [
-    {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    },
-    {
-     "name": "--json",
-     "description": "Print the raw bugs.json payload instead of formatted findings"
-    },
-    {
-     "name": "--no-post",
-     "description": "Do not post the findings to the PR (the default"
-    },
-    {
-     "name": "--post",
-     "description": "Post the finished review's findings to the PR as you (PR targets only"
-    },
-    {
-     "name": "--timeout",
-     "description": "Maximum minutes to wait for the review to finish (default: 45)",
-     "args": {
-      "name": "minutes"
-     }
-    }
-   ]
-  },
-  {
-   "name": [
-    "plugin",
-    "plugins"
-   ],
-   "description": "Manage Claude Code plugins",
-   "priority": 76,
-   "options": [
-    {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    }
-   ],
-   "subcommands": [
-    {
-     "name": "configure",
-     "description": "Show a plugin's options and which are unset, or save values from stdin with --values-stdin",
-     "options": [
-      {
-       "name": "--values-stdin"
-      },
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--json",
-       "description": "Output as JSON"
-      }
-     ]
-    },
-    {
-     "name": "details",
-     "description": "Show a plugin's component inventory and projected token cost",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      }
-     ]
-    },
-    {
-     "name": "disable",
-     "description": "Disable an enabled plugin",
-     "options": [
-      {
-       "name": [
-        "-a",
-        "--all"
-       ],
-       "description": "Disable all enabled plugins"
-      },
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--json",
-       "description": "Print one machine-readable result line on stdout instead of the human message (same exit codes)"
-      },
-      {
-       "name": [
-        "-s",
-        "--scope"
-       ],
-       "description": "Installation scope: user, project, local (default: auto-detect)",
-       "args": {
-        "name": "scope"
-       }
-      }
-     ]
-    },
-    {
-     "name": "enable",
-     "description": "Enable a disabled plugin",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--json",
-       "description": "Print one machine-readable result line on stdout instead of the human message (same exit codes)"
-      },
-      {
-       "name": [
-        "-s",
-        "--scope"
-       ],
-       "description": "Installation scope: user, project, local (default: auto-detect)",
-       "args": {
-        "name": "scope"
-       }
-      }
-     ]
-    },
-    {
-     "name": "eval",
-     "description": "Run eval cases (<eval dir>/**/case.yaml or prompt.md + graders/*.md",
-     "options": [
-      {
-       "name": "--ablation",
-       "description": "Run a no-plugin baseline arm and report the score delta (none | with-without",
-       "args": {
-        "name": "mode"
-       }
-      },
-      {
-       "name": "--allow-real-servers",
-       "description": "With --mocks record: also start the plugin's REAL MCP server processes for servers that have no mock (they run as you, outside the OS sandbox that confines shell tools"
-      },
-      {
-       "name": "--allow-tools",
-       "description": "Operator grant for gated tools (Bash, Write, Edit, WebFetch, mcp__*)",
-       "args": {
-        "name": "tools"
-       }
-      },
-      {
-       "name": "--case",
-       "description": "Filter cases by name glob",
-       "args": {
-        "name": "glob"
-       }
-      },
-      {
-       "name": [
-        "-j",
-        "--concurrency"
-       ],
-       "description": "Run up to <n> agent runs at once (1-8",
-       "args": {
-        "name": "n"
-       }
-      },
-      {
-       "name": "--disallow-tools",
-       "description": "Built-in tools to keep from Claude in every case, even if granted (e.g",
-       "args": {
-        "name": "tools"
-       }
-      },
-      {
-       "name": "--eval-dir",
-       "description": "Directory name (below the plugin) that holds the eval cases",
-       "args": {
-        "name": "dir",
-        "template": "folders"
-       }
-      },
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--json",
-       "description": "Print the full run result (prompts, graders, per-run scores) as JSON to stdout, or write it to this .json file"
-      },
-      {
-       "name": "--judge-model",
-       "description": "Override LLM-grader model (default: haiku)",
-       "args": {
-        "name": "model"
-       }
-      },
-      {
-       "name": "--keep-temp",
-       "description": "Preserve scaffold dirs for debugging"
-      },
-      {
-       "name": "--max-cost-usd",
-       "description": "Optional hard cost ceiling",
-       "args": {
-        "name": "usd"
-       }
-      },
-      {
-       "name": "--mocks",
-       "description": "Mock stand-ins for MCP servers, from <eval dir>/mocks/ (record | off",
-       "args": {
-        "name": "mode"
-       }
-      },
-      {
-       "name": "--model",
-       "description": "Override model for all cases",
-       "args": {
-        "name": "model"
-       }
-      },
-      {
-       "name": "--no-publish",
-       "description": "Keep the HTML report local only"
-      },
-      {
-       "name": "--no-scaffold",
-       "description": "Explicitly skip scaffold_script"
-      },
-      {
-       "name": "--output-dir",
-       "description": "Directory for aggregate-result.json (default: ./<eval dir>/results/<timestamp>/)",
-       "args": {
-        "name": "dir",
-        "template": "folders"
-       }
-      },
-      {
-       "name": "--publish-report",
-       "description": "Also require publishing the report to claude.ai (already the default when your account supports it)"
-      },
-      {
-       "name": "--report",
-       "description": "Write the self-contained HTML report (scores, prompts, grader verdicts) to <path> instead of the results dir",
-       "args": {
+      "name": "--debug-file",
+      "description": "Write debug logs to a specific file path (implicitly enables debug mode)",
+      "args": {
         "name": "path",
         "template": "filepaths"
-       }
-      },
-      {
-       "name": "--runs",
-       "description": "Override per-case runs (default: case.runs ??",
-       "args": {
-        "name": "n"
-       }
-      },
-      {
-       "name": "--scaffold",
-       "description": "Run each case's scaffold_script (runs author-supplied bash as you"
-      },
-      {
-       "name": "--tag",
-       "description": "Filter cases by tag (repeatable)",
-       "args": {
-        "name": "tag"
-       }
-      },
-      {
-       "name": "--threshold",
-       "description": "Exit 1 if any case score is below this threshold (default: 1.0)",
-       "args": {
-        "name": "0"
-       }
-      },
-      {
-       "name": "--trust-plugin",
-       "description": "Assert that you trust this plugin's code and eval suite, and skip the first-run trust prompt (for CI"
-      },
-      {
-       "name": "--verbose",
-       "description": "Log per-message trace events to the debug log (use --debug-file to read them)"
       }
-     ]
     },
     {
-     "name": "list",
-     "description": "List installed plugins",
-     "options": [
-      {
-       "name": "--available",
-       "description": "Include available plugins from marketplaces (requires --json)"
-      },
-      {
-       "name": "--data-size",
-       "description": "Measure each installed plugin's saved data directory, or only the named plugin's (requires --json)"
-      },
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--json",
-       "description": "Output as JSON"
-      }
-     ]
+      "name": "--desktop",
+      "description": "Open in the Claude Desktop app instead of the terminal (with --continue or --resume <id> to pick the session)"
     },
     {
-     "name": "marketplace",
-     "description": "Manage Claude Code marketplaces",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      }
-     ]
+      "name": "--disable-slash-commands",
+      "description": "Disable all skills and commands"
     },
     {
-     "name": "tag",
-     "description": "Create a {name}--v{version} git tag for a plugin release, validating that plugin.json and any enclosing marketplace entry agree",
-     "options": [
-      {
-       "name": "--dry-run",
-       "description": "Print what would be tagged without creating it"
-      },
-      {
-       "name": [
-        "-f",
-        "--force"
-       ],
-       "description": "Skip the dirty-working-tree and tag-already-exists checks"
-      },
-      {
-       "name": [
+      "name": [
+        "--disallowedTools",
+        "--disallowed-tools"
+      ],
+      "description": "Comma or space-separated list of tool names to deny (e.g. \"Bash(git *) Edit\")",
+      "args": {
+        "name": "tools",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--effort",
+      "description": "Effort level for the current session (low, medium, high, xhigh, max)",
+      "args": {
+        "name": "level",
+        "suggestions": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    },
+    {
+      "name": "--environment",
+      "description": "Create a new cloud session that runs on the given self-hosted environment (ccpool_...)",
+      "args": {
+        "name": "environment_id"
+      }
+    },
+    {
+      "name": "--exclude-dynamic-system-prompt-sections",
+      "description": "Move per-machine sections (cwd, env info, memory paths, git status) from the system prompt into the first user message"
+    },
+    {
+      "name": "--fallback-model",
+      "description": "Models to fall back to when the main model is busy or unavailable (comma-separated, in order)",
+      "args": {
+        "name": "model"
+      }
+    },
+    {
+      "name": "--file",
+      "description": "Files to download at startup",
+      "args": {
+        "name": "specs",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--fork-session",
+      "description": "When resuming, create a new session ID instead of reusing the original (use with --resume or --continue)"
+    },
+    {
+      "name": "--forward-subagent-text",
+      "description": "Forward subagent text and thinking blocks as assistant/user messages with parent_tool_use_id set (only works with --print and --output-format=stream-json)"
+    },
+    {
+      "name": "--from-pr",
+      "description": "Resume a session linked to a PR by number or URL, or pick from a list (optionally with a search term)",
+      "args": {
+        "name": "value",
+        "isOptional": true
+      }
+    },
+    {
+      "name": [
         "-h",
         "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": [
-        "-m",
-        "--message"
-       ],
-       "description": "Tag annotation message (use %s for the version)",
-       "args": {
-        "name": "msg"
-       }
-      },
-      {
-       "name": "--push",
-       "description": "Push the tag to --remote after creating it"
-      },
-      {
-       "name": "--remote",
-       "description": "Remote to push to with --push (default: \"origin\")",
-       "args": {
+      ],
+      "description": "Display help for command"
+    },
+    {
+      "name": "--ide",
+      "description": "Automatically connect to IDE on startup if exactly one valid IDE is available"
+    },
+    {
+      "name": "--include-hook-events",
+      "description": "Include all hook lifecycle events in the output stream (only works with --output-format=stream-json)"
+    },
+    {
+      "name": "--include-partial-messages",
+      "description": "Include partial message chunks as they arrive (only works with --print and --output-format=stream-json)"
+    },
+    {
+      "name": "--input-format",
+      "description": "Input format (only works with --print): \"text\" , or \"stream-json\" (realtime streaming input)",
+      "args": {
+        "name": "format",
+        "suggestions": [
+          "text",
+          "stream-json"
+        ]
+      }
+    },
+    {
+      "name": "--json-schema",
+      "description": "JSON Schema for structured output validation (only works with --print)",
+      "args": {
+        "name": "schema"
+      }
+    },
+    {
+      "name": "--max-budget-usd",
+      "description": "Maximum dollar amount to spend on API calls (only works with --print)",
+      "args": {
+        "name": "amount"
+      }
+    },
+    {
+      "name": "--mcp-config",
+      "description": "Load MCP servers from JSON files or strings (space-separated)",
+      "args": {
+        "name": "configs",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--model",
+      "description": "Model for the current session",
+      "args": {
+        "name": "model",
+        "suggestions": [
+          "fable",
+          "opus",
+          "sonnet",
+          "haiku"
+        ]
+      }
+    },
+    {
+      "name": [
+        "-n",
+        "--name"
+      ],
+      "description": "Set a display name for this session (shown in the prompt box, /resume picker, and terminal title)",
+      "args": {
         "name": "name"
-       }
       }
-     ]
     },
     {
-     "name": "test",
-     "description": "Run a mod's tests",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      }
-     ]
+      "name": "--no-chrome",
+      "description": "Turn off Claude in Chrome"
     },
     {
-     "name": "update",
-     "description": "Update a plugin to the latest version (restart required to apply)",
-     "options": [
-      {
-       "name": "--accept-command",
-       "description": "Accept the marketplace-declared command (a command-source install, or the headersHelper that fetches the archive) whose sha256 a previous --json run reported as shownCommand.sha256",
-       "args": {
-        "name": "sha256"
-       }
-      },
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--json",
-       "description": "Print one machine-readable result line on stdout instead of the human message (same exit codes"
-      },
-      {
-       "name": [
-        "-s",
-        "--scope"
-       ],
-       "description": "Installation scope: user, project, local, managed (default: auto-detect)",
-       "args": {
-        "name": "scope"
-       }
-      },
-      {
-       "name": [
-        "-y",
-        "--yes"
-       ],
-       "description": "Accept the displayed marketplace-declared command without the confirmation prompt — a changed install command, or the headersHelper command that fetches its archive (required when stdin or stdout is not a TTY)"
-      }
-     ]
+      "name": "--no-session-persistence",
+      "description": "Don't save sessions to disk"
     },
     {
-     "name": "validate",
-     "description": "Validate a plugin or marketplace manifest, or the skills, agents, and commands in a directory",
-     "options": [
-      {
-       "name": [
-        "-h",
-        "--help"
-       ],
-       "description": "Display help for command"
-      },
-      {
-       "name": "--json",
-       "description": "Output the validation report as JSON (same exit codes)"
-      },
-      {
-       "name": "--strict",
-       "description": "Treat warnings as errors (exit 1)"
+      "name": "--output-format",
+      "description": "Output format (only works with --print): \"text\" , \"json\" (single result), or \"stream-json\" (realtime streaming)",
+      "args": {
+        "name": "format",
+        "suggestions": [
+          "text",
+          "json",
+          "stream-json"
+        ]
       }
-     ]
+    },
+    {
+      "name": "--permission-mode",
+      "description": "Permission mode to use for the session",
+      "args": {
+        "name": "mode",
+        "suggestions": [
+          "acceptEdits",
+          "auto",
+          "bypassPermissions",
+          "manual",
+          "dontAsk",
+          "plan"
+        ]
+      }
+    },
+    {
+      "name": "--permission-prompts",
+      "description": "Who answers permission prompts with --print: \"host\" (the SDK host or --permission-prompt-tool) or \"none\" (nobody: anything that would prompt is denied automatically",
+      "args": {
+        "name": "target",
+        "suggestions": [
+          "host",
+          "none"
+        ],
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--plugin-dir",
+      "description": "Load a plugin from a directory or .zip for this session only",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--plugin-url",
+      "description": "Fetch a plugin .zip from a URL for this session only (repeatable: --plugin-url A --plugin-url B)",
+      "args": {
+        "name": "url"
+      }
+    },
+    {
+      "name": [
+        "-p",
+        "--print"
+      ],
+      "description": "Print response and exit (useful for pipes)"
+    },
+    {
+      "name": "--prompt-suggestions",
+      "description": "Turn on prompt suggestions",
+      "args": {
+        "name": "value",
+        "suggestions": [
+          "true",
+          "false",
+          "1",
+          "0",
+          "yes",
+          "no",
+          "on",
+          "off"
+        ],
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--remote-control",
+      "description": "Start an interactive session with Remote Control enabled (optionally named)",
+      "args": {
+        "name": "name",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--remote-control-session-name-prefix",
+      "description": "Prefix for auto-generated Remote Control session names",
+      "args": {
+        "name": "prefix"
+      }
+    },
+    {
+      "name": "--replay-user-messages",
+      "description": "Re-emit user messages from stdin back on stdout for acknowledgment (only works with --input-format=stream-json and --output-format=stream-json)"
+    },
+    {
+      "name": "--restricted",
+      "description": "Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply"
+    },
+    {
+      "name": [
+        "-r",
+        "--resume"
+      ],
+      "description": "Resume a conversation by session ID or name, or pick from a list (optionally with a search term)",
+      "args": {
+        "name": "value",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--safe-mode",
+      "description": "Start with all customizations (CLAUDE.md, skills, installed plugins, hooks, MCP servers, custom commands and agents, output styles, workflows, custom themes, keybindings, and more) disabled — useful for troubleshooting a broken configuration"
+    },
+    {
+      "name": "--session-id",
+      "description": "Use a specific session ID for the conversation (must be a valid UUID)",
+      "args": {
+        "name": "uuid"
+      }
+    },
+    {
+      "name": "--setting-sources",
+      "description": "Comma-separated list of setting sources to load (user, project, local)",
+      "args": {
+        "name": "sources"
+      }
+    },
+    {
+      "name": "--settings",
+      "description": "Settings file or JSON string to load more settings from",
+      "args": {
+        "name": "file-or-json"
+      }
+    },
+    {
+      "name": "--strict-mcp-config",
+      "description": "Only use built-in MCP servers and those from --mcp-config, ignoring all other MCP configurations"
+    },
+    {
+      "name": "--system-prompt",
+      "description": "System prompt to use for the session",
+      "args": {
+        "name": "prompt"
+      }
+    },
+    {
+      "name": "--system-prompt-snapshot",
+      "description": "Record the system prompt once per conversation and reuse it verbatim on every request and resume. on (the default, except under --bare outside cloud and background sessions): the prompt is rendered on the conversation's first request — a --system-prompt or --append-system-prompt included — sent, and recorded",
+      "args": {
+        "name": "on",
+        "suggestions": [
+          "on",
+          "off"
+        ]
+      }
+    },
+    {
+      "name": "--teleport",
+      "description": "Resume a teleport session, optionally specify session ID or link",
+      "args": {
+        "name": "session",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--tmux",
+      "description": "Create a tmux session for the worktree (requires --worktree)"
+    },
+    {
+      "name": "--tools",
+      "description": "Built-in tools to make available: \"\" for none, \"default\" for the default set, or tool names (e.g. \"Bash,Edit,Read\")",
+      "args": {
+        "name": "tools",
+        "isVariadic": true
+      }
+    },
+    {
+      "name": "--verbose",
+      "description": "Override the verbose setting"
+    },
+    {
+      "name": [
+        "-v",
+        "--version"
+      ],
+      "description": "Output the version number"
+    },
+    {
+      "name": [
+        "-w",
+        "--worktree"
+      ],
+      "description": "Create a git worktree for this session (optionally named)",
+      "args": {
+        "name": "name",
+        "isOptional": true
+      }
     }
-   ]
-  },
-  {
-   "name": [
-    "stop",
-    "kill"
-   ],
-   "description": "Stop a background session"
-  },
-  {
-   "name": [
-    "update",
-    "upgrade"
-   ],
-   "description": "Check for updates and install if available",
-   "priority": 75,
-   "options": [
-    {
-     "name": [
-      "-h",
-      "--help"
-     ],
-     "description": "Display help for command"
-    }
-   ]
+  ],
+  "args": {
+    "name": "prompt",
+    "isOptional": true
   }
- ],
- "options": [
-  {
-   "name": "--add-dir",
-   "description": "Additional directories to allow tool access to",
-   "args": {
-    "name": "directories"
-   }
-  },
-  {
-   "name": "--agent",
-   "description": "Agent for the current session",
-   "args": {
-    "name": "agent"
-   }
-  },
-  {
-   "name": "--agents",
-   "description": "JSON object defining custom agents, or with --print the path to a file that holds one (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer\"}}')",
-   "args": {
-    "name": "json-or-file",
-    "template": "filepaths"
-   }
-  },
-  {
-   "name": "--allow-dangerously-skip-permissions",
-   "description": "Enable bypassing all permission checks as an option, without it being enabled by default"
-  },
-  {
-   "name": [
-    "--allowedTools",
-    "--allowed-tools"
-   ],
-   "description": "Comma or space-separated list of tool names to allow (e.g. \"Bash(git *) Edit\")",
-   "args": {
-    "name": "tools"
-   }
-  },
-  {
-   "name": "--append-system-prompt",
-   "description": "Append a system prompt to the default system prompt",
-   "args": {
-    "name": "prompt"
-   }
-  },
-  {
-   "name": "--autocompact",
-   "description": "Auto-compact window size (auto, or 100k–1M tokens)",
-   "args": {
-    "name": "auto",
-    "suggestions": [
-     "auto",
-     "tokens"
-    ]
-   }
-  },
-  {
-   "name": "--ax-screen-reader",
-   "description": "Render screen-reader friendly output (flat text, no decorative borders or animations)"
-  },
-  {
-   "name": [
-    "--bg",
-    "--background"
-   ],
-   "description": "Start the session in the background and return immediately"
-  },
-  {
-   "name": "--bare",
-   "description": "Minimal mode: skip hooks (those defined in settings and by installed plugins"
-  },
-  {
-   "name": "--betas",
-   "description": "Beta headers to include in API requests (API key users only)",
-   "args": {
-    "name": "betas"
-   }
-  },
-  {
-   "name": "--brief",
-   "description": "Enable SendUserMessage tool for agent-to-user communication"
-  },
-  {
-   "name": "--chrome",
-   "description": "Enable Claude in Chrome integration"
-  },
-  {
-   "name": "--cloud",
-   "description": "Create a cloud session with the given description, or attach to an existing one by session ID or claude.ai/code URL"
-  },
-  {
-   "name": [
-    "-c",
-    "--continue"
-   ],
-   "description": "Continue the most recent conversation in the current directory"
-  },
-  {
-   "name": "--dangerously-skip-permissions",
-   "description": "Bypass all permission checks"
-  },
-  {
-   "name": [
-    "-d",
-    "--debug"
-   ],
-   "description": "Enable debug mode with optional category filtering (e.g., \"api,hooks\" or \"!1p,!file\")"
-  },
-  {
-   "name": "--debug-file",
-   "description": "Write debug logs to a specific file path (implicitly enables debug mode)",
-   "args": {
-    "name": "path",
-    "template": "filepaths"
-   }
-  },
-  {
-   "name": "--desktop",
-   "description": "Open in the Claude Desktop app instead of the terminal (with --continue or --resume <id> to pick the session)"
-  },
-  {
-   "name": "--disable-slash-commands",
-   "description": "Disable all skills"
-  },
-  {
-   "name": [
-    "--disallowedTools",
-    "--disallowed-tools"
-   ],
-   "description": "Comma or space-separated list of tool names to deny (e.g. \"Bash(git *) Edit\")",
-   "args": {
-    "name": "tools"
-   }
-  },
-  {
-   "name": "--effort",
-   "description": "Effort level for the current session (low, medium, high, xhigh, max)",
-   "args": {
-    "name": "level",
-    "suggestions": [
-     "low",
-     "medium",
-     "high",
-     "xhigh",
-     "max"
-    ]
-   }
-  },
-  {
-   "name": "--environment",
-   "description": "Create a new cloud session that runs on the given self-hosted environment (ccpool_...)",
-   "args": {
-    "name": "environment_id"
-   }
-  },
-  {
-   "name": "--exclude-dynamic-system-prompt-sections",
-   "description": "Move per-machine sections (cwd, env info, memory paths, git status) from the system prompt into the first user message"
-  },
-  {
-   "name": "--fallback-model",
-   "description": "Enable automatic fallback to specified model(s) when the default model is overloaded or not available",
-   "args": {
-    "name": "model"
-   }
-  },
-  {
-   "name": "--file",
-   "description": "File resources to download at startup",
-   "args": {
-    "name": "specs"
-   }
-  },
-  {
-   "name": "--fork-session",
-   "description": "When resuming, create a new session ID instead of reusing the original (use with --resume or --continue)"
-  },
-  {
-   "name": "--forward-subagent-text",
-   "description": "Forward subagent text and thinking blocks as assistant/user messages with parent_tool_use_id set (only works with --print and --output-format=stream-json)"
-  },
-  {
-   "name": "--from-pr",
-   "description": "Resume a session linked to a PR by PR number/URL, or open interactive picker with optional search term"
-  },
-  {
-   "name": [
-    "-h",
-    "--help"
-   ],
-   "description": "Display help for command"
-  },
-  {
-   "name": "--ide",
-   "description": "Automatically connect to IDE on startup if exactly one valid IDE is available"
-  },
-  {
-   "name": "--include-hook-events",
-   "description": "Include all hook lifecycle events in the output stream (only works with --output-format=stream-json)"
-  },
-  {
-   "name": "--include-partial-messages",
-   "description": "Include partial message chunks as they arrive (only works with --print and --output-format=stream-json)"
-  },
-  {
-   "name": "--input-format",
-   "description": "Input format (only works with --print): \"text\" (default), or \"stream-json\" (realtime streaming input) (choices: \"text\", \"stream-json\")",
-   "args": {
-    "name": "format",
-    "suggestions": [
-     "text",
-     "stream-json"
-    ]
-   }
-  },
-  {
-   "name": "--json-schema",
-   "description": "JSON Schema for structured output validation",
-   "args": {
-    "name": "schema"
-   }
-  },
-  {
-   "name": "--max-budget-usd",
-   "description": "Maximum dollar amount to spend on API calls (only works with --print)",
-   "args": {
-    "name": "amount"
-   }
-  },
-  {
-   "name": "--mcp-config",
-   "description": "Load MCP servers from JSON files or strings (space-separated)",
-   "args": {
-    "name": "configs"
-   }
-  },
-  {
-   "name": "--model",
-   "description": "Model for the current session",
-   "args": {
-    "name": "model",
-    "suggestions": [
-     "fable",
-     "opus",
-     "sonnet",
-     "haiku"
-    ]
-   }
-  },
-  {
-   "name": [
-    "-n",
-    "--name"
-   ],
-   "description": "Set a display name for this session (shown in the prompt box, /resume picker, and terminal title)",
-   "args": {
-    "name": "name"
-   }
-  },
-  {
-   "name": "--no-chrome",
-   "description": "Disable Claude in Chrome integration"
-  },
-  {
-   "name": "--no-session-persistence",
-   "description": "Disable session persistence - sessions will not be saved to disk and cannot be resumed (only works with --print)"
-  },
-  {
-   "name": "--output-format",
-   "description": "Output format (only works with --print): \"text\" (default), \"json\" (single result), or \"stream-json\" (realtime streaming) (choices: \"text\", \"json\", \"stream-json\")",
-   "args": {
-    "name": "format",
-    "suggestions": [
-     "text",
-     "json",
-     "stream-json"
-    ]
-   }
-  },
-  {
-   "name": "--permission-mode",
-   "description": "Permission mode to use for the session (choices: \"acceptEdits\", \"auto\", \"bypassPermissions\", \"manual\", \"dontAsk\", \"plan\")",
-   "args": {
-    "name": "mode",
-    "suggestions": [
-     "acceptEdits",
-     "auto",
-     "bypassPermissions",
-     "manual",
-     "dontAsk",
-     "plan"
-    ]
-   }
-  },
-  {
-   "name": "--permission-prompts",
-   "description": "Who answers permission prompts with --print: \"host\" (the SDK host or --permission-prompt-tool) or \"none\" (nobody: anything that would prompt is denied automatically",
-   "args": {
-    "name": "target"
-   }
-  },
-  {
-   "name": "--plugin-dir",
-   "description": "Load a plugin from a directory or .zip for this session only",
-   "args": {
-    "name": "path",
-    "template": "filepaths"
-   }
-  },
-  {
-   "name": "--plugin-url",
-   "description": "Fetch a plugin .zip from a URL for this session only (repeatable: --plugin-url A --plugin-url B) (default: [])",
-   "args": {
-    "name": "url"
-   }
-  },
-  {
-   "name": [
-    "-p",
-    "--print"
-   ],
-   "description": "Print response and exit (useful for pipes)"
-  },
-  {
-   "name": "--prompt-suggestions",
-   "description": "Enable prompt suggestions"
-  },
-  {
-   "name": "--remote-control",
-   "description": "Start an interactive session with Remote Control enabled (optionally named)"
-  },
-  {
-   "name": "--remote-control-session-name-prefix",
-   "description": "Prefix for auto-generated Remote Control session names (default: hostname)",
-   "args": {
-    "name": "prefix"
-   }
-  },
-  {
-   "name": "--replay-user-messages",
-   "description": "Re-emit user messages from stdin back on stdout for acknowledgment (only works with --input-format=stream-json and --output-format=stream-json)"
-  },
-  {
-   "name": "--restricted",
-   "description": "Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply"
-  },
-  {
-   "name": [
-    "-r",
-    "--resume"
-   ],
-   "description": "Resume a conversation by session ID, or open interactive picker with optional search term"
-  },
-  {
-   "name": "--safe-mode",
-   "description": "Start with all customizations (CLAUDE.md, skills, installed plugins, hooks, MCP servers, custom commands and agents, output styles, workflows, custom themes, keybindings, and more) disabled — useful for troubleshooting a broken configuration"
-  },
-  {
-   "name": "--session-id",
-   "description": "Use a specific session ID for the conversation (must be a valid UUID)",
-   "args": {
-    "name": "uuid"
-   }
-  },
-  {
-   "name": "--setting-sources",
-   "description": "Comma-separated list of setting sources to load (user, project, local)",
-   "args": {
-    "name": "sources"
-   }
-  },
-  {
-   "name": "--settings",
-   "description": "Path to a settings JSON file or a JSON string to load additional settings from",
-   "args": {
-    "name": "file-or-json"
-   }
-  },
-  {
-   "name": "--strict-mcp-config",
-   "description": "Only use MCP servers from --mcp-config, ignoring all other MCP configurations"
-  },
-  {
-   "name": "--system-prompt",
-   "description": "System prompt to use for the session",
-   "args": {
-    "name": "prompt"
-   }
-  },
-  {
-   "name": "--system-prompt-snapshot",
-   "description": "Record the system prompt once per conversation and reuse it verbatim on every request and resume. on (the default): the prompt is rendered on the conversation's first request — a --system-prompt or --append-system-prompt included — sent, and recorded",
-   "args": {
-    "name": "on",
-    "suggestions": [
-     "on",
-     "off"
-    ]
-   }
-  },
-  {
-   "name": "--teleport",
-   "description": "Resume a teleport session, optionally specify session ID"
-  },
-  {
-   "name": "--tmux",
-   "description": "Create a tmux session for the worktree (requires --worktree)"
-  },
-  {
-   "name": "--tools",
-   "description": "Specify the list of available tools from the built-in set",
-   "args": {
-    "name": "tools"
-   }
-  },
-  {
-   "name": "--verbose",
-   "description": "Override verbose mode setting from config"
-  },
-  {
-   "name": [
-    "-v",
-    "--version"
-   ],
-   "description": "Output the version number"
-  },
-  {
-   "name": [
-    "-w",
-    "--worktree"
-   ],
-   "description": "Create a new git worktree for this session (optionally specify a name)"
-  }
- ],
- "args": {
-  "name": "prompt",
-  "isOptional": true
- }
 }

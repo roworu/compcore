@@ -105,6 +105,18 @@ pub struct Opt {
 }
 
 impl Opt {
+    /// the option without the names that are `taken`, none when all are
+    pub fn without(mut self, taken: impl Fn(&str) -> bool) -> Option<Opt> {
+        let mut names = self.name.all().to_vec();
+        names.retain(|name| !taken(name));
+        self.name = match names.len() {
+            0 => return None,
+            1 => Names::One(names.remove(0)),
+            _ => Names::Many(names),
+        };
+        Some(self)
+    }
+
     pub fn repeatable(&self) -> bool {
         match &self.is_repeatable {
             Value::Bool(repeatable) => *repeatable,

@@ -1027,7 +1027,7 @@ mod tests {
         assert_eq!(
             labels(&complete_in(&dir, "llama-cli --cache-type-k ")),
             [
-                "bf16", "f16", "f32", "iq4_nl", "q4_0", "q4_1", "q5_0", "q5_1", "q8_0"
+                "bf16", "f16", "f32", "f8_e4m3", "iq4_nl", "q4_0", "q4_1", "q5_0", "q5_1", "q8_0"
             ]
         );
         // FNAME is a file, and the quantize types are its own list

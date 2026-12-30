@@ -106,9 +106,24 @@ pub fn parse_help_as(name: &str, help: &str, prefix: &str, hints: &Hints) -> Spe
             && display_indent(line) <= 12
             && let Some((option, consumed)) = parse_option(line, &lines, ix)
         {
-            let names: Vec<String> = option.name.all().to_vec();
-            if names.iter().any(|name| !seen_options.contains(name)) {
-                seen_options.extend(names);
+            // a text that mentions an option looks like one without a description
+            spec.options.retain(|have| {
+                let mention = have.description.is_none()
+                    && have
+                        .name
+                        .all()
+                        .iter()
+                        .all(|name| option.name.contains(name));
+                if mention {
+                    have.name.all().iter().for_each(|name| {
+                        seen_options.remove(name);
+                    });
+                }
+                !mention
+            });
+            // a name listed before keeps its first meaning
+            if let Some(option) = option.without(|name| seen_options.contains(name)) {
+                seen_options.extend(option.name.all().to_vec());
                 spec.options.push(option);
             }
             ix += consumed + 1;
@@ -285,6 +300,7 @@ fn strip_ansi(text: &str) -> String {
 fn expand_columns(text: &str) -> Vec<String> {
     let mut out = Vec::new();
     for line in text.lines() {
+        let line = &close_name_gap(line);
         let bytes = line.as_bytes();
         let indent = line.len() - line.trim_start_matches([' ', '\t']).len();
         let mut split = None;
@@ -302,6 +318,8 @@ fn expand_columns(text: &str) -> Vec<String> {
                 && end < bytes.len()
                 && bytes[end] == b'-'
                 && line[..ix].trim_start().starts_with('-')
+                // tar's `--null    -T reads names` is one option, described with another
+                && (line[..ix].trim().contains("  ") || line[end..].trim().contains("  "))
             {
                 split = Some((ix, end));
                 break;
@@ -316,6 +334,18 @@ fn expand_columns(text: &str) -> Vec<String> {
         }
     }
     out
+}
+
+/// `-t,    --threads N` pads the names of one option into columns, one space is enough
+fn close_name_gap(line: &str) -> String {
+    if let Some((short, rest)) = line.split_once(",  ")
+        && short.trim_start().starts_with('-')
+        && !short.trim_start().contains(' ')
+        && rest.trim_start().starts_with('-')
+    {
+        return format!("{short}, {}", rest.trim_start());
+    }
+    line.to_string()
 }
 
 fn display_indent(line: &str) -> usize {
@@ -444,13 +474,26 @@ fn continuation(
 }
 
 fn parse_option(line: &str, lines: &[String], ix: usize) -> Option<(Opt, usize)> {
-    let (indent, head, description_column, description) = split_row(line);
+    let (indent, head, description_column, mut description) = split_row(line);
     let mut head = head.trim().to_string();
     if !head.starts_with('-') {
         return None;
     }
+    // the end of a quoted word is prose: `--local, --medium-type' options`
+    if head.split_whitespace().any(|word| {
+        word.starts_with('-') && word.ends_with('\'') && word.matches('\'').count() == 1
+    }) {
+        return None;
+    }
+    // a long argument may leave one space before the description: `--search <regex> search it`
+    if description.is_empty()
+        && let Some((option, text)) = line.trim().split_once("> ")
+        && text.starts_with(|c: char| c.is_ascii_alphabetic())
+    {
+        head = format!("{option}>");
+        description = text;
+    }
     // paru puts the argument in a column of its own: `--mode   <mode>   description`
-    let mut description = description;
     if let Some((value, rest)) = description
         .strip_prefix('<')
         .and_then(|rest| rest.split_once('>'))
@@ -533,7 +576,9 @@ fn parse_names(head: &str) -> (Vec<String>, Option<Attached>, bool) {
     while ix < chars.len() {
         let next = chars.get(ix + 1).copied();
         let starts_name = |c: char| c.is_ascii_alphanumeric() || matches!(c, '?' | '#');
+        // a dash inside a word starts no name, like in `none,draft-simple`
         let short = chars[ix] == '-'
+            && (ix == 0 || !chars[ix - 1].is_ascii_alphanumeric())
             && (next.is_some_and(starts_name)
                 || (next == Some('-') && chars.get(ix + 2).copied().is_some_and(starts_name)));
         if !short {
@@ -581,7 +626,9 @@ fn parse_names(head: &str) -> (Vec<String>, Option<Attached>, bool) {
                 if let Some(close) = matching(&chars, next, '[', ']') {
                     let inner: String = chars[next + 1..close].iter().collect();
                     let value = inner.strip_prefix('=').unwrap_or(&inner).to_string();
-                    set_attached(&mut attached, value, true);
+                    // llama.cpp lists the choices of a needed value as `--fit [on|off]`
+                    let optional = next == ix || inner.starts_with('=') || !inner.contains('|');
+                    set_attached(&mut attached, value, optional);
                     ix = close + 1;
                 }
             }
@@ -754,12 +801,17 @@ fn choices(text: &str) -> Vec<Suggestion> {
 
 fn split_values(text: &str) -> Vec<Suggestion> {
     text.split([',', '|'])
+        // the last one may be followed by `(default: f16)`
+        .map(|value| value.split_once(" (").map_or(value, |(value, _)| value))
         .map(|value| {
             value
                 .trim()
                 .trim_matches(['"', '\'', ' ', '[', ']', '{', '}', '<', '>', '(', ')'])
         })
-        .filter(|value| !value.is_empty() && !value.chars().any(char::is_control))
+        // a quote left inside is of a json example, no list of values
+        .filter(|value| {
+            !value.is_empty() && !value.contains('"') && !value.chars().any(char::is_control)
+        })
         .map(|value| Suggestion::Plain(value.to_string()))
         .collect()
 }
@@ -1215,6 +1267,7 @@ Commands:
 -ngl, --n-gpu-layers N     number of layers to store in VRAM
 --flash-attn [on|off|auto] flash attention (default: auto)
 --cache-type-k TYPE        kv cache type (allowed values: f16, q8_0, q4_0)
+--type-v TYPE             kv cache type, allowed values: f16, q8_0 (default: f16) (env: X)
 "#,
         );
         assert_eq!(spec.options[0].name, names(&["-m", "--model"]));
@@ -1228,7 +1281,15 @@ Commands:
                 Suggestion::Plain("auto".into())
             ]
         );
+        assert!(!flash.args.at(0).unwrap().is_optional);
         assert_eq!(spec.options[3].args.at(0).unwrap().suggestions.len(), 3);
+        assert_eq!(
+            spec.options[4].args.at(0).unwrap().suggestions,
+            [
+                Suggestion::Plain("f16".into()),
+                Suggestion::Plain("q8_0".into())
+            ]
+        );
     }
 
     #[test]
@@ -1361,5 +1422,49 @@ options:
         );
         assert!(!spec.options[1].args.all().is_empty());
         assert!(!parse_man("tool", "No manual entry for tool\n").usable());
+    }
+
+    #[test]
+    fn names_in_columns_and_dashes_in_words() {
+        let spec = parse_help(
+            "tool",
+            "Options:\n-t,    --threads N        number of threads\n\
+             --type none,draft-simple  kind to use\n\
+             -s, --search <regex> search locally-installed packages\n\
+             -x                        first\n-x, --extra               second\n",
+        );
+        let found: Vec<_> = spec
+            .options
+            .iter()
+            .map(|o| (o.name.all().join(" "), o.description.as_deref().unwrap()))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("-t --threads".to_string(), "Number of threads"),
+                ("--type".to_string(), "Kind to use"),
+                (
+                    "-s --search".to_string(),
+                    "Search locally-installed packages"
+                ),
+                ("-x".to_string(), "First"),
+                ("--extra".to_string(), "Second"),
+            ]
+        );
+        let mentions = "Options:\n  -E, --eval='EXPR'   print it\n  --null              -T reads \
+                        names\n  -T, --from=FILE     get names\n      --glob is used\n  \
+                        -g, --glob          match it\n";
+        let spec = parse_help("tool", mentions);
+        let found: Vec<_> = spec
+            .options
+            .iter()
+            .map(|o| o.name.all().join(" "))
+            .collect();
+        assert_eq!(found, ["-E --eval", "--null", "-T --from", "-g --glob"]);
+        assert!(spec.options[2].args.at(0).unwrap().template.files());
+        let prose = "Change the\n--local, --medium-type' options.\n\n-l, --local   Local ones\n";
+        let spec = parse_help("tool", prose);
+        assert_eq!(spec.options.len(), 1);
+        assert_eq!(spec.options[0].name, names(&["-l", "--local"]));
     }
 }

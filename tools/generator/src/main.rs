@@ -342,6 +342,8 @@ fn build(command: &Command) -> Result<Spec, String> {
     if let Some(overlay) = &command.overlay {
         apply_overlay(&mut spec, overlay)?;
     }
+    let top = spec.options.clone();
+    inherit_values(&mut spec.subcommands, &top);
     match spec.usable() {
         true => Ok(spec),
         false => Err("help lists no options, subcommands or arguments".into()),
@@ -418,12 +420,9 @@ fn fill(
 
 fn merge_extra(spec: &mut Spec, extra: Spec) {
     for option in extra.options {
-        let known = option
-            .name
-            .all()
-            .iter()
-            .any(|name| spec.options.iter().any(|have| have.name.contains(name)));
-        if !known {
+        // pacman's -c is --clean or --cascade by its operation, both long names are kept
+        let taken = |name: &str| spec.options.iter().any(|have| have.name.contains(name));
+        if let Some(option) = option.without(taken) {
             spec.options.push(option);
         }
     }
@@ -439,6 +438,31 @@ fn merge_extra(spec: &mut Spec, extra: Spec) {
     }
     if spec.args.all().is_empty() {
         spec.args = extra.args;
+    }
+}
+
+/// a subcommand that repeats an option of the command takes the same values, which only the
+/// top one may have from the overlay
+fn inherit_values(subcommands: &mut [Spec], top: &[Opt]) {
+    for sub in subcommands {
+        for option in &mut sub.options {
+            let Some(arg) = option.args.at(0) else {
+                continue;
+            };
+            let bare = arg.suggestions.is_empty() && arg.template.all().is_empty();
+            let same = top.iter().find(|have| {
+                option
+                    .name
+                    .all()
+                    .iter()
+                    .any(|name| have.name.contains(name))
+                    && have.args.at(0).is_some_and(|have| have.name == arg.name)
+            });
+            if let Some(same) = same.filter(|_| bare) {
+                option.args = same.args.clone();
+            }
+        }
+        inherit_values(&mut sub.subcommands, top);
     }
 }
 
@@ -585,5 +609,37 @@ mod tests {
             setup(&base, &[&one, &two]),
             "get a b || exit 1; ( make two ) || echo 'two: install failed' >&2; true"
         );
+    }
+
+    #[test]
+    fn repeated_options_take_the_values_of_the_top_one() {
+        let mut spec: Spec = serde_json_lenient::from_str(
+            r#"{"name":"t",
+                "options":[{"name":"--dir","args":{"name":"dir","template":"folders"}}],
+                "subcommands":[{"name":"a","options":[
+                    {"name":["-d","--dir"],"args":{"name":"dir"}},
+                    {"name":"--dir","args":{"name":"other"}}]}]}"#,
+        )
+        .unwrap();
+        let top = spec.options.clone();
+        inherit_values(&mut spec.subcommands, &top);
+        let options = &spec.subcommands[0].options;
+        assert!(options[0].args.at(0).unwrap().template.folders());
+        assert!(!options[1].args.at(0).unwrap().template.folders());
+    }
+
+    #[test]
+    fn extra_help_adds_the_names_that_are_new() {
+        let options = |json: &str| Spec {
+            options: serde_json_lenient::from_str(json).unwrap(),
+            ..Spec::default()
+        };
+        let mut spec = options(r#"[{"name":["-c","--clean"]}]"#);
+        merge_extra(
+            &mut spec,
+            options(r#"[{"name":["-c","--cascade"]},{"name":["-c","--clean"]}]"#),
+        );
+        assert_eq!(spec.options.len(), 2);
+        assert_eq!(spec.options[1].name.all(), ["--cascade"]);
     }
 }
