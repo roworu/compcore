@@ -570,17 +570,16 @@
       ],
       "args": [
         {
-          "name": "run"
+          "name": "script",
+          "template": [
+            "npm:scripts",
+            "filepaths"
+          ]
         },
         {
-          "name": "file",
-          "template": "filepaths"
-        },
-        {
-          "name": "or"
-        },
-        {
-          "name": "script"
+          "name": "args",
+          "isOptional": true,
+          "isVariadic": true
         }
       ],
       "priority": 76
@@ -1111,7 +1110,7 @@
     },
     {
       "name": "x",
-      "description": "Eslint Execute a package binary (CLI), installing if needed (bunx)",
+      "description": "Vite Execute a package binary (CLI), installing if needed (bunx)",
       "options": [
         {
           "name": "--bun",
@@ -2129,7 +2128,7 @@
     },
     {
       "name": "add",
-      "description": "Tailwindcss Add a dependency to package.json (bun a)",
+      "description": "@remix-run/dev Add a dependency to package.json (bun a)",
       "options": [
         {
           "name": [
@@ -2444,7 +2443,7 @@
     },
     {
       "name": "remove",
-      "description": "Browserify Remove a dependency from package.json (bun rm)",
+      "description": "Babel-core Remove a dependency from package.json (bun rm)",
       "options": [
         {
           "name": [
@@ -2716,7 +2715,7 @@
     },
     {
       "name": "update",
-      "description": "Elysia Update outdated dependencies",
+      "description": "@evan/duckdb Update outdated dependencies",
       "options": [
         {
           "name": [
@@ -4631,8 +4630,84 @@
       "description": "Additional package management utilities",
       "subcommands": [
         {
-          "name": "bun",
+          "name": "scan",
           "description": "Scan all packages in lockfile for security vulnerabilities"
+        },
+        {
+          "name": "pack",
+          "description": "Create a tarball of the current workspace"
+        },
+        {
+          "name": "bin",
+          "description": "Print the path to bin folder"
+        },
+        {
+          "name": "ls",
+          "description": "List the tree of installed dependencies"
+        },
+        {
+          "name": "why",
+          "description": "Show dependency tree explaining why a package is installed"
+        },
+        {
+          "name": "diff",
+          "description": "Show what changed between two versions of a package (or vs a folder/tarball)"
+        },
+        {
+          "name": "licenses",
+          "description": "List installed packages grouped by license"
+        },
+        {
+          "name": "whoami",
+          "description": "Print the current npm username"
+        },
+        {
+          "name": "view",
+          "description": "View package metadata from the registry (use `bun info` instead)"
+        },
+        {
+          "name": "version",
+          "description": "Bump the version in package.json and create a git tag"
+        },
+        {
+          "name": "pkg",
+          "description": "Manage data in package.json"
+        },
+        {
+          "name": "hash",
+          "description": "Generate & print the hash of the current lockfile"
+        },
+        {
+          "name": "hash-string",
+          "description": "Print the string used to hash the lockfile"
+        },
+        {
+          "name": "hash-print",
+          "description": "Print the hash stored in the current lockfile"
+        },
+        {
+          "name": "cache",
+          "description": "Print the path to the cache folder"
+        },
+        {
+          "name": "fetch",
+          "description": "Download all dependencies into the cache without installing"
+        },
+        {
+          "name": "migrate",
+          "description": "Migrate another package manager's lockfile without installing anything"
+        },
+        {
+          "name": "untrusted",
+          "description": "Print current untrusted dependencies with scripts"
+        },
+        {
+          "name": "trust",
+          "description": "Run scripts for untrusted dependencies and add to `trustedDependencies`"
+        },
+        {
+          "name": "default-trusted",
+          "description": "Print the default trusted dependencies list"
         }
       ],
       "args": [
@@ -4643,7 +4718,7 @@
     },
     {
       "name": "info",
-      "description": "@shumai/shumai Display package metadata from the registry",
+      "description": "@zarfjs/zarf Display package metadata from the registry",
       "options": [
         {
           "name": [
@@ -4912,7 +4987,7 @@
     },
     {
       "name": "why",
-      "description": "Hono Explain why a package is installed",
+      "description": "Zod Explain why a package is installed",
       "options": [
         {
           "name": [
@@ -6379,7 +6454,7 @@
     },
     {
       "name": "create",
-      "description": "Astro Create a new project from a template (bun c)"
+      "description": "Next-app Create a new project from a template (bun c)"
     },
     {
       "name": "upgrade",
@@ -6973,8 +7048,11 @@
     }
   ],
   "args": {
-    "name": "file",
-    "template": "filepaths",
+    "name": "script",
+    "template": [
+      "npm:scripts",
+      "filepaths"
+    ],
     "isOptional": true
   }
 }

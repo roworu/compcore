@@ -17,8 +17,27 @@
     "build"
   ],
   "args": {
-    "name": "file",
-    "template": "filepaths",
+    "name": "script",
+    "template": [
+      "npm:scripts",
+      "filepaths"
+    ],
     "isOptional": true
+  },
+  "subArgs": {
+    "run": [
+      {
+        "name": "script",
+        "template": [
+          "npm:scripts",
+          "filepaths"
+        ]
+      },
+      {
+        "name": "args",
+        "isOptional": true,
+        "isVariadic": true
+      }
+    ]
   }
 }

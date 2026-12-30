@@ -107,9 +107,17 @@
     },
     {
       "name": "run",
-      "args": {
-        "name": "script"
-      },
+      "args": [
+        {
+          "name": "script",
+          "template": "npm:scripts"
+        },
+        {
+          "name": "args",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ],
       "priority": 76
     },
     {
@@ -427,5 +435,10 @@
         "name": "value"
       }
     }
-  ]
+  ],
+  "args": {
+    "name": "script",
+    "template": "npm:scripts",
+    "isOptional": true
+  }
 }

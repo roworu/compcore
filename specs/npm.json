@@ -87,7 +87,8 @@
    ],
    "args": [
     {
-     "name": "script"
+     "name": "script",
+     "template": "npm:scripts"
     },
     {
      "name": "args",

@@ -16,5 +16,23 @@
     "dlx",
     "update",
     "test"
-  ]
+  ],
+  "args": {
+    "name": "script",
+    "template": "npm:scripts",
+    "isOptional": true
+  },
+  "subArgs": {
+    "run": [
+      {
+        "name": "script",
+        "template": "npm:scripts"
+      },
+      {
+        "name": "args",
+        "isOptional": true,
+        "isVariadic": true
+      }
+    ]
+  }
 }

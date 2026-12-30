@@ -57,7 +57,7 @@ the engine reads:
   really takes one, and `"isOptional": true` for `--opt[=VALUE]` forms.
 - `template`: `"filepaths"` (files and folders) or `"folders"`; args without one complete
   nothing, except their `suggestions`. `packages:<manager>`, `git:<branches|tags|remotes|refs|stashes>`,
-  `make:targets`, `<docker|podman>:<images|containers|volumes|networks>` (and `podman:pods`),
+  `make:targets`, `npm:scripts`, `<docker|podman>:<images|containers|volumes|networks>` (and `podman:pods`),
   `ssh:<hosts|remotes>`, `systemd:units`, `processes:<pids|names>` and
   `accounts:<users|groups>` complete what the system has, see part 2.
 - `isPersistent` options are also taken after subcommands, use it for global options.
@@ -197,8 +197,9 @@ flatpak) completes the names in that manager's local cache, read once per proces
 `git:` templates complete branches, tags, remotes, remote branches (`refs` has all three) and
 stashes of the repository around the cwd, read from its `.git` files (loose refs,
 packed-refs, config, the stash log), worktrees included. `make:targets` reads the makefile in
-the cwd; a `## text` after a rule becomes its description. `docker:` and `podman:` templates
-run the program's own listing, kept for five seconds.
+the cwd; a `## text` after a rule becomes its description. `npm:scripts` lists the
+scripts of the nearest `package.json`, with the command each one runs. `docker:` and `podman:`
+templates run the program's own listing, kept for five seconds.
 
 `ssh:hosts` completes the `Host` names of `~/.ssh/config` and `/etc/ssh/ssh_config` (with
 their `Include`s) and the unhashed names of `~/.ssh/known_hosts`; `ssh:remotes` gives the same
@@ -230,7 +231,7 @@ bundled and user specs are declarative and never run anything. package names com
 manager's local cache with cache-only queries (`apt-cache pkgnames`, `dnf -C repoquery
 --available`, `pacman -Ssq`, `zypper --no-refresh search`, `apk search`, `brew formulae`,
 `flatpak remote-ls --cached`): they print names, don't touch the network and change nothing.
-git refs, make targets, ssh hosts, systemd units, processes, users and groups are read from
+git refs, make targets, scripts of package.json, ssh hosts, systemd units, processes, users and groups are read from
 files, nothing runs. docker and podman objects come
 from `<docker|podman> image ls`, `ps --all`, `volume ls`, `network ls` and `pod ps` with a
 `--format`: they list, change nothing, and are bounded like a probe (one second, 1 MiB).

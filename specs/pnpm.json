@@ -518,8 +518,12 @@
       ]
     },
     {
-      "name": "recursive",
-      "description": "Concurrently runs a command in all subdirectory projects [aliases: multi, m]",
+      "name": [
+        "recursive",
+        "multi",
+        "m"
+      ],
+      "description": "Concurrently runs a command in all subdirectory projects",
       "options": [
         {
           "name": [
@@ -2339,8 +2343,12 @@
       ]
     },
     {
-      "name": "update",
-      "description": "Update packages to their newest version based on the specified range [aliases: up, upgrade]",
+      "name": [
+        "update",
+        "up",
+        "upgrade"
+      ],
+      "description": "Update packages to their newest version based on the specified range",
       "options": [
         {
           "name": [
@@ -5839,8 +5847,13 @@
       ]
     },
     {
-      "name": "view",
-      "description": "View registry information about a package [aliases: info, show, v]",
+      "name": [
+        "view",
+        "info",
+        "show",
+        "v"
+      ],
+      "description": "View registry information about a package",
       "options": [
         {
           "name": "--registry",
@@ -8848,8 +8861,13 @@
       ]
     },
     {
-      "name": "search",
-      "description": "Search for packages in the registry [aliases: s, se, find]",
+      "name": [
+        "search",
+        "s",
+        "se",
+        "find"
+      ],
+      "description": "Search for packages in the registry",
       "options": [
         {
           "name": "--json",
@@ -10559,8 +10577,14 @@
       ]
     },
     {
-      "name": "remove",
-      "description": "Removes packages from `node_modules` and from the project's `package.json` [aliases: uninstall, rm, un, uni]",
+      "name": [
+        "remove",
+        "uninstall",
+        "rm",
+        "un",
+        "uni"
+      ],
+      "description": "Removes packages from `node_modules` and from the project's `package.json`",
       "options": [
         {
           "name": [
@@ -12101,8 +12125,12 @@
       ]
     },
     {
-      "name": "test",
-      "description": "Runs a package's \"test\" script, if one was provided [aliases: t, tst]",
+      "name": [
+        "test",
+        "t",
+        "tst"
+      ],
+      "description": "Runs a package's \"test\" script, if one was provided",
       "priority": 75
     },
     {
@@ -12359,11 +12387,12 @@
       "args": [
         {
           "name": "script",
-          "isOptional": true,
-          "isVariadic": true
+          "template": "npm:scripts"
         },
         {
-          "name": "a"
+          "name": "args",
+          "isOptional": true,
+          "isVariadic": true
         }
       ],
       "priority": 76
@@ -16200,8 +16229,13 @@
       ]
     },
     {
-      "name": "ci",
-      "description": "Runs clean then install with a frozen lockfile [aliases: clean-install, ic, install-clean]",
+      "name": [
+        "ci",
+        "clean-install",
+        "ic",
+        "install-clean"
+      ],
+      "description": "Runs clean then install with a frozen lockfile",
       "options": [
         {
           "name": [
@@ -20252,6 +20286,10 @@
         {
           "name": "list",
           "description": "List the decisions in pnpm-workspace.yaml and what awaits approval [alias: ls]"
+        },
+        {
+          "name": "check",
+          "description": "Fail when dependencies have permissions awaiting approval"
         },
         {
           "name": "help",
@@ -25732,5 +25770,10 @@
       ],
       "description": "Print help (see a summary with '-h')"
     }
-  ]
+  ],
+  "args": {
+    "name": "script",
+    "template": "npm:scripts",
+    "isOptional": true
+  }
 }

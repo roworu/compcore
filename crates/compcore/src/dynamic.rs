@@ -31,7 +31,7 @@ impl Value {
     }
 }
 
-/// values of a `git:`, `make:`, `docker:`, `podman:`, `ssh:`, `systemd:`, `processes:` or
+/// values of a `git:`, `make:`, `npm:`, `docker:`, `podman:`, `ssh:`, `systemd:`, `processes:` or
 /// `accounts:` template, none for other templates
 pub fn values(
     template: &str,
@@ -42,6 +42,7 @@ pub fn values(
     let (source, kind) = template.split_once(':')?;
     match source {
         "git" => Some(git(kind, cwd)),
+        "npm" if kind == "scripts" => Some(package_scripts(cwd)),
         "make" if kind == "targets" => Some(make_targets(cwd)),
         "docker" | "podman" => Some(containers(source, kind, path_var).to_vec()),
         "ssh" => Some(ssh(kind, home, Path::new("/etc/ssh"))),
@@ -422,6 +423,24 @@ fn make_targets(cwd: &Path) -> Vec<Value> {
     targets
 }
 
+/// the scripts of the nearest `package.json` at or above `cwd`, with what each one runs
+fn package_scripts(cwd: &Path) -> Vec<Value> {
+    let text = cwd
+        .ancestors()
+        .find_map(|dir| std::fs::read_to_string(dir.join("package.json")).ok())
+        .unwrap_or_default();
+    let package: serde_json_lenient::Value =
+        serde_json_lenient::from_str(&text).unwrap_or_default();
+    let scripts = package
+        .get("scripts")
+        .and_then(|scripts| scripts.as_object());
+    scripts
+        .into_iter()
+        .flatten()
+        .map(|(name, command)| Value::new(name, command.as_str()))
+        .collect()
+}
+
 // a few seconds keep the listing from running on every keystroke while still showing a new
 // container soon
 const CONTAINERS_TTL: Duration = Duration::from_secs(5);
@@ -684,6 +703,28 @@ mod tests {
         assert_eq!(names(&accounts("users", &dir)), ["me", "root"]);
         assert_eq!(names(&accounts("groups", &dir)), ["root", "wheel"]);
         assert!(accounts("other", &dir).is_empty());
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn scripts_come_from_the_nearest_package_json() {
+        let dir = temp("npm");
+        std::fs::create_dir_all(dir.join("app/src")).unwrap();
+        std::fs::write(dir.join("package.json"), r#"{"scripts":{"root":"x"}}"#).unwrap();
+        std::fs::write(
+            dir.join("app/package.json"),
+            r#"{"name":"app","scripts":{"build":"vite build","test:unit":"vitest"}}"#,
+        )
+        .unwrap();
+        let scripts = values("npm:scripts", &dir.join("app/src"), "", None).unwrap();
+        assert_eq!(names(&scripts), ["build", "test:unit"]);
+        assert_eq!(scripts[0].description.as_deref(), Some("vite build"));
+        std::fs::write(dir.join("app/package.json"), "broken").unwrap();
+        assert!(
+            values("npm:scripts", &dir.join("app"), "", None)
+                .unwrap()
+                .is_empty()
+        );
         std::fs::remove_dir_all(&dir).ok();
     }
 }

@@ -123,9 +123,17 @@
       {
         "name": "run",
         "priority": 76,
-        "args": {
-          "name": "script"
-        }
+        "args": [
+          {
+            "name": "script",
+            "template": "npm:scripts"
+          },
+          {
+            "name": "args",
+            "isOptional": true,
+            "isVariadic": true
+          }
+        ]
       },
       {
         "name": "tag"
@@ -170,5 +178,10 @@
         "name": "workspaces"
       }
     ]
+  },
+  "args": {
+    "name": "script",
+    "template": "npm:scripts",
+    "isOptional": true
   }
 }
