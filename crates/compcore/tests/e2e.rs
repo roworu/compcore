@@ -11,11 +11,11 @@ use std::{
 
 // budgets for a release build, a few times what a laptop takes so a busy ci runner passes,
 // small enough that a slip like parsing every spec at start or per keystroke fails
-const COLD_BUDGET: Duration = Duration::from_millis(300);
-const FIRST_BUDGET: Duration = Duration::from_millis(300);
+const COLD_BUDGET: Duration = Duration::from_millis(100);
+const FIRST_BUDGET: Duration = Duration::from_millis(50);
 const WARM_MEDIAN_BUDGET: Duration = Duration::from_millis(2);
 const WARM_MAX_BUDGET: Duration = Duration::from_millis(50);
-const PEAK_MEMORY_BUDGET_KIB: u64 = 64 * 1024;
+const PEAK_MEMORY_BUDGET_KIB: u64 = 32 * 1024;
 
 const BIN: &str = env!("CARGO_BIN_EXE_compcore");
 
@@ -278,10 +278,6 @@ fn serve_answers_each_request_until_its_input_ends() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// lines of the other big specs. only one of these stays in memory, so changing between them
-/// loads one again: that has to fit the budget of a first answer, not of typing
-const OTHER_CLOUDS: &[&str] = &["gcloud compute instances cre", "az vm cre"];
-
 /// command lines across the bundled specs, files, PATH and the project's git and make
 const WORKLOAD: &[&str] = &[
     "gi",
@@ -291,6 +287,10 @@ const WORKLOAD: &[&str] = &[
     "git switch m",
     "aws ec2 describe-inst",
     "aws s3 ",
+    "gcloud compute instances cre",
+    "az network vnet cre",
+    "gcloud container clusters create --",
+    "az vm create --",
     "aws ec2 describe-instances --inst",
     "podman run --",
     "docker ",
@@ -311,7 +311,7 @@ const WORKLOAD: &[&str] = &[
 )]
 fn latency_and_memory_stay_in_budget() {
     let dir = fixture("perf");
-    // a fresh process answering one line, aws's gzipped spec included
+    // a fresh process answering one line, aws's packed spec included
     let started = Instant::now();
     let cold = run(&dir, &["complete", "--no-probe", "aws ec2 describe-inst"]);
     let cold_time = started.elapsed();
@@ -320,7 +320,7 @@ fn latency_and_memory_stay_in_budget() {
     let mut server = Server::start(&dir);
     // the first answer of each line loads its spec, later ones are what typing feels like
     let mut first = Vec::new();
-    for (seq, line) in OTHER_CLOUDS.iter().chain(WORKLOAD).enumerate() {
+    for (seq, line) in WORKLOAD.iter().enumerate() {
         let started = Instant::now();
         server.ask(seq as u64, line);
         first.push((started.elapsed(), *line));

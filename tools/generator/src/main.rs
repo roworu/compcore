@@ -15,7 +15,7 @@ use std::{
 use compcore_spec::{
     Args, Opt, Spec,
     help::{self, Hints},
-    merge_child,
+    merge_child, pack,
     runner::{self, Limits},
 };
 use serde::Deserialize;
@@ -172,7 +172,7 @@ struct Command {
     /// shell command that installs what no package has
     install: Option<String>,
     /// shell command that prints the whole spec, for programs without parseable help. its
-    /// spec is shipped gzipped
+    /// spec is shipped packed, see `pack.rs`
     script: Option<String>,
     description: Option<String>,
     /// arguments that print the program's help
@@ -270,7 +270,7 @@ fn generate(commands: &[&Command], out: &Path) -> Result<(), String> {
     }
 }
 
-/// writes what `script` prints to `path`, gzipped
+/// writes the spec `script` prints to `path`, packed
 fn run_script(script: &str, path: &Path) -> Result<(), String> {
     let output = std::process::Command::new("sh")
         .args(["-c", script])
@@ -280,14 +280,14 @@ fn run_script(script: &str, path: &Path) -> Result<(), String> {
     if !output.status.success() {
         return Err("its script failed".into());
     }
-    serde_json_lenient::from_slice::<Spec>(&output.stdout)
+    let spec = compcore_spec::parse(&String::from_utf8_lossy(&output.stdout))
         .map_err(|error| format!("its script printed no spec: {error}"))?;
-    let file = std::fs::File::create(path)
-        .map_err(|error| format!("can't write {}: {error}", path.display()))?;
-    let mut gzip = flate2::write::GzEncoder::new(file, flate2::Compression::best());
-    std::io::Write::write_all(&mut gzip, &output.stdout)
-        .and_then(|()| gzip.finish().map(drop))
-        .map_err(|error| format!("can't write {}: {error}", path.display()))
+    let packed = pack::pack(&spec)?;
+    let whole = pack::Packed::open(packed.clone().into())?.whole();
+    if whole.as_ref() != Some(&spec) {
+        return Err("packing changed its spec".into());
+    }
+    std::fs::write(path, packed).map_err(|error| format!("can't write {}: {error}", path.display()))
 }
 
 /// a spec from the program's help, filled and overlaid

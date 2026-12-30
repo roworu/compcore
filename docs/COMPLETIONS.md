@@ -26,7 +26,7 @@ knows it yet. adding a command is data: one `gens/<command>.json` says how
   from memory. the parser is generic; an overlay is for what no help text can say: argument
   kinds, value suggestions, priorities, and programs whose help isn't in a parseable shape.
 - one file per command: `specs/<command>.json`, `"name"` equal to the file name.
-  the aws spec is the exception, it is shipped gzipped as `aws.json.gz`.
+  the aws, gcloud and az specs are the exception, they are shipped packed as `<command>.json.gz`.
 
 ### the spec format
 
@@ -119,7 +119,7 @@ not one parser per program:
 - `extraHelp`: more help invocations merged into the top spec, like pacman's per-operation
   help.
 - `script`: a shell command that prints the whole spec, for programs without parseable help;
-  the spec is gzipped.
+  the spec is packed.
 - `handwritten`: the spec is written by hand and regeneration skips it.
 
 #### add a command
@@ -166,8 +166,10 @@ aws prints no parseable help, it has command tables instead: its gen's `script` 
 the installed aws cli (`tools/generator/aws.py`): every
 service, its operations with their first help sentence, their options, and fixed values of
 up to 20 choices. option descriptions are only kept for the global options, they would
-triple the size. the json is gzipped to `specs/aws.json.gz`, which is a few
-hundred kilobytes instead of megabytes; the engine decompresses it when aws is first completed.
+triple the size. the result is packed to
+`specs/aws.json.gz` (`crates/compcore-spec/src/pack.rs`): a gzipped index with the services, then
+every subcommand of more than 2 KiB gzipped on its own. the engine reads the index and the parts
+of the subcommands being typed, a few milliseconds the first time instead of the whole spec.
 
 gcloud and az work the same way: `gcloud.py` converts the command tree that gcloud writes about
 itself, `az.py` reads the command table and help of the azure cli.

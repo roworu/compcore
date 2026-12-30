@@ -19,7 +19,6 @@ name = "compcore"
 version = "0.1.5"
 dependencies = [
  "compcore-spec",
- "flate2",
  "serde",
  "serde_json_lenient",
 ]
@@ -29,7 +28,6 @@ name = "compcore-gen"
 version = "0.0.0"
 dependencies = [
  "compcore-spec",
- "flate2",
  "serde",
  "serde_json_lenient",
 ]
@@ -38,6 +36,7 @@ dependencies = [
 name = "compcore-spec"
 version = "0.1.0"
 dependencies = [
+ "flate2",
  "serde",
  "serde_json_lenient",
 ]

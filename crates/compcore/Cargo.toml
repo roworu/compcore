@@ -10,7 +10,5 @@ publish = false
 
 [dependencies]
 compcore-spec = { path = "../compcore-spec" }
-# the aws spec is shipped gzipped
-flate2 = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json_lenient = "0.2"

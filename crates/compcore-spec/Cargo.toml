@@ -8,5 +8,7 @@ authors.workspace = true
 publish = false
 
 [dependencies]
+# the cloud specs are shipped packed
+flate2 = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json_lenient = "0.2"

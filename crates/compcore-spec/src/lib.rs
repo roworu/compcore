@@ -3,6 +3,7 @@
 
 pub mod help;
 pub mod model;
+pub mod pack;
 pub mod runner;
 
 pub use model::{Arg, Args, Names, Opt, Spec, Suggestion, Templates, merge_child, parse};

@@ -1,12 +1,13 @@
 //! the bundled completion specs and the specs folder of the user. the spec model and parser
 //! live in the shared compcore-spec crate, the same one the generator uses
 
+use compcore_spec::pack::Packed;
 use std::{
     borrow::Cow,
     collections::HashMap,
     io::Read,
     path::{Path, PathBuf},
-    sync::{Arc, Mutex, OnceLock},
+    sync::{Arc, OnceLock},
 };
 
 pub use compcore_spec::{Arg, Opt, Spec, Suggestion, parse};
@@ -19,7 +20,7 @@ const MAX_SPEC_BYTES: u64 = 8 << 20;
 struct Bundled {
     name: &'static str,
     bytes: &'static [u8],
-    gzip: bool,
+    packed: bool,
 }
 
 macro_rules! spec {
@@ -27,14 +28,14 @@ macro_rules! spec {
         Bundled {
             name: $name,
             bytes: include_bytes!(concat!("../../../specs/", $name, ".json")),
-            gzip: false,
+            packed: false,
         }
     };
-    (gzip $name:literal) => {
+    (packed $name:literal) => {
         Bundled {
             name: $name,
             bytes: include_bytes!(concat!("../../../specs/", $name, ".json.gz")),
-            gzip: true,
+            packed: true,
         }
     };
 }
@@ -55,8 +56,8 @@ const BUNDLED: &[Bundled] = &[
     spec!("apt-get"),
     spec!("apt"),
     spec!("awk"),
-    spec!(gzip "aws"),
-    spec!(gzip "az"),
+    spec!(packed "aws"),
+    spec!(packed "az"),
     spec!("basename"),
     spec!("blkid"),
     spec!("bootctl"),
@@ -101,7 +102,7 @@ const BUNDLED: &[Bundled] = &[
     spec!("flatpak"),
     spec!("free"),
     spec!("gcc"),
-    spec!(gzip "gcloud"),
+    spec!(packed "gcloud"),
     spec!("gdb"),
     spec!("genfstab"),
     spec!("gh"),
@@ -279,53 +280,57 @@ const BUNDLED: &[Bundled] = &[
     spec!("zypper"),
 ];
 
-/// a spec's json, parsed the first time it is asked for. the cloud specs are gzipped,
-/// they are megabytes of service and operation names otherwise
+/// a spec, read the first time it is asked for
 struct Entry {
     bytes: Cow<'static, [u8]>,
-    gzip: bool,
-    /// where the json is from, for errors
+    /// the cloud specs are megabytes, they are packed to read only what is typed
+    packed: bool,
+    /// where the spec is from, for errors
     origin: String,
-    spec: OnceLock<Option<Arc<Spec>>>,
-    /// kept apart from the spec, which may not stay in memory
-    description: OnceLock<Option<String>>,
+    spec: OnceLock<Option<Loaded>>,
+}
+
+/// a spec the engine walks, with the parts that are still to be read
+pub(crate) struct Loaded {
+    pub(crate) spec: Arc<Spec>,
+    pub(crate) packed: Option<Packed>,
 }
 
 impl Entry {
-    fn new(bytes: impl Into<Cow<'static, [u8]>>, gzip: bool, origin: String) -> Entry {
+    fn new(bytes: impl Into<Cow<'static, [u8]>>, packed: bool, origin: String) -> Entry {
         Entry {
             bytes: bytes.into(),
-            gzip,
+            packed,
             origin,
             spec: OnceLock::new(),
-            description: OnceLock::new(),
         }
     }
 
-    fn json(&self) -> Result<Cow<'_, str>, String> {
-        match self.gzip {
-            false => Ok(String::from_utf8_lossy(&self.bytes)),
-            true => {
-                let mut json = String::new();
-                flate2::read::GzDecoder::new(&self.bytes[..])
-                    .read_to_string(&mut json)
-                    .map_err(|error| format!("not gzip: {error}"))?;
-                Ok(Cow::Owned(json))
-            }
+    fn read(&self) -> Result<Loaded, String> {
+        if !self.packed {
+            return Ok(Loaded {
+                spec: Arc::new(parse(&String::from_utf8_lossy(&self.bytes))?),
+                packed: None,
+            });
         }
+        let packed = Packed::open(self.bytes.clone())?;
+        Ok(Loaded {
+            spec: Arc::new(packed.top.clone()),
+            packed: Some(packed),
+        })
     }
 
     // a broken spec says so once, then counts as missing
-    fn spec(&self) -> Option<Arc<Spec>> {
-        self.spec.get_or_init(|| self.parse()).clone()
-    }
-
-    fn parse(&self) -> Option<Arc<Spec>> {
-        let result = self.json().and_then(|json| parse(&json));
-        result
-            .inspect_err(|error| eprintln!("completion spec {} is broken: {error}", self.origin))
-            .ok()
-            .map(Arc::new)
+    fn loaded(&self) -> Option<&Loaded> {
+        self.spec
+            .get_or_init(|| {
+                self.read()
+                    .inspect_err(|error| {
+                        eprintln!("completion spec {} is broken: {error}", self.origin)
+                    })
+                    .ok()
+            })
+            .as_ref()
     }
 }
 
@@ -333,8 +338,6 @@ impl Entry {
 #[derive(Default)]
 pub struct Specs {
     entries: HashMap<String, Entry>,
-    /// the gzipped spec used last. each takes tens of megabytes parsed, so only one stays
-    large: Mutex<Option<(String, Arc<Spec>)>>,
     prober: Prober,
 }
 
@@ -349,7 +352,7 @@ impl Specs {
         };
         for bundled in BUNDLED {
             let origin = format!("{} bundled with compcore", bundled.name);
-            let entry = Entry::new(bundled.bytes, bundled.gzip, origin);
+            let entry = Entry::new(bundled.bytes, bundled.packed, origin);
             specs.entries.insert(bundled.name.to_string(), entry);
         }
         let Some(entries) = dir.and_then(|dir| std::fs::read_dir(dir).ok()) else {
@@ -379,29 +382,18 @@ impl Specs {
         self.entries.insert(name.to_string(), entry);
     }
 
-    /// spec of the command `name`
+    /// spec of the command `name`, with everything in it
     pub fn get(&self, name: &str) -> Option<Arc<Spec>> {
-        let entry = self.entries.get(name)?;
-        if !entry.gzip {
-            return entry.spec();
+        let loaded = self.loaded(name)?;
+        match &loaded.packed {
+            None => Some(loaded.spec.clone()),
+            Some(packed) => packed.whole().map(Arc::new),
         }
-        let mut large = self.large.lock().unwrap();
-        if let Some((_, spec)) = large.as_ref().filter(|(kept, _)| kept == name) {
-            return Some(spec.clone());
-        }
-        // the old one goes before the new one is read
-        *large = None;
-        let spec = entry.parse()?;
-        *large = Some((name.to_string(), spec.clone()));
-        Some(spec)
     }
 
-    /// what the command `name` does
-    pub(crate) fn description(&self, name: &str) -> Option<&String> {
-        let description = &self.entries.get(name)?.description;
-        description
-            .get_or_init(|| self.get(name)?.description.clone())
-            .as_ref()
+    /// spec of the command `name`, with the parts of a packed one apart
+    pub(crate) fn loaded(&self, name: &str) -> Option<&Loaded> {
+        self.entries.get(name)?.loaded()
     }
 
     /// spec of an unknown command from its own help or man page, cached in memory and on disk
@@ -435,7 +427,7 @@ mod tests {
     fn every_bundled_spec_is_listed_and_parses() {
         let mut listed: Vec<String> = BUNDLED
             .iter()
-            .map(|bundled| match bundled.gzip {
+            .map(|bundled| match bundled.packed {
                 true => format!("{}.json.gz", bundled.name),
                 false => format!("{}.json", bundled.name),
             })
@@ -491,16 +483,15 @@ mod tests {
     }
 
     #[test]
-    fn only_one_large_spec_is_kept() {
+    fn packed_specs_are_whole_for_other_programs() {
         let specs = Specs::load(None, None);
-        let aws = specs.get("aws").unwrap();
-        assert!(Arc::ptr_eq(&aws, &specs.get("aws").unwrap()));
-        assert!(specs.get("az").is_some());
-        assert_eq!(Arc::strong_count(&aws), 1);
-        // the description doesn't bring the spec back
-        specs.description("aws").unwrap();
-        specs.get("az").unwrap();
-        specs.description("aws").unwrap();
-        assert_eq!(specs.large.lock().unwrap().as_ref().unwrap().0, "az");
+        for name in ["aws", "az", "gcloud"] {
+            let count = |spec: &Spec| spec.subcommands.iter().map(|s| s.subcommands.len()).sum();
+            let (whole, top): (usize, usize) = (
+                count(&specs.get(name).unwrap()),
+                count(&specs.loaded(name).unwrap().spec),
+            );
+            assert!(whole > 500 && whole > top * 2, "{name}: {whole} and {top}");
+        }
     }
 }

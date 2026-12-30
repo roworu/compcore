@@ -6,6 +6,5 @@ publish = false
 
 [dependencies]
 compcore-spec = { path = "../../crates/compcore-spec" }
-flate2 = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json_lenient = { version = "0.2", features = ["preserve_order"] }

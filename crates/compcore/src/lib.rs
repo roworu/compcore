@@ -20,6 +20,7 @@ use std::path::{Path, PathBuf};
 pub use session::Session;
 pub use spec::Specs;
 
+use compcore_spec::pack::{self, Packed};
 use parse::LineContext;
 use spec::{Arg, Opt, Spec, Suggestion};
 
@@ -134,13 +135,15 @@ pub fn complete_with(request: &Request, session: &Session, specs: &Specs) -> Com
                 .file_name()
                 .and_then(|name| name.to_str())
                 .unwrap_or(command);
-            match specs.get(name) {
-                Some(spec) => {
+            match specs.loaded(name) {
+                Some(loaded) => {
+                    let spec = &loaded.spec;
                     let aliases =
                         tool_aliases::aliases(name, &request.cwd, request.home.as_deref());
-                    let args = tool_aliases::expand(args, &aliases, &spec);
-                    add_from_spec(&mut found, spec.as_ref(), &args, &context, request);
-                    add_tool_aliases(&mut found, &aliases, &spec, &args, &context);
+                    let args = tool_aliases::expand(args, &aliases, spec);
+                    let packed = loaded.packed.as_ref();
+                    add_from_spec(&mut found, spec, packed, &args, &context, request);
+                    add_tool_aliases(&mut found, &aliases, spec, &args, &context);
                 }
                 None => {
                     // a command typed by its path may not be the one meant, and running
@@ -151,7 +154,7 @@ pub fn complete_with(request: &Request, session: &Session, specs: &Specs) -> Com
                     };
                     match probed {
                         Some(spec) => {
-                            add_from_spec(&mut found, spec.as_ref(), args, &context, request)
+                            add_from_spec(&mut found, spec.as_ref(), None, args, &context, request)
                         }
                         // files are what most commands take
                         None if !context.prefix.starts_with('-') => {
@@ -466,7 +469,9 @@ fn add_commands(
         if score(name, found.query).is_none() {
             continue;
         }
-        let description = specs.description(name);
+        let description = specs
+            .loaded(name)
+            .and_then(|loaded| loaded.spec.description.as_ref());
         let insert = |name: &str| format!("{} ", sources::escape(name, context.quote, true));
         found.add(
             std::slice::from_ref(name),
@@ -651,11 +656,13 @@ fn add_arg(found: &mut Found, arg: &Arg, context: &LineContext, request: &Reques
 fn add_from_spec(
     found: &mut Found,
     spec: &Spec,
+    packed: Option<&Packed>,
     words: &[String],
     context: &LineContext,
     request: &Request,
 ) {
     let mut node: &Spec = spec;
+    let mut path = String::new();
     let mut persistent: Vec<&Opt> = spec.options.iter().filter(|o| o.is_persistent).collect();
     let mut used: Vec<&Opt> = Vec::new();
     // arguments of the last option that are still to come, with the index of the next one
@@ -699,8 +706,10 @@ fn add_from_spec(
         if arg_ix == 0
             && let Some(sub) = node.subcommands.iter().find(|sub| sub.name.contains(word))
         {
-            node = sub;
-            persistent.extend(sub.options.iter().filter(|o| o.is_persistent));
+            // a big one is only listed there, its own part has the rest
+            path = pack::join(&path, sub);
+            node = packed.and_then(|packed| packed.part(&path)).unwrap_or(sub);
+            persistent.extend(node.options.iter().filter(|o| o.is_persistent));
             continue;
         }
         arg_ix += 1;
