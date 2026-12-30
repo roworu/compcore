@@ -520,6 +520,25 @@ fn add_paths(found: &mut Found, context: &LineContext, request: &Request, files:
     found.candidates.append(&mut paths.candidates);
 }
 
+/// folders zoxide knows whose last name matches
+fn add_zoxide_folders(found: &mut Found, context: &LineContext, request: &Request) {
+    let home = request.home.as_deref();
+    for (rank, path) in dynamic::zoxide_folders(home).into_iter().enumerate() {
+        let Some(name) = Path::new(&path).file_name().and_then(|name| name.to_str()) else {
+            continue;
+        };
+        let insert = |_: &str| format!("{} ", sources::escape(&path, context.quote, true));
+        let names = [name.to_string()];
+        if let Some(candidate) = found.add(&names, insert, None, Kind::Folder, None, false) {
+            candidate.group = rank;
+            candidate.label = match home.and_then(|home| Path::new(&path).strip_prefix(home).ok()) {
+                Some(rest) => format!("~/{}", rest.display()),
+                None => path.clone(),
+            };
+        }
+    }
+}
+
 /// files on the host of a typed `host:path`
 fn add_remote_paths(
     found: &mut Found,
@@ -595,6 +614,9 @@ fn add_arg(found: &mut Found, arg: &Arg, context: &LineContext, request: &Reques
         .and_then(packages::Manager::from_template)
     {
         add_packages(found, manager, context, request);
+    }
+    if arg.template.all().iter().any(|one| one == "zoxide:folders") {
+        add_zoxide_folders(found, context, request);
     }
     if request.probe_help
         && arg.template.all().iter().any(|one| one == "ssh:remotes")
@@ -1325,6 +1347,39 @@ mod tests {
         assert_eq!(labels(&found), ["src/", "my notes"]);
         assert_eq!(inserts(&found), ["scp-test:src/", r"scp-test:my\ notes "]);
         assert_eq!(labels(&at("rsync -a x scp-test:.h", true)), [".hidden"]);
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn z_completes_folders_of_zoxide() {
+        let dir = fixture("zoxide");
+        let home = dir.join("sub dir");
+        // on macos the database is elsewhere
+        let data = home.join(match cfg!(target_os = "macos") {
+            true => "Library/Application Support/zoxide",
+            false => ".local/share/zoxide",
+        });
+        std::fs::create_dir_all(&data).unwrap();
+        let mut db = 3u32.to_le_bytes().to_vec();
+        let known = [dir.join("bin"), home.join("deeper"), dir.join("gone")];
+        db.extend((known.len() as u64).to_le_bytes());
+        for (ix, path) in known.iter().enumerate() {
+            let path = path.to_str().unwrap();
+            db.extend((path.len() as u64).to_le_bytes());
+            db.extend(path.as_bytes());
+            db.extend((ix as f64 + 1.0).to_le_bytes());
+            db.extend(0u64.to_le_bytes());
+        }
+        std::fs::write(data.join("db.zo"), db).unwrap();
+        let found = complete_in(&dir, "z ");
+        // the best one first, and no folder that is gone
+        let bin = dir.join("bin").to_string_lossy().into_owned();
+        assert_eq!(labels(&found)[0], "bin/");
+        assert!(labels(&found).contains(&"~/deeper"));
+        assert!(labels(&found).contains(&bin.as_str()));
+        let found = complete_in(&dir, "z dee");
+        assert_eq!(labels(&found), ["~/deeper"]);
+        assert!(inserts(&found)[0].ends_with(r"/sub\ dir/deeper "));
         std::fs::remove_dir_all(&dir).ok();
     }
 }

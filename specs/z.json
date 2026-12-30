@@ -1,0 +1,5 @@
+{
+  "name": "z",
+  "description": "Go to a folder used before, by a part of its name",
+  "args": { "name": "folder", "template": ["zoxide:folders", "folders"] }
+}

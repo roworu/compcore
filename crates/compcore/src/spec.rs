@@ -270,8 +270,11 @@ const BUNDLED: &[Bundled] = &[
     spec!("yarn"),
     spec!("yay"),
     spec!("yum"),
+    spec!("z"),
     spec!("zcat"),
+    spec!("zi"),
     spec!("zip"),
+    spec!("zoxide"),
     spec!("zstd"),
     spec!("zypper"),
 ];

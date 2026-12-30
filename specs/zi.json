@@ -1,0 +1,5 @@
+{
+  "name": "zi",
+  "description": "Pick one of the folders used before",
+  "args": { "name": "keywords", "isOptional": true, "isVariadic": true }
+}

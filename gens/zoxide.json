@@ -1,0 +1,44 @@
+{
+  "base": "ubuntu",
+  "packages": [
+    "zoxide"
+  ],
+  "description": "Smarter cd command that learns your habits",
+  "top": [
+    "query",
+    "add",
+    "remove",
+    "edit",
+    "import",
+    "init"
+  ],
+  "subArgs": {
+    "add": {
+      "name": "paths",
+      "template": "folders",
+      "isVariadic": true
+    },
+    "remove": {
+      "name": "paths",
+      "template": [
+        "zoxide:folders",
+        "folders"
+      ],
+      "isVariadic": true
+    },
+    "init": {
+      "name": "shell",
+      "suggestions": [
+        "bash",
+        "elvish",
+        "fish",
+        "nushell",
+        "posix",
+        "powershell",
+        "tcsh",
+        "xonsh",
+        "zsh"
+      ]
+    }
+  }
+}

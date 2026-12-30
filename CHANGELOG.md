@@ -14,6 +14,7 @@
 - group make targets by their `##@ Title` sections
 - read the man page of a command without a spec when its `--help` is unusable
 - complete files on the host for `scp host:` and `rsync host:` when login asks nothing
+- complete the folders zoxide knows for `z`, and add specs for z, zi and zoxide
 
 ## 0.1.5 - 2026-12-22
 

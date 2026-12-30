@@ -59,7 +59,7 @@ the engine reads:
   nothing, except their `suggestions`. `packages:<manager>`, `git:<branches|tags|remotes|refs|stashes>`,
   `make:targets`, `npm:scripts`, `<docker|podman>:<images|containers|volumes|networks>` (and `podman:pods`),
   `ssh:<hosts|remotes>`, `systemd:units`, `processes:<pids|names>` and
-  `accounts:<users|groups>` complete what the system has, see part 2.
+  `accounts:<users|groups>` and `zoxide:folders` complete what the system has, see part 2.
 - `isPersistent` options are also taken after subcommands, use it for global options.
 - `hidden` hides a name until it is typed whole.
 
@@ -216,7 +216,7 @@ as `host:`, left open for the remote path of scp and rsync. once a host is typed
 folder, see safety. `systemd:units` lists the unit
 files of the system and user unit folders. `processes:pids` and `processes:names` read
 `/proc`, without kernel threads. `accounts:users` and `accounts:groups` read `/etc/passwd` and
-`/etc/group`.
+`/etc/group`. `zoxide:folders` reads the database of zoxide, best folders first.
 
 for a command with no spec, the engine (unless the frontend turns probing off) runs
 `<command> [sub] --help` once, parses it with the same parser, and caches the result in memory
@@ -254,8 +254,7 @@ forwards nothing and has two seconds. a listing is kept for 30 seconds, and a ho
 is left alone for five minutes. like any ssh to that host it follows the user's ssh config.
 `Request::probe_help` false and `compcore --no-probe` turn it off.
 
-runtime probing is the one place the engine starts a program to find completions: the command the
-user is already typing, with stdin closed, a fixed `C` locale, pagers disabled, a one second
+runtime probing starts a program that isn't one of these: the command the user is already typing, with stdin closed, a fixed `C` locale, pagers disabled, a one second
 deadline and a 256 KiB output cap. it is on by default because it is the only way a random
 cli gets useful completions; `Request::probe_help` false and `compcore --no-probe` turn it
 off. when that help is unusable, `man` prints the command's page. it is still an implicit

@@ -460,6 +460,61 @@ fn package_scripts(cwd: &Path) -> Vec<Value> {
         .collect()
 }
 
+/// the folders zoxide knows that still exist, best first
+pub fn zoxide_folders(home: Option<&Path>) -> Vec<String> {
+    let env = |name: &str| std::env::var_os(name).map(PathBuf::from);
+    let data = env("_ZO_DATA_DIR")
+        .or_else(|| env("XDG_DATA_HOME").map(|dir| dir.join("zoxide")))
+        .or_else(|| {
+            home.map(|home| match cfg!(target_os = "macos") {
+                true => home.join("Library/Application Support/zoxide"),
+                false => home.join(".local/share/zoxide"),
+            })
+        });
+    let bytes = data
+        .and_then(|dir| std::fs::read(dir.join("db.zo")).ok())
+        .unwrap_or_default();
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |now| now.as_secs());
+    let mut folders = parse_zoxide(&bytes, now).unwrap_or_default();
+    folders.retain(|folder| Path::new(folder).is_dir());
+    folders
+}
+
+/// the folders of a zoxide database, best first like zoxide ranks them. none when it isn't
+/// version 3: that is a u32 3 and a u64 count, then for each folder its path (a u64 length and
+/// the text), its rank as f64 and when it was last used as u64, all little endian
+fn parse_zoxide(bytes: &[u8], now: u64) -> Option<Vec<String>> {
+    fn take<const N: usize>(rest: &mut &[u8]) -> Option<[u8; N]> {
+        let (taken, after) = rest.split_first_chunk::<N>()?;
+        *rest = after;
+        Some(*taken)
+    }
+    let mut rest = bytes;
+    if u32::from_le_bytes(take(&mut rest)?) != 3 {
+        return None;
+    }
+    let count = u64::from_le_bytes(take(&mut rest)?);
+    let mut folders = Vec::new();
+    for _ in 0..count {
+        let len = usize::try_from(u64::from_le_bytes(take(&mut rest)?)).ok()?;
+        let (path, after) = rest.split_at_checked(len)?;
+        rest = after;
+        let rank = f64::from_le_bytes(take(&mut rest)?);
+        let used = u64::from_le_bytes(take(&mut rest)?);
+        let recent = match now.saturating_sub(used) {
+            0..3_600 => 4.0,
+            3_600..86_400 => 2.0,
+            86_400..604_800 => 0.5,
+            _ => 0.25,
+        };
+        folders.push((rank * recent, String::from_utf8_lossy(path).into_owned()));
+    }
+    folders.sort_by(|a, b| b.0.total_cmp(&a.0));
+    Some(folders.into_iter().map(|(_, path)| path).collect())
+}
+
 // a few seconds keep the listing from running on every keystroke while still showing a new
 // container soon
 const CONTAINERS_TTL: Duration = Duration::from_secs(5);
@@ -770,5 +825,27 @@ mod tests {
             ]
         );
         std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn zoxide_folders_are_ranked() {
+        let mut db = 3u32.to_le_bytes().to_vec();
+        db.extend(3u64.to_le_bytes());
+        for (path, rank, used) in [
+            ("/old", 8.0f64, 0u64),
+            ("/new", 3.0, 1_000_000),
+            ("/x", 1.0, 0),
+        ] {
+            db.extend((path.len() as u64).to_le_bytes());
+            db.extend(path.as_bytes());
+            db.extend(rank.to_le_bytes());
+            db.extend(used.to_le_bytes());
+        }
+        let found = parse_zoxide(&db, 1_000_010).unwrap();
+        assert_eq!(found, ["/new", "/old", "/x"]);
+        // a cut file and another version are not read
+        assert_eq!(parse_zoxide(&db[..db.len() - 1], 0), None);
+        db[0] = 4;
+        assert_eq!(parse_zoxide(&db, 0), None);
     }
 }

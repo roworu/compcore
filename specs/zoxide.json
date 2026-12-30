@@ -1,0 +1,272 @@
+{
+  "name": "zoxide",
+  "description": "Smarter cd command that learns your habits",
+  "subcommands": [
+    {
+      "name": "add",
+      "description": "Add a new directory or increment its rank",
+      "options": [
+        {
+          "name": [
+            "-s",
+            "--score"
+          ],
+          "description": "The rank to increment the entry if it exists or initialize it with if it doesn't",
+          "args": {
+            "name": "score"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        },
+        {
+          "name": [
+            "-V",
+            "--version"
+          ],
+          "description": "Print version"
+        }
+      ],
+      "args": {
+        "name": "paths",
+        "template": "folders",
+        "isVariadic": true
+      },
+      "priority": 76
+    },
+    {
+      "name": "edit",
+      "description": "Edit the database",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        },
+        {
+          "name": [
+            "-V",
+            "--version"
+          ],
+          "description": "Print version"
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "import",
+      "description": "Import entries from another application",
+      "options": [
+        {
+          "name": "--from",
+          "description": "Application to import from",
+          "args": {
+            "name": "from",
+            "suggestions": [
+              "autojump",
+              "z"
+            ]
+          }
+        },
+        {
+          "name": "--merge",
+          "description": "Merge into existing database"
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        },
+        {
+          "name": [
+            "-V",
+            "--version"
+          ],
+          "description": "Print version"
+        }
+      ],
+      "args": [
+        {
+          "name": "path",
+          "template": "filepaths"
+        }
+      ],
+      "priority": 75
+    },
+    {
+      "name": "init",
+      "description": "Generate shell configuration",
+      "options": [
+        {
+          "name": "--no-cmd",
+          "description": "Prevents zoxide from defining the `z` and `zi` commands"
+        },
+        {
+          "name": "--cmd",
+          "description": "Changes the prefix of the `z` and `zi` commands",
+          "args": {
+            "name": "cmd"
+          }
+        },
+        {
+          "name": "--hook",
+          "description": "Changes how often zoxide increments a directory's score",
+          "args": {
+            "name": "hook",
+            "suggestions": [
+              "none",
+              "prompt",
+              "pwd"
+            ]
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        },
+        {
+          "name": [
+            "-V",
+            "--version"
+          ],
+          "description": "Print version"
+        }
+      ],
+      "args": {
+        "name": "shell",
+        "suggestions": [
+          "bash",
+          "elvish",
+          "fish",
+          "nushell",
+          "posix",
+          "powershell",
+          "tcsh",
+          "xonsh",
+          "zsh"
+        ]
+      },
+      "priority": 75
+    },
+    {
+      "name": "query",
+      "description": "Search for a directory in the database",
+      "options": [
+        {
+          "name": [
+            "-a",
+            "--all"
+          ],
+          "description": "Show unavailable directories"
+        },
+        {
+          "name": [
+            "-i",
+            "--interactive"
+          ],
+          "description": "Use interactive selection"
+        },
+        {
+          "name": [
+            "-l",
+            "--list"
+          ],
+          "description": "List all matching directories"
+        },
+        {
+          "name": [
+            "-s",
+            "--score"
+          ],
+          "description": "Print score with results"
+        },
+        {
+          "name": "--exclude",
+          "description": "Exclude the current directory",
+          "args": {
+            "name": "path",
+            "template": "filepaths"
+          }
+        },
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        },
+        {
+          "name": [
+            "-V",
+            "--version"
+          ],
+          "description": "Print version"
+        }
+      ],
+      "args": [
+        {
+          "name": "keywords",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ],
+      "priority": 76
+    },
+    {
+      "name": "remove",
+      "description": "Remove a directory from the database",
+      "options": [
+        {
+          "name": [
+            "-h",
+            "--help"
+          ],
+          "description": "Print help"
+        },
+        {
+          "name": [
+            "-V",
+            "--version"
+          ],
+          "description": "Print version"
+        }
+      ],
+      "args": {
+        "name": "paths",
+        "template": [
+          "zoxide:folders",
+          "folders"
+        ],
+        "isVariadic": true
+      },
+      "priority": 76
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-h",
+        "--help"
+      ],
+      "description": "Print help"
+    },
+    {
+      "name": [
+        "-V",
+        "--version"
+      ],
+      "description": "Print version"
+    }
+  ]
+}
