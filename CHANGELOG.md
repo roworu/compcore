@@ -12,6 +12,7 @@
 - read subcommands that argparse help lists as positional arguments
 - complete the aliases of git and gh like what they stand for
 - group make targets by their `##@ Title` sections
+- read the man page of a command without a spec when its `--help` is unusable
 
 ## 0.1.5 - 2026-12-22
 

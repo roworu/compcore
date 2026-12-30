@@ -120,6 +120,35 @@ pub fn parse_help_as(name: &str, help: &str, prefix: &str, hints: &Hints) -> Spe
     spec
 }
 
+/// what a man page, printed as plain text, says about a command. only its options are read:
+/// commands are described in prose too often to tell them apart
+pub fn parse_man(command: &str, page: &str) -> Spec {
+    let page = strip_overstrike(page);
+    let mut spec = parse_help(command, &page);
+    spec.subcommands.clear();
+    // the page starts with its title, the description is in `name - what it does`
+    let name = page.lines().skip_while(|line| line.trim() != "NAME").nth(1);
+    spec.description = name
+        .and_then(|line| line.split_once(" - "))
+        .and_then(|(_, text)| sentence(text));
+    spec.args = Args::default();
+    spec
+}
+
+/// some versions of man print bold as `x\x08x` and underlined as `_\x08x`
+fn strip_overstrike(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for c in text.chars() {
+        match c {
+            '\x08' => {
+                out.pop();
+            }
+            _ => out.push(c),
+        }
+    }
+    out
+}
+
 /// whether the row at `ix` is only the name of an argparse argument, with the subcommands it
 /// can be listed one level below:
 ///
@@ -1306,5 +1335,31 @@ options:
             spec.args.at(0).unwrap().name.as_deref(),
             Some("file_name_that_is_long")
         );
+    }
+
+    #[test]
+    fn man_pages_give_options() {
+        let page = "TOOL(1)      User Commands      TOOL(1)\n\nN\x08NA\x08AM\x08ME\x08E\n       \
+                    tool - do one thing\n\nSYNOPSIS\n       tool [-a] file\n\nCOMMANDS\n       \
+                    the commands are  many\n\nOPTIONS\n       -\x08-a\x08a, --all\n              \
+                    Show all of\n              them.\n\n       -o file\n              \
+                    Write to it.\n\nTOOL(1)\n";
+        let spec = parse_man("tool", page);
+        assert_eq!(spec.description.as_deref(), Some("Do one thing"));
+        assert!(spec.subcommands.is_empty());
+        let options: Vec<_> = spec
+            .options
+            .iter()
+            .map(|o| (o.name.all().join(","), o.description.as_deref().unwrap()))
+            .collect();
+        assert_eq!(
+            options,
+            [
+                ("-a,--all".to_string(), "Show all of them"),
+                ("-o".to_string(), "Write to it")
+            ]
+        );
+        assert!(!spec.options[1].args.all().is_empty());
+        assert!(!parse_man("tool", "No manual entry for tool\n").usable());
     }
 }

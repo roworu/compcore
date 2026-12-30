@@ -1,6 +1,7 @@
 //! help of commands no bundled spec knows, run once and cached. the command is one the user
 //! is already typing and about to run, and only its own help is asked for: nothing it does
-//! is run, and `autocomplete.probe_help` turns the whole thing off
+//! is run, and `Request::probe_help` turns the whole thing off. a command that says nothing
+//! useful is looked up in its man page
 
 use std::{
     collections::HashMap,
@@ -16,7 +17,7 @@ use compcore_spec::{
 use serde::{Deserialize, Serialize};
 
 // bump when the help parser changes, old cache files then stop being read
-const VERSION: u32 = 3;
+const VERSION: u32 = 4;
 const TIMEOUT: Duration = Duration::from_millis(1000);
 const MAX_BYTES: usize = 256 * 1024;
 // a command with more subcommands than this gets help for the first few only
@@ -51,9 +52,15 @@ impl Prober {
         }
     }
 
-    /// the spec of `command`, read from `program`'s help the first time. none when the help
-    /// says nothing and when the program can't be run
-    pub fn spec(&self, command: &str, program: &Path, cwd: Option<&Path>) -> Option<Arc<Spec>> {
+    /// the spec of `command`, read from `program`'s help the first time, or from what `man`
+    /// prints when the help says nothing. none when neither does
+    pub fn spec(
+        &self,
+        command: &str,
+        program: &Path,
+        man: Option<&Path>,
+        cwd: Option<&Path>,
+    ) -> Option<Arc<Spec>> {
         let meta = Meta::read(program);
         let key = format!(
             "{command}:{:016x}",
@@ -67,7 +74,7 @@ impl Prober {
                 .clone()
         };
         // one thread runs the help, the others wait for it instead of running it again
-        slot.get_or_init(|| self.probe(command, program, cwd, &meta))
+        slot.get_or_init(|| self.probe(command, program, man, cwd, &meta))
             .clone()
     }
 
@@ -75,6 +82,7 @@ impl Prober {
         &self,
         command: &str,
         program: &Path,
+        man: Option<&Path>,
         cwd: Option<&Path>,
         meta: &Meta,
     ) -> Option<Arc<Spec>> {
@@ -90,10 +98,23 @@ impl Prober {
         }
         let spec = match spec.usable() {
             true => Some(Arc::new(self.with_subcommands(spec, command, program, cwd))),
-            false => None,
+            false => man
+                .and_then(|man| self.man_page(command, man))
+                .map(Arc::new),
         };
         self.write_cache(command, meta, &spec);
         spec
+    }
+
+    /// the spec of `command` from its man page
+    fn man_page(&self, command: &str, man: &Path) -> Option<Spec> {
+        if command.starts_with('-') {
+            return None;
+        }
+        let args = [command.to_string()];
+        let text = runner::run_stdout(man, &args, None, self.limits)?;
+        let spec = help::parse_man(command, &text);
+        spec.usable().then_some(spec)
     }
 
     /// parse help whose command rows carry `prefix`, like yargs' `tool sub command`
@@ -287,7 +308,7 @@ esac
 ";
 
     fn probe(path: &Path) -> Option<Arc<Spec>> {
-        Prober::new(None).spec("fake", path, None)
+        Prober::new(None).spec("fake", path, None, None)
     }
 
     #[test]
@@ -319,13 +340,13 @@ esac
         let cache = dir.join("cache");
         let calls = || std::fs::read_to_string(dir.join("calls")).unwrap_or_default();
         let prober = Prober::new(Some(cache.clone()));
-        assert!(prober.spec("fake", &path, None).is_some());
+        assert!(prober.spec("fake", &path, None, None).is_some());
         let first = calls();
-        assert!(prober.spec("fake", &path, None).is_some());
+        assert!(prober.spec("fake", &path, None, None).is_some());
         assert_eq!(calls(), first, "memory cache missed");
         // a new prober reads the disk cache instead of running the program again
         let fresh = Prober::new(Some(cache));
-        assert!(fresh.spec("fake", &path, None).is_some());
+        assert!(fresh.spec("fake", &path, None, None).is_some());
         assert_eq!(calls(), first, "disk cache missed");
         std::fs::remove_dir_all(&dir).ok();
     }
@@ -335,9 +356,9 @@ esac
         let dir = temp("negative");
         let path = program(&dir, "#!/bin/sh\necho run >> \"$(dirname \"$0\")/calls\"\n");
         let prober = Prober::new(Some(dir.join("cache")));
-        assert!(prober.spec("fake", &path, None).is_none());
+        assert!(prober.spec("fake", &path, None, None).is_none());
         let calls = std::fs::read_to_string(dir.join("calls")).unwrap();
-        assert!(prober.spec("fake", &path, None).is_none());
+        assert!(prober.spec("fake", &path, None, None).is_none());
         assert_eq!(std::fs::read_to_string(dir.join("calls")).unwrap(), calls);
         std::fs::remove_dir_all(&dir).ok();
     }
@@ -349,8 +370,28 @@ esac
         let mut prober = Prober::new(None);
         prober.limits.timeout = Duration::from_millis(100);
         let started = std::time::Instant::now();
-        assert!(prober.spec("fake", &path, None).is_none());
+        assert!(prober.spec("fake", &path, None, None).is_none());
         assert!(started.elapsed() < Duration::from_secs(2));
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn the_man_page_is_read_when_help_says_nothing() {
+        let dir = std::env::temp_dir().join(format!("compcore-man-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let (silent, man) = (dir.join("silent"), dir.join("man"));
+        crate::tests::write_program(&silent, "#!/bin/sh\n");
+        crate::tests::write_program(
+            &man,
+            "#!/bin/sh\n[ \"$1\" = silent ] || exit 16\n\
+             printf 'OPTIONS\\n       -x, --extra\\n              Do more.\\n'\n",
+        );
+        let prober = Prober::new(None);
+        let spec = prober.spec("silent", &silent, Some(&man), None).unwrap();
+        assert!(spec.options[0].name.contains("--extra"));
+        // a command without a page has no spec
+        assert!(prober.spec("other", &silent, Some(&man), None).is_none());
         std::fs::remove_dir_all(&dir).ok();
     }
 }

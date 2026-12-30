@@ -401,10 +401,11 @@ impl Specs {
             .as_ref()
     }
 
-    /// spec of an unknown command from its own help, cached in memory and on disk
+    /// spec of an unknown command from its own help or man page, cached in memory and on disk
     pub fn probe(&self, name: &str, path_var: &str, cwd: &Path) -> Option<Arc<Spec>> {
         let program = super::sources::program(name, path_var)?;
-        self.prober.spec(name, &program, Some(cwd))
+        let man = super::sources::program("man", path_var);
+        self.prober.spec(name, &program, man.as_deref(), Some(cwd))
     }
 }
 

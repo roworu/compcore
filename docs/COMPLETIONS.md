@@ -223,7 +223,8 @@ and in the cache folder the frontend gives `Specs::load` (keyed by the program's
 new version is read again). the top help and its immediate subcommands are read, at most 24
 of them, with a one second deadline each. probing only happens for bare command names found
 on the shell's PATH: a command typed as `./tool` or `/opt/tool` never runs just because a word
-was typed. bundled and user specs never probe.
+was typed. bundled and user specs never probe. when the help is unusable, `man <command>` is run
+with the same limits, and the options in its page are used.
 
 each candidate has a kind: subcommand, suggestion, option, command, folder or file. that is
 also the order of candidates that match equally well; frontends color them by kind.
@@ -250,7 +251,7 @@ runtime probing is the one place the engine starts a program to find completions
 user is already typing, with stdin closed, a fixed `C` locale, pagers disabled, a one second
 deadline and a 256 KiB output cap. it is on by default because it is the only way a random
 cli gets useful completions; `Request::probe_help` false and `compcore --no-probe` turn it
-off. it is still an implicit
+off. when that help is unusable, `man` prints the command's page. it is still an implicit
 execution path for a program on PATH, so providers beyond the listings above remain
 unsupported.
 

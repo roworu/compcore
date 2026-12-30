@@ -61,6 +61,9 @@ fn run(
         .env("LC_ALL", "C")
         .env("LANG", "C")
         .env("COLUMNS", "120")
+        .env("MANWIDTH", "120")
+        // words split over lines can't be joined again
+        .env("MANOPT", "--no-hyphenation --no-justification")
         .env("LINES", "1000")
         .env("TERM", "dumb")
         .env("NO_COLOR", "1")

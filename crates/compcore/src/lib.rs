@@ -1,6 +1,6 @@
 //! shell completion: what could go at the cursor of a command line, from specs of known
 //! commands, programs in PATH and files on disk. a command with no spec is asked for its own
-//! help once, see `probe`, and docker or podman list their objects, see `dynamic`; nothing
+//! help or man page once, see `probe`, and docker or podman list their objects, see `dynamic`; nothing
 //! else is run, and the engine knows nothing about the ui
 
 mod dynamic;
