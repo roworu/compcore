@@ -218,6 +218,10 @@ files of the system and user unit folders. `processes:pids` and `processes:names
 `/proc`, without kernel threads. `accounts:users` and `accounts:groups` read `/etc/passwd` and
 `/etc/group`. `zoxide:folders` reads the database of zoxide, best folders first.
 
+values from the system or project with `prod` or `production` as a whole part of their name, and
+make targets with `[prod]` in their help, get a description that starts with `[prod]`, so a
+frontend can make them stand out.
+
 for a command with no spec, the engine (unless the frontend turns probing off) runs
 `<command> [sub] --help` once, parses it with the same parser, and caches the result in memory
 and in the cache folder the frontend gives `Specs::load` (keyed by the program's path, size and mtime, so a

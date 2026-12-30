@@ -43,7 +43,7 @@ pub fn values(
     home: Option<&Path>,
 ) -> Option<Vec<Value>> {
     let (source, kind) = template.split_once(':')?;
-    match source {
+    let values = match source {
         "git" => Some(git(kind, cwd)),
         "npm" if kind == "scripts" => Some(package_scripts(cwd)),
         "make" if kind == "targets" => Some(make_targets(cwd)),
@@ -53,7 +53,26 @@ pub fn values(
         "processes" => Some(processes(kind, Path::new("/proc"))),
         "accounts" => Some(accounts(kind, Path::new("/etc"))),
         _ => None,
+    };
+    values.map(|values| values.into_iter().map(mark_production).collect())
+}
+
+/// starts the description of a production value with `[prod]`: one with `prod` or
+/// `production` as a whole part of its name, or with `[prod]` in its description
+fn mark_production(mut value: Value) -> Value {
+    let named = value
+        .name
+        .split(|c: char| !c.is_ascii_alphabetic())
+        .any(|part| ["prod", "production"].contains(&part.to_ascii_lowercase().as_str()));
+    let description = value.description.as_deref().unwrap_or("");
+    if named || description.contains("[prod]") {
+        let rest = description.replace("[prod]", " ");
+        let words: Vec<&str> = std::iter::once("[prod]")
+            .chain(rest.split_whitespace())
+            .collect();
+        value.description = Some(words.join(" "));
     }
+    value
 }
 
 /// sorted by name, the first of equal names kept
@@ -847,5 +866,30 @@ mod tests {
         assert_eq!(parse_zoxide(&db[..db.len() - 1], 0), None);
         db[0] = 4;
         assert_eq!(parse_zoxide(&db, 0), None);
+    }
+
+    #[test]
+    fn production_values_are_marked() {
+        let mark = |name: &str, description: Option<&str>| {
+            mark_production(Value::new(name, description)).description
+        };
+        for name in [
+            "prod",
+            "db-prod-1",
+            "deploy:PRODUCTION",
+            "prod2",
+            "release/prod",
+        ] {
+            assert_eq!(mark(name, Some("host")).as_deref(), Some("[prod] host"));
+        }
+        for name in ["product", "reproduce", "staging"] {
+            assert_eq!(mark(name, Some("host")).as_deref(), Some("host"));
+        }
+        assert_eq!(mark("prod", None).as_deref(), Some("[prod]"));
+        // once, and at the start
+        assert_eq!(
+            mark("up", Some("Deploy: start it [prod]")).as_deref(),
+            Some("[prod] Deploy: start it")
+        );
     }
 }
