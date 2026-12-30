@@ -204,6 +204,11 @@ the cwd; a `## text` after a rule becomes its description. `npm:scripts` lists t
 scripts of the nearest `package.json`, with the command each one runs. `docker:` and `podman:`
 templates run the program's own listing, kept for five seconds.
 
+the aliases of git (`~/.gitconfig`, `~/.config/git/config`, `/etc/gitconfig`, the repository's
+config and what they `include`, but not `includeIf`) and gh (`~/.config/gh/config.yml`) are
+listed with the subcommands and complete like what they stand for, except the ones that run a
+shell command.
+
 `ssh:hosts` completes the `Host` names of `~/.ssh/config` and `/etc/ssh/ssh_config` (with
 their `Include`s) and the unhashed names of `~/.ssh/known_hosts`; `ssh:remotes` gives the same
 as `host:`, left open for the remote path of scp and rsync. `systemd:units` lists the unit

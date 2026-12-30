@@ -279,7 +279,7 @@ fn accounts(kind: &str, etc: &Path) -> Vec<Value> {
 }
 
 /// the git folder the repository's refs are in, the common one of a worktree
-fn git_dir(cwd: &Path) -> Option<PathBuf> {
+pub(crate) fn git_dir(cwd: &Path) -> Option<PathBuf> {
     let (top, dot) = cwd
         .ancestors()
         .map(|dir| (dir, dir.join(".git")))

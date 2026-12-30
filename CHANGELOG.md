@@ -10,6 +10,7 @@
 - complete the scripts of `package.json` for npm, pnpm, yarn and bun
 - add 27 specs: gcloud, az, ansible, psql, pg_dump, mysql, sqlite3, redis-cli, ffmpeg, cmake, ninja, vim, nvim, gcc, clang, gdb, strace, just, poetry, pytest and more
 - read subcommands that argparse help lists as positional arguments
+- complete the aliases of git and gh like what they stand for
 
 ## 0.1.5 - 2026-12-22
 

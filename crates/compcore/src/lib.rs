@@ -11,6 +11,7 @@ pub mod serve;
 mod session;
 mod sources;
 pub mod spec;
+mod tool_aliases;
 
 use std::path::{Path, PathBuf};
 
@@ -129,7 +130,13 @@ pub fn complete_with(request: &Request, session: &Session, specs: &Specs) -> Com
                 .and_then(|name| name.to_str())
                 .unwrap_or(command);
             match specs.get(name) {
-                Some(spec) => add_from_spec(&mut found, spec.as_ref(), args, &context, request),
+                Some(spec) => {
+                    let aliases =
+                        tool_aliases::aliases(name, &request.cwd, request.home.as_deref());
+                    let args = tool_aliases::expand(args, &aliases, &spec);
+                    add_from_spec(&mut found, spec.as_ref(), &args, &context, request);
+                    add_tool_aliases(&mut found, &aliases, &spec, &args, &context);
+                }
                 None => {
                     // a command typed by its path may not be the one meant, and running
                     // `./configure --help` just because a word was typed is not worth it
@@ -361,6 +368,37 @@ impl Found<'_> {
             priority: priority.unwrap_or(DEFAULT_PRIORITY).min(100),
         });
         self.candidates.last_mut()
+    }
+}
+
+/// the aliases git and gh have for their subcommands
+fn add_tool_aliases(
+    found: &mut Found,
+    aliases: &[(String, String)],
+    spec: &Spec,
+    args: &[String],
+    context: &LineContext,
+) {
+    if tool_aliases::subcommand_position(args) != Some(args.len())
+        || context.option.is_some()
+        || context.prefix.starts_with('-')
+    {
+        return;
+    }
+    // the last one of a name wins, and the first candidate of a name stays
+    for (name, value) in aliases.iter().rev() {
+        if spec.subcommands.iter().any(|sub| sub.name.contains(name)) {
+            continue;
+        }
+        let insert = |name: &str| format!("{} ", sources::escape(name, context.quote, true));
+        found.add(
+            std::slice::from_ref(name),
+            insert,
+            Some(value),
+            Kind::Subcommand,
+            None,
+            false,
+        );
     }
 }
 
@@ -1181,5 +1219,21 @@ mod tests {
             Some("exported variable")
         );
         assert!(at("cat '$PATH").candidates.is_empty());
+    }
+
+    #[test]
+    fn git_aliases_complete_like_their_subcommand() {
+        let dir = fixture("git-aliases");
+        let home = dir.join("sub dir");
+        std::fs::create_dir_all(dir.join(".git/refs/heads")).unwrap();
+        std::fs::write(dir.join(".git/refs/heads/topic"), "x").unwrap();
+        std::fs::write(home.join(".gitconfig"), "[alias]\nzco = checkout\n").unwrap();
+        let found = complete_in(&dir, "git zc");
+        assert_eq!(labels(&found), ["zco"]);
+        assert_eq!(found.candidates[0].description.as_deref(), Some("checkout"));
+        assert!(labels(&complete_in(&dir, "git zco to")).contains(&"topic"));
+        // aliases are subcommands, not arguments
+        assert!(!labels(&complete_in(&dir, "git checkout zc")).contains(&"zco"));
+        std::fs::remove_dir_all(&dir).ok();
     }
 }
